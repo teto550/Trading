@@ -6176,6 +6176,424 @@
     ]
    },
    "made": "2026-11-27 03:09"
+  },
+  {
+   "date": "2026-11-29",
+   "h": 5,
+   "variant": "macro",
+   "picks": [
+    "LCSW",
+    "EFIH",
+    "CSAG",
+    "SCEM",
+    "FAIT",
+    "HRHO",
+    "MICH",
+    "OLFI",
+    "UEFM",
+    "EAST"
+   ],
+   "labels": {
+    "LCSW": "انتظر",
+    "EFIH": "شراء",
+    "CSAG": "شراء",
+    "SCEM": "انتظر",
+    "FAIT": "شراء",
+    "HRHO": "انتظر",
+    "MICH": "انتظر",
+    "OLFI": "شراء",
+    "UEFM": "انتظر",
+    "EAST": "شراء"
+   },
+   "news": {
+    "FAIT": "agree"
+   },
+   "by_model": {
+    "xgb": [
+     "LCSW",
+     "EFIH",
+     "CSAG",
+     "SCEM",
+     "FAIT",
+     "HRHO",
+     "MICH",
+     "OLFI",
+     "UEFM",
+     "EAST"
+    ],
+    "lgbm": [
+     "EFIH",
+     "HRHO",
+     "CSAG",
+     "FAIT",
+     "SNFC",
+     "UEFM",
+     "ICFC",
+     "MICH",
+     "OLFI",
+     "SCEM"
+    ],
+    "cat": [
+     "SCEM",
+     "FAIT",
+     "EFIH",
+     "HRHO",
+     "CSAG",
+     "LCSW",
+     "MICH",
+     "OLFI",
+     "EAST",
+     "SNFC"
+    ],
+    "ens": [
+     "EFIH",
+     "CSAG",
+     "FAIT",
+     "HRHO",
+     "SCEM",
+     "MICH",
+     "LCSW",
+     "OLFI",
+     "SNFC",
+     "UEFM"
+    ]
+   },
+   "made": "2026-11-29 15:43"
+  },
+  {
+   "date": "2026-11-29",
+   "h": 10,
+   "variant": "macro",
+   "picks": [
+    "FAIT",
+    "SCEM",
+    "MICH",
+    "LCSW",
+    "CSAG",
+    "EFIH",
+    "HRHO",
+    "EAST",
+    "SDTI",
+    "SNFC"
+   ],
+   "labels": {
+    "FAIT": "شراء",
+    "SCEM": "شراء",
+    "MICH": "شراء",
+    "LCSW": "شراء",
+    "CSAG": "شراء",
+    "EFIH": "شراء",
+    "HRHO": "شراء",
+    "EAST": "شراء",
+    "SDTI": "شراء",
+    "SNFC": "شراء"
+   },
+   "news": {
+    "FAIT": "agree",
+    "LCSW": "neutral",
+    "HRHO": "neutral"
+   },
+   "by_model": {
+    "xgb": [
+     "FAIT",
+     "SCEM",
+     "CSAG",
+     "LCSW",
+     "MICH",
+     "EFIH",
+     "HRHO",
+     "OLFI",
+     "EAST",
+     "ARAB"
+    ],
+    "lgbm": [
+     "SDTI",
+     "CSAG",
+     "MICH",
+     "LCSW",
+     "FAIT",
+     "SCEM",
+     "DOMT",
+     "EFIH",
+     "EAST",
+     "HRHO"
+    ],
+    "cat": [
+     "FAIT",
+     "EFIH",
+     "SCEM",
+     "HRHO",
+     "MICH",
+     "LCSW",
+     "EAST",
+     "SDTI",
+     "CSAG",
+     "UEFM"
+    ],
+    "ens": [
+     "FAIT",
+     "SCEM",
+     "MICH",
+     "LCSW",
+     "CSAG",
+     "EFIH",
+     "HRHO",
+     "EAST",
+     "SDTI",
+     "SNFC"
+    ]
+   },
+   "made": "2026-11-29 15:43"
+  },
+  {
+   "date": "2026-11-29",
+   "h": 20,
+   "variant": "macro",
+   "picks": [
+    "SDTI",
+    "MFSC",
+    "CEFM",
+    "SAUD",
+    "HRHO",
+    "SCEM",
+    "FAIT",
+    "CIRA",
+    "UEFM",
+    "MEPA"
+   ],
+   "labels": {
+    "SDTI": "انتظر",
+    "MFSC": "انتظر",
+    "CEFM": "انتظر",
+    "SAUD": "شراء",
+    "HRHO": "شراء",
+    "SCEM": "شراء",
+    "FAIT": "شراء",
+    "CIRA": "شراء",
+    "UEFM": "شراء",
+    "MEPA": "انتظر"
+   },
+   "news": {
+    "HRHO": "neutral",
+    "FAIT": "agree"
+   },
+   "by_model": {
+    "xgb": [
+     "SDTI",
+     "SCEM",
+     "FAIT",
+     "UEFM",
+     "MEPA",
+     "CSAG",
+     "HRHO",
+     "MFSC",
+     "EMFD",
+     "SAUD"
+    ],
+    "lgbm": [
+     "SDTI",
+     "MFSC",
+     "CEFM",
+     "SAUD",
+     "HRHO",
+     "SCEM",
+     "FAIT",
+     "CIRA",
+     "UEFM",
+     "MEPA"
+    ],
+    "cat": [
+     "SDTI",
+     "FAIT",
+     "SCEM",
+     "AIFI",
+     "CEFM",
+     "LCSW",
+     "HRHO",
+     "SUGR",
+     "EAST",
+     "PRCL"
+    ],
+    "ens": [
+     "SDTI",
+     "SCEM",
+     "FAIT",
+     "HRHO",
+     "CEFM",
+     "UEFM",
+     "MFSC",
+     "MEPA",
+     "SAUD",
+     "SCFM"
+    ]
+   },
+   "made": "2026-11-29 15:43"
+  },
+  {
+   "date": "2026-11-29",
+   "h": 40,
+   "variant": "macro",
+   "picks": [
+    "MILS",
+    "MFSC",
+    "SAUD",
+    "MENA",
+    "PRCL",
+    "MEPA",
+    "SDTI",
+    "SCEM",
+    "EPCO",
+    "CEFM"
+   ],
+   "labels": {
+    "MILS": "شراء",
+    "MFSC": "شراء",
+    "SAUD": "شراء",
+    "MENA": "شراء",
+    "PRCL": "شراء",
+    "MEPA": "شراء",
+    "SDTI": "شراء",
+    "SCEM": "شراء",
+    "EPCO": "شراء",
+    "CEFM": "شراء"
+   },
+   "news": {
+    "MEPA": "neutral"
+   },
+   "by_model": {
+    "xgb": [
+     "PRCL",
+     "SAUD",
+     "MFSC",
+     "MEPA",
+     "HRHO",
+     "MILS",
+     "SDTI",
+     "BINV",
+     "UNIP",
+     "EPCO"
+    ],
+    "lgbm": [
+     "MILS",
+     "MFSC",
+     "SAUD",
+     "MENA",
+     "PRCL",
+     "MEPA",
+     "SDTI",
+     "SCEM",
+     "EPCO",
+     "CEFM"
+    ],
+    "cat": [
+     "MFSC",
+     "MILS",
+     "PRCL",
+     "SAUD",
+     "MEPA",
+     "EPCO",
+     "ACGC",
+     "EGAS",
+     "MOED",
+     "BINV"
+    ],
+    "ens": [
+     "MFSC",
+     "MILS",
+     "PRCL",
+     "SAUD",
+     "MEPA",
+     "EPCO",
+     "SDTI",
+     "UNIP",
+     "MENA",
+     "BINV"
+    ]
+   },
+   "made": "2026-11-29 15:43"
+  },
+  {
+   "date": "2026-11-29",
+   "h": 60,
+   "variant": "macro",
+   "picks": [
+    "HRHO",
+    "SAUD",
+    "BINV",
+    "MFSC",
+    "SDTI",
+    "EBSC",
+    "AMES",
+    "NCCW",
+    "EGAS",
+    "PRCL"
+   ],
+   "labels": {
+    "HRHO": "شراء",
+    "SAUD": "شراء",
+    "BINV": "شراء",
+    "MFSC": "شراء",
+    "SDTI": "شراء",
+    "EBSC": "شراء",
+    "AMES": "شراء",
+    "NCCW": "شراء",
+    "EGAS": "شراء",
+    "PRCL": "شراء"
+   },
+   "news": {
+    "HRHO": "neutral"
+   },
+   "by_model": {
+    "xgb": [
+     "HRHO",
+     "SAUD",
+     "BINV",
+     "GRCA",
+     "MFSC",
+     "PRCL",
+     "TMGH",
+     "SKPC",
+     "SDTI",
+     "NCCW"
+    ],
+    "lgbm": [
+     "HRHO",
+     "SAUD",
+     "BINV",
+     "MFSC",
+     "SDTI",
+     "EBSC",
+     "AMES",
+     "NCCW",
+     "EGAS",
+     "PRCL"
+    ],
+    "cat": [
+     "PRCL",
+     "SAUD",
+     "MFSC",
+     "HRHO",
+     "BINV",
+     "EBSC",
+     "NCCW",
+     "OFH",
+     "EGTS",
+     "MOIN"
+    ],
+    "ens": [
+     "HRHO",
+     "SAUD",
+     "BINV",
+     "MFSC",
+     "PRCL",
+     "NCCW",
+     "SDTI",
+     "ORWE",
+     "EGAS",
+     "AMES"
+    ]
+   },
+   "made": "2026-11-29 15:43"
   }
  ]
 }
