@@ -6182,111 +6182,109 @@
    "h": 5,
    "variant": "macro",
    "picks": [
-    "LCSW",
-    "EFIH",
-    "CSAG",
-    "SCEM",
     "FAIT",
-    "HRHO",
+    "CSAG",
+    "EFIH",
     "MICH",
-    "OLFI",
-    "UEFM",
-    "EAST"
+    "LCSW",
+    "HRHO",
+    "SCEM",
+    "EAST",
+    "SNFC",
+    "OLFI"
    ],
    "labels": {
-    "LCSW": "انتظر",
-    "EFIH": "شراء",
+    "FAIT": "انتظر",
     "CSAG": "شراء",
-    "SCEM": "انتظر",
-    "FAIT": "شراء",
-    "HRHO": "انتظر",
+    "EFIH": "انتظر",
     "MICH": "انتظر",
-    "OLFI": "شراء",
-    "UEFM": "انتظر",
-    "EAST": "شراء"
+    "LCSW": "انتظر",
+    "HRHO": "انتظر",
+    "SCEM": "انتظر",
+    "EAST": "انتظر",
+    "SNFC": "انتظر",
+    "OLFI": "انتظر"
    },
-   "news": {
-    "FAIT": "agree"
-   },
+   "news": {},
    "by_model": {
     "xgb": [
-     "LCSW",
-     "EFIH",
-     "CSAG",
-     "SCEM",
      "FAIT",
-     "HRHO",
+     "CSAG",
+     "EFIH",
      "MICH",
-     "OLFI",
-     "UEFM",
-     "EAST"
+     "LCSW",
+     "HRHO",
+     "SCEM",
+     "EAST",
+     "SNFC",
+     "OLFI"
     ],
     "lgbm": [
      "EFIH",
-     "HRHO",
-     "CSAG",
-     "FAIT",
      "SNFC",
-     "UEFM",
-     "ICFC",
      "MICH",
-     "OLFI",
-     "SCEM"
+     "CSAG",
+     "LCSW",
+     "FAIT",
+     "UEFM",
+     "COMI",
+     "ETEL",
+     "MENA"
     ],
     "cat": [
      "SCEM",
-     "FAIT",
      "EFIH",
      "HRHO",
+     "FAIT",
      "CSAG",
      "LCSW",
      "MICH",
-     "OLFI",
-     "EAST",
-     "SNFC"
+     "CPCI",
+     "UEFM",
+     "OLFI"
     ],
     "ens": [
      "EFIH",
      "CSAG",
      "FAIT",
-     "HRHO",
-     "SCEM",
      "MICH",
      "LCSW",
-     "OLFI",
+     "HRHO",
      "SNFC",
-     "UEFM"
+     "SCEM",
+     "UEFM",
+     "OLFI"
     ]
    },
-   "made": "2026-11-29 15:43"
+   "made": "2026-11-30 01:20"
   },
   {
    "date": "2026-11-29",
    "h": 10,
    "variant": "macro",
    "picks": [
-    "FAIT",
     "SCEM",
-    "MICH",
+    "FAIT",
+    "EFIH",
     "LCSW",
     "CSAG",
-    "EFIH",
-    "HRHO",
-    "EAST",
+    "MICH",
     "SDTI",
-    "SNFC"
+    "AIFI",
+    "HRHO",
+    "EAST"
    ],
    "labels": {
-    "FAIT": "شراء",
     "SCEM": "شراء",
-    "MICH": "شراء",
+    "FAIT": "شراء",
+    "EFIH": "شراء",
     "LCSW": "شراء",
     "CSAG": "شراء",
-    "EFIH": "شراء",
-    "HRHO": "شراء",
-    "EAST": "شراء",
+    "MICH": "شراء",
     "SDTI": "شراء",
-    "SNFC": "شراء"
+    "AIFI": "شراء",
+    "HRHO": "شراء",
+    "EAST": "شراء"
    },
    "news": {
     "FAIT": "agree",
@@ -6295,55 +6293,55 @@
    },
    "by_model": {
     "xgb": [
-     "FAIT",
      "SCEM",
+     "FAIT",
      "CSAG",
+     "EFIH",
      "LCSW",
      "MICH",
-     "EFIH",
+     "ICFC",
      "HRHO",
      "OLFI",
-     "EAST",
-     "ARAB"
+     "SDTI"
     ],
     "lgbm": [
-     "SDTI",
-     "CSAG",
-     "MICH",
+     "AIFI",
      "LCSW",
-     "FAIT",
+     "MICH",
      "SCEM",
-     "DOMT",
      "EFIH",
-     "EAST",
+     "ICFC",
+     "FAIT",
+     "CSAG",
+     "SDTI",
      "HRHO"
     ],
     "cat": [
      "FAIT",
      "EFIH",
-     "SCEM",
-     "HRHO",
-     "MICH",
-     "LCSW",
-     "EAST",
      "SDTI",
+     "SCEM",
+     "LCSW",
      "CSAG",
+     "EAST",
+     "OLFI",
+     "MICH",
      "UEFM"
     ],
     "ens": [
-     "FAIT",
      "SCEM",
-     "MICH",
+     "FAIT",
+     "EFIH",
      "LCSW",
      "CSAG",
-     "EFIH",
-     "HRHO",
-     "EAST",
+     "MICH",
      "SDTI",
-     "SNFC"
+     "AIFI",
+     "HRHO",
+     "EAST"
     ]
    },
-   "made": "2026-11-29 15:43"
+   "made": "2026-11-30 01:20"
   },
   {
    "date": "2026-11-29",
@@ -6351,249 +6349,251 @@
    "variant": "macro",
    "picks": [
     "SDTI",
-    "MFSC",
-    "CEFM",
-    "SAUD",
-    "HRHO",
-    "SCEM",
     "FAIT",
+    "HRHO",
+    "MFSC",
+    "SCEM",
     "CIRA",
-    "UEFM",
-    "MEPA"
+    "MILS",
+    "SCFM",
+    "CEFM",
+    "MICH"
    ],
    "labels": {
-    "SDTI": "انتظر",
-    "MFSC": "انتظر",
-    "CEFM": "انتظر",
-    "SAUD": "شراء",
-    "HRHO": "شراء",
-    "SCEM": "شراء",
+    "SDTI": "شراء",
     "FAIT": "شراء",
+    "HRHO": "شراء",
+    "MFSC": "شراء",
+    "SCEM": "شراء",
     "CIRA": "شراء",
-    "UEFM": "شراء",
-    "MEPA": "انتظر"
+    "MILS": "شراء",
+    "SCFM": "شراء",
+    "CEFM": "شراء",
+    "MICH": "شراء"
    },
    "news": {
-    "HRHO": "neutral",
-    "FAIT": "agree"
+    "FAIT": "agree",
+    "HRHO": "neutral"
    },
    "by_model": {
     "xgb": [
      "SDTI",
-     "SCEM",
      "FAIT",
      "UEFM",
-     "MEPA",
-     "CSAG",
      "HRHO",
-     "MFSC",
+     "SAUD",
      "EMFD",
-     "SAUD"
+     "MFSC",
+     "MEPA",
+     "EAST",
+     "CSAG"
     ],
     "lgbm": [
      "SDTI",
-     "MFSC",
-     "CEFM",
-     "SAUD",
-     "HRHO",
-     "SCEM",
      "FAIT",
+     "HRHO",
+     "MFSC",
+     "SCEM",
      "CIRA",
-     "UEFM",
-     "MEPA"
+     "MILS",
+     "SCFM",
+     "CEFM",
+     "MICH"
     ],
     "cat": [
      "SDTI",
-     "FAIT",
-     "SCEM",
      "AIFI",
+     "MEPA",
      "CEFM",
-     "LCSW",
-     "HRHO",
+     "MILS",
+     "CIRA",
      "SUGR",
-     "EAST",
+     "MFSC",
+     "ACGC",
      "PRCL"
     ],
     "ens": [
      "SDTI",
-     "SCEM",
      "FAIT",
-     "HRHO",
-     "CEFM",
-     "UEFM",
      "MFSC",
+     "HRHO",
+     "MILS",
      "MEPA",
-     "SAUD",
-     "SCFM"
+     "CEFM",
+     "SCEM",
+     "UEFM",
+     "CIRA"
     ]
    },
-   "made": "2026-11-29 15:43"
+   "made": "2026-11-30 01:20"
   },
   {
    "date": "2026-11-29",
    "h": 40,
    "variant": "macro",
    "picks": [
-    "MILS",
-    "MFSC",
-    "SAUD",
-    "MENA",
-    "PRCL",
     "MEPA",
-    "SDTI",
-    "SCEM",
+    "MFSC",
+    "UNIP",
+    "PRCL",
+    "SAUD",
+    "MILS",
     "EPCO",
-    "CEFM"
+    "FAIT",
+    "CEFM",
+    "MENA"
    ],
    "labels": {
-    "MILS": "شراء",
-    "MFSC": "شراء",
-    "SAUD": "شراء",
-    "MENA": "شراء",
-    "PRCL": "شراء",
     "MEPA": "شراء",
-    "SDTI": "شراء",
-    "SCEM": "شراء",
+    "MFSC": "شراء",
+    "UNIP": "شراء",
+    "PRCL": "شراء",
+    "SAUD": "شراء",
+    "MILS": "شراء",
     "EPCO": "شراء",
-    "CEFM": "شراء"
+    "FAIT": "شراء",
+    "CEFM": "شراء",
+    "MENA": "شراء"
    },
    "news": {
-    "MEPA": "neutral"
+    "MEPA": "neutral",
+    "FAIT": "agree"
    },
    "by_model": {
     "xgb": [
      "PRCL",
-     "SAUD",
      "MFSC",
      "MEPA",
-     "HRHO",
+     "SAUD",
      "MILS",
-     "SDTI",
+     "EPCO",
+     "SCEM",
      "BINV",
      "UNIP",
-     "EPCO"
+     "EFIC"
     ],
     "lgbm": [
-     "MILS",
-     "MFSC",
-     "SAUD",
-     "MENA",
-     "PRCL",
      "MEPA",
-     "SDTI",
-     "SCEM",
+     "MFSC",
+     "UNIP",
+     "PRCL",
+     "SAUD",
+     "MILS",
      "EPCO",
-     "CEFM"
+     "FAIT",
+     "CEFM",
+     "MENA"
     ],
     "cat": [
-     "MFSC",
-     "MILS",
      "PRCL",
+     "MILS",
+     "MFSC",
+     "NCCW",
+     "BINV",
      "SAUD",
      "MEPA",
-     "EPCO",
+     "LCSW",
      "ACGC",
-     "EGAS",
-     "MOED",
-     "BINV"
+     "OFH"
     ],
     "ens": [
-     "MFSC",
-     "MILS",
      "PRCL",
-     "SAUD",
+     "MFSC",
      "MEPA",
+     "MILS",
+     "SAUD",
      "EPCO",
-     "SDTI",
+     "BINV",
      "UNIP",
-     "MENA",
-     "BINV"
+     "SCEM",
+     "CEFM"
     ]
    },
-   "made": "2026-11-29 15:43"
+   "made": "2026-11-30 01:20"
   },
   {
    "date": "2026-11-29",
    "h": 60,
    "variant": "macro",
    "picks": [
-    "HRHO",
+    "MFSC",
+    "GGCC",
     "SAUD",
     "BINV",
-    "MFSC",
-    "SDTI",
     "EBSC",
-    "AMES",
+    "ICFC",
+    "GIHD",
     "NCCW",
-    "EGAS",
-    "PRCL"
+    "HRHO",
+    "EGAS"
    ],
    "labels": {
-    "HRHO": "شراء",
+    "MFSC": "شراء",
+    "GGCC": "شراء",
     "SAUD": "شراء",
     "BINV": "شراء",
-    "MFSC": "شراء",
-    "SDTI": "شراء",
     "EBSC": "شراء",
-    "AMES": "شراء",
+    "ICFC": "شراء",
+    "GIHD": "شراء",
     "NCCW": "شراء",
-    "EGAS": "شراء",
-    "PRCL": "شراء"
+    "HRHO": "شراء",
+    "EGAS": "شراء"
    },
    "news": {
+    "GGCC": "agree",
     "HRHO": "neutral"
    },
    "by_model": {
     "xgb": [
+     "BINV",
      "HRHO",
      "SAUD",
-     "BINV",
-     "GRCA",
-     "MFSC",
-     "PRCL",
-     "TMGH",
      "SKPC",
+     "MFSC",
      "SDTI",
+     "ORWE",
+     "GIHD",
+     "FAIT",
      "NCCW"
     ],
     "lgbm": [
-     "HRHO",
+     "MFSC",
+     "GGCC",
      "SAUD",
      "BINV",
-     "MFSC",
-     "SDTI",
      "EBSC",
-     "AMES",
+     "ICFC",
+     "GIHD",
      "NCCW",
-     "EGAS",
-     "PRCL"
+     "HRHO",
+     "EGAS"
     ],
     "cat": [
-     "PRCL",
+     "SDTI",
      "SAUD",
-     "MFSC",
-     "HRHO",
+     "GIHD",
+     "GRCA",
      "BINV",
-     "EBSC",
-     "NCCW",
-     "OFH",
-     "EGTS",
-     "MOIN"
+     "HRHO",
+     "MFSC",
+     "GGCC",
+     "FAIT",
+     "EGTS"
     ],
     "ens": [
-     "HRHO",
      "SAUD",
      "BINV",
      "MFSC",
-     "PRCL",
+     "HRHO",
+     "GIHD",
      "NCCW",
-     "SDTI",
-     "ORWE",
      "EGAS",
-     "AMES"
+     "PRCL",
+     "GGCC",
+     "SKPC"
     ]
    },
-   "made": "2026-11-29 15:43"
+   "made": "2026-11-30 01:20"
   }
  ]
 }
