@@ -1491,80 +1491,80 @@
    "data_date": "2026-11-29",
    "picks": [
     "PHAR",
-    "OCDI",
     "IRON",
+    "RMDA",
     "SCFM",
-    "ORWE",
+    "OCDI",
     "BTFH",
     "ISMQ",
-    "RMDA",
-    "ALUM",
-    "OCPH"
+    "EFIH",
+    "OCPH",
+    "ORWE"
    ],
    "labels": {
     "PHAR": "انتظر",
-    "OCDI": "انتظر",
     "IRON": "انتظر",
+    "RMDA": "انتظر",
     "SCFM": "انتظر",
-    "ORWE": "انتظر",
+    "OCDI": "انتظر",
     "BTFH": "انتظر",
     "ISMQ": "انتظر",
-    "RMDA": "انتظر",
-    "ALUM": "انتظر",
-    "OCPH": "انتظر"
+    "EFIH": "انتظر",
+    "OCPH": "انتظر",
+    "ORWE": "انتظر"
    },
    "news": {},
    "by_model": {
     "xgb": [
      "IRON",
      "PHAR",
-     "OCDI",
-     "ORWE",
-     "SCFM",
-     "ISMQ",
-     "LCSW",
+     "COMI",
      "RMDA",
-     "CIEB",
-     "ALUM"
+     "EFIH",
+     "SCFM",
+     "OCDI",
+     "LCSW",
+     "ORWE",
+     "GBCO"
     ],
     "lgbm": [
      "SCFM",
-     "PHAR",
-     "OCDI",
      "BTFH",
+     "RMDA",
+     "ADCI",
+     "PHAR",
      "IRON",
-     "ALUM",
+     "ARAB",
      "OCPH",
-     "ORWE",
-     "ISMQ",
-     "WKOL"
+     "JUFO",
+     "OCDI"
     ],
     "cat": [
      "PHAR",
      "OCDI",
      "IRON",
      "RMDA",
-     "SCFM",
-     "BTFH",
      "ISMQ",
+     "BTFH",
      "ORWE",
+     "SCFM",
      "OCPH",
-     "ALUM"
+     "ATQA"
     ],
     "ens": [
      "PHAR",
-     "OCDI",
      "IRON",
+     "RMDA",
      "SCFM",
-     "ORWE",
+     "OCDI",
      "BTFH",
      "ISMQ",
-     "RMDA",
-     "ALUM",
-     "OCPH"
+     "EFIH",
+     "OCPH",
+     "ORWE"
     ]
    },
-   "made": "2026-11-29 17:40"
+   "made": "2026-11-30 00:58"
   }
  ]
 }
