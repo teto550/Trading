@@ -22,8 +22,8 @@
   "live_extra": 0.0
  },
  "regime_on": false,
- "regime_need": 7.472905423337206,
- "breadth": 22.7,
+ "regime_need": 7.419563097773674,
+ "breadth": 22.5,
  "picks": [
   "SNFC",
   "CLHO",
@@ -76,7 +76,7 @@
     "exc": -0.45
    },
    "6": {
-    "n": 25602,
+    "n": 25601,
     "avg": 5.13,
     "med": 1.7,
     "win": 54.1,
@@ -130,14 +130,14 @@
     "n": 19551,
     "avg": 5.43,
     "med": 1.49,
-    "win": 53.3,
+    "win": 53.2,
     "exc": -0.13
    },
    "4": {
     "n": 19389,
     "avg": 6.48,
     "med": 2.21,
-    "win": 55.0,
+    "win": 54.9,
     "exc": 0.91
    },
    "5": {
@@ -220,9 +220,9 @@
     "exc": 0.24
    },
    "6": {
-    "n": 5578,
+    "n": 5577,
     "avg": 2.99,
-    "med": 0.17,
+    "med": 0.16,
     "win": 50.4,
     "exc": 0.07
    },
@@ -230,7 +230,7 @@
     "n": 5487,
     "avg": 1.98,
     "med": 0.18,
-    "win": 50.6,
+    "win": 50.7,
     "exc": -1.0
    },
    "8": {
@@ -804,7 +804,7 @@
    }
   },
   "TMGH": {
-   "score": 0.9647,
+   "score": 0.9706,
    "status": "مراقبة",
    "close": 80.99999781632171,
    "sma50_px": 84.8876,
@@ -1062,15 +1062,15 @@
    "track": null
   },
   "CIEB": {
-   "score": 0.9706,
+   "score": 0.9647,
    "status": "مراقبة",
-   "close": 22.68955179013704,
-   "sma50_px": 23.2194,
+   "close": 22.798731610649508,
+   "sma50_px": 23.2216,
    "liquid": true,
    "sma50": false,
-   "atr": 2.55,
+   "atr": 2.53,
    "spread": 0.46,
-   "from_hi": -12.7,
+   "from_hi": -12.3,
    "track": {
     "n": 13,
     "win": 6,
@@ -1895,13 +1895,13 @@
   "CIRA": {
    "score": 0.7941,
    "status": "مراقبة",
-   "close": 37.96,
-   "sma50_px": 37.6856,
+   "close": 37.65,
+   "sma50_px": 37.6794,
    "liquid": true,
-   "sma50": true,
-   "atr": 3.6,
+   "sma50": false,
+   "atr": 3.63,
    "spread": 0.22,
-   "from_hi": -7.4,
+   "from_hi": -8.2,
    "track": {
     "n": 10,
     "win": 7,
@@ -2009,13 +2009,13 @@
   "SUGR": {
    "score": 0.6353,
    "status": "مراقبة",
-   "close": 49.83000107241955,
-   "sma50_px": 50.5812,
+   "close": 49.84000107263477,
+   "sma50_px": 50.5814,
    "liquid": true,
    "sma50": false,
    "atr": 4.79,
    "spread": 0.31,
-   "from_hi": -16.0,
+   "from_hi": -15.9,
    "track": {
     "n": 1,
     "win": 1,
@@ -2072,13 +2072,13 @@
   "MOSC": {
    "score": 0.2647,
    "status": "مراقبة",
-   "close": 282.1100036453113,
-   "sma50_px": 269.1482,
+   "close": 285.00000368265466,
+   "sma50_px": 269.206,
    "liquid": true,
    "sma50": true,
-   "atr": 7.37,
+   "atr": 7.3,
    "spread": 0.83,
-   "from_hi": -16.2,
+   "from_hi": -15.3,
    "track": null
   },
   "SNFC": {
@@ -2162,13 +2162,13 @@
   "APSW": {
    "score": null,
    "status": "مراقبة",
-   "close": 7.5,
-   "sma50_px": 7.8258,
+   "close": 7.43,
+   "sma50_px": 7.8244,
    "liquid": false,
    "sma50": false,
-   "atr": 3.75,
+   "atr": 3.79,
    "spread": 0.62,
-   "from_hi": -21.9,
+   "from_hi": -22.6,
    "track": {
     "n": 1,
     "win": 1,
@@ -2204,13 +2204,13 @@
   "ACGC": {
    "score": 0.8235,
    "status": "مراقبة",
-   "close": 13.830354534987862,
-   "sma50_px": 13.5764,
+   "close": 13.880283612731501,
+   "sma50_px": 13.5774,
    "liquid": true,
    "sma50": true,
-   "atr": 3.35,
+   "atr": 3.34,
    "spread": 0.78,
-   "from_hi": -10.5,
+   "from_hi": -10.2,
    "track": {
     "n": 9,
     "win": 5,
@@ -2225,25 +2225,25 @@
   "AXPH": {
    "score": 0.6941,
    "status": "مراقبة",
-   "close": 1310.8200341382783,
-   "sma50_px": 1352.9792,
+   "close": 1314.9900342468795,
+   "sma50_px": 1353.0626,
    "liquid": true,
    "sma50": false,
-   "atr": 4.4,
+   "atr": 4.39,
    "spread": 0.05,
-   "from_hi": -18.5,
+   "from_hi": -18.3,
    "track": null
   },
   "ADCI": {
    "score": 0.8824,
    "status": "مراقبة",
-   "close": 238.62000182753164,
-   "sma50_px": 253.4139,
+   "close": 238.00000182278322,
+   "sma50_px": 253.4015,
    "liquid": true,
    "sma50": false,
-   "atr": 4.02,
+   "atr": 4.03,
    "spread": 0.05,
-   "from_hi": -22.0,
+   "from_hi": -22.2,
    "track": null
   },
   "CPCI": {
@@ -2273,13 +2273,13 @@
   "MIPH": {
    "score": null,
    "status": "مراقبة",
-   "close": 771.5965283525189,
-   "sma50_px": 786.5257,
+   "close": 763.8486365830116,
+   "sma50_px": 786.3708,
    "liquid": false,
    "sma50": false,
-   "atr": 3.95,
+   "atr": 3.99,
    "spread": 0.46,
-   "from_hi": -18.0,
+   "from_hi": -18.8,
    "track": null
   },
   "NINH": {
@@ -2321,13 +2321,13 @@
   "EGBE": {
    "score": null,
    "status": "مراقبة",
-   "close": 0.4920020250053058,
-   "sma50_px": 0.5045,
+   "close": 0.49699190355505535,
+   "sma50_px": 0.5046,
    "liquid": false,
    "sma50": false,
-   "atr": 1.83,
+   "atr": 1.81,
    "spread": 0.44,
-   "from_hi": -12.6,
+   "from_hi": -11.7,
    "track": null
   },
   "SAUD": {
@@ -2378,13 +2378,13 @@
   "KWIN": {
    "score": 0.0647,
    "status": "مراقبة",
-   "close": 67.6399971693005,
-   "sma50_px": 70.4926,
+   "close": 67.99999715423468,
+   "sma50_px": 70.4998,
    "liquid": true,
    "sma50": false,
-   "atr": 7.92,
+   "atr": 7.87,
    "spread": 0.05,
-   "from_hi": -44.0,
+   "from_hi": -43.7,
    "track": null
   },
   "FAIT": {
@@ -2423,13 +2423,13 @@
   "CANA": {
    "score": 0.6882,
    "status": "مراقبة",
-   "close": 32.55000123320567,
-   "sma50_px": 40.1959,
+   "close": 32.490001230932485,
+   "sma50_px": 40.1947,
    "liquid": true,
    "sma50": true,
-   "atr": 3.85,
+   "atr": 3.86,
    "spread": 0.05,
-   "from_hi": -32.9,
+   "from_hi": -33.0,
    "track": {
     "n": 2,
     "win": 1,
@@ -2444,8 +2444,8 @@
   "CAED": {
    "score": 0.0588,
    "status": "مراقبة",
-   "close": 100.13999691932432,
-   "sma50_px": 103.3952,
+   "close": 100.09999692055486,
+   "sma50_px": 103.3944,
    "liquid": true,
    "sma50": false,
    "atr": 7.84,
@@ -2456,17 +2456,17 @@
   "EALR": {
    "score": 0.2941,
    "status": "مراقبة",
-   "close": 294.8600037800517,
-   "sma50_px": 307.9426,
+   "close": 294.0500037696676,
+   "sma50_px": 307.9264,
    "liquid": true,
    "sma50": false,
-   "atr": 5.82,
+   "atr": 5.84,
    "spread": 0.05,
-   "from_hi": -35.3,
+   "from_hi": -35.5,
    "track": null
   },
   "AALR": {
-   "score": 0.2353,
+   "score": 0.2412,
    "status": "مراقبة",
    "close": 224.97999559033738,
    "sma50_px": 240.9834,
@@ -2501,13 +2501,13 @@
   "NEDA": {
    "score": null,
    "status": "مراقبة",
-   "close": 2.4903704089882934,
-   "sma50_px": 2.5484,
+   "close": 2.4498765811998657,
+   "sma50_px": 2.5476,
    "liquid": false,
    "sma50": false,
-   "atr": 3.85,
+   "atr": 3.91,
    "spread": 2.13,
-   "from_hi": -22.2,
+   "from_hi": -23.4,
    "track": null
   },
   "WKOL": {
@@ -2591,25 +2591,25 @@
   "EDFM": {
    "score": null,
    "status": "مراقبة",
-   "close": 350.17268050217467,
-   "sma50_px": 362.2102,
+   "close": 355.3614547505605,
+   "sma50_px": 362.3139,
    "liquid": false,
    "sma50": false,
-   "atr": 4.35,
+   "atr": 4.29,
    "spread": 0.96,
-   "from_hi": -11.8,
+   "from_hi": -10.5,
    "track": null
   },
   "GSSC": {
    "score": 0.5353,
    "status": "مراقبة",
-   "close": 225.67,
-   "sma50_px": 263.695,
+   "close": 226.99,
+   "sma50_px": 263.7214,
    "liquid": true,
    "sma50": false,
-   "atr": 5.62,
+   "atr": 5.59,
    "spread": 0.05,
-   "from_hi": -29.3,
+   "from_hi": -28.9,
    "track": {
     "n": 1,
     "win": 0,
@@ -2636,13 +2636,13 @@
   "CEFM": {
    "score": 0.5176,
    "status": "مراقبة",
-   "close": 123.85999748132119,
-   "sma50_px": 123.6993,
+   "close": 124.79999746220639,
+   "sma50_px": 123.7181,
    "liquid": true,
    "sma50": true,
-   "atr": 6.14,
+   "atr": 6.09,
    "spread": 0.05,
-   "from_hi": -14.3,
+   "from_hi": -13.7,
    "track": null
   },
   "MILS": {
@@ -2672,13 +2672,13 @@
   "UEFM": {
    "score": 0.4294,
    "status": "مراقبة",
-   "close": 475.71995584824504,
-   "sma50_px": 482.0382,
+   "close": 482.05088682799783,
+   "sma50_px": 482.1648,
    "liquid": true,
    "sma50": false,
-   "atr": 5.07,
+   "atr": 5.01,
    "spread": 1.16,
-   "from_hi": -17.3,
+   "from_hi": -16.2,
    "track": null
   },
   "MFSC": {
@@ -2717,13 +2717,13 @@
   "PHTV": {
    "score": null,
    "status": "مراقبة",
-   "close": 330.0,
-   "sma50_px": 332.6278,
+   "close": 327.5,
+   "sma50_px": 332.5778,
    "liquid": false,
    "sma50": false,
-   "atr": 4.08,
+   "atr": 4.12,
    "spread": 0.6,
-   "from_hi": -20.0,
+   "from_hi": -20.6,
    "track": null
   },
   "ROTO": {
@@ -2741,13 +2741,13 @@
   "TRTO": {
    "score": null,
    "status": "مراقبة",
-   "close": 0.06101694778870728,
+   "close": 0.05999999865889549,
    "sma50_px": 0.0602,
    "liquid": false,
-   "sma50": true,
-   "atr": 3.05,
+   "sma50": false,
+   "atr": 3.1,
    "spread": 2.66,
-   "from_hi": -24.7,
+   "from_hi": -25.9,
    "track": null
   },
   "EPPK": {
@@ -2765,13 +2765,13 @@
   "RAKT": {
    "score": null,
    "status": "مراقبة",
-   "close": 22.469999313354492,
-   "sma50_px": 22.363,
+   "close": 21.86999933168949,
+   "sma50_px": 22.351,
    "liquid": false,
-   "sma50": true,
-   "atr": 5.1,
+   "sma50": false,
+   "atr": 5.24,
    "spread": 1.47,
-   "from_hi": -13.6,
+   "from_hi": -15.9,
    "track": null
   },
   "RUBX": {
@@ -2789,13 +2789,13 @@
   "SCTS": {
    "score": 0.4647,
    "status": "مراقبة",
-   "close": 453.6599950842468,
-   "sma50_px": 509.75,
+   "close": 452.0199951020174,
+   "sma50_px": 509.7172,
    "liquid": true,
    "sma50": false,
-   "atr": 3.73,
+   "atr": 3.74,
    "spread": 1.19,
-   "from_hi": -32.9,
+   "from_hi": -33.1,
    "track": null
   },
   "ALUM": {
@@ -2855,13 +2855,13 @@
   "ECAP": {
    "score": 0.9471,
    "status": "مراقبة",
-   "close": 28.150000076922435,
-   "sma50_px": 28.748,
+   "close": 28.590000078124778,
+   "sma50_px": 28.7568,
    "liquid": true,
    "sma50": false,
-   "atr": 3.74,
+   "atr": 3.69,
    "spread": 0.17,
-   "from_hi": -32.5,
+   "from_hi": -31.4,
    "track": {
     "n": 1,
     "win": 1,
@@ -2948,13 +2948,13 @@
   "ELNA": {
    "score": null,
    "status": "مراقبة",
-   "close": 43.44819861319161,
-   "sma50_px": 38.0226,
+   "close": 41.27999877929687,
+   "sma50_px": 37.9792,
    "liquid": false,
    "sma50": true,
-   "atr": 4.42,
+   "atr": 4.65,
    "spread": 2.3,
-   "from_hi": -12.1,
+   "from_hi": -16.5,
    "track": null
   },
   "ADPC": {
@@ -2972,37 +2972,37 @@
   "GMCI": {
    "score": null,
    "status": "مراقبة",
-   "close": 1.4116666316986084,
-   "sma50_px": 1.5842,
+   "close": 1.4758332967758179,
+   "sma50_px": 1.5855,
    "liquid": false,
    "sma50": false,
-   "atr": 6.31,
+   "atr": 6.04,
    "spread": 1.15,
-   "from_hi": -36.7,
+   "from_hi": -33.8,
    "track": null
   },
   "SEIG": {
    "score": 0.0706,
    "status": "مراقبة",
-   "close": 218.72999328029573,
-   "sma50_px": 217.4558,
+   "close": 217.9999933027224,
+   "sma50_px": 217.4412,
    "liquid": true,
    "sma50": true,
-   "atr": 6.46,
+   "atr": 6.48,
    "spread": 0.05,
-   "from_hi": -21.3,
+   "from_hi": -21.6,
    "track": null
   },
   "PRMH": {
-   "score": 0.2412,
+   "score": 0.2353,
    "status": "مراقبة",
-   "close": 2.0599999902260246,
-   "sma50_px": 2.1486,
+   "close": 2.069999990178578,
+   "sma50_px": 2.1488,
    "liquid": true,
    "sma50": false,
    "atr": 8.0,
    "spread": 0.24,
-   "from_hi": -29.0,
+   "from_hi": -28.6,
    "track": null
   },
   "AREH": {
@@ -3053,13 +3053,13 @@
   "EOSB": {
    "score": null,
    "status": "مراقبة",
-   "close": 1.6000617426118733,
-   "sma50_px": 1.5904,
+   "close": 1.5901234709186318,
+   "sma50_px": 1.5902,
    "liquid": false,
-   "sma50": true,
-   "atr": 4.86,
+   "sma50": false,
+   "atr": 4.89,
    "spread": 3.0,
-   "from_hi": -2.4,
+   "from_hi": -3.0,
    "track": null
   },
   "GRCA": {
@@ -3077,13 +3077,13 @@
   "AMPI": {
    "score": null,
    "status": "مراقبة",
-   "close": 2.3100428519842446,
-   "sma50_px": 2.4894,
+   "close": 2.3399140957599034,
+   "sma50_px": 2.49,
    "liquid": false,
    "sma50": false,
-   "atr": 5.01,
+   "atr": 4.94,
    "spread": 0.65,
-   "from_hi": -26.4,
+   "from_hi": -25.5,
    "track": null
   },
   "BIGP": {
@@ -3113,13 +3113,13 @@
   "FERC": {
    "score": 0.3471,
    "status": "مراقبة",
-   "close": 63.160000458780594,
-   "sma50_px": 67.572,
+   "close": 63.780000463284146,
+   "sma50_px": 67.5844,
    "liquid": true,
    "sma50": false,
-   "atr": 4.21,
+   "atr": 4.17,
    "spread": 0.18,
-   "from_hi": -24.5,
+   "from_hi": -23.8,
    "track": {
     "n": 1,
     "win": 0,
@@ -3170,13 +3170,13 @@
   "RKAZ": {
    "score": null,
    "status": "مراقبة",
-   "close": 3.7414068444000783,
-   "sma50_px": 4.5498,
+   "close": 3.8444759034744607,
+   "sma50_px": 4.5519,
    "liquid": false,
    "sma50": false,
    "atr": 8.0,
    "spread": 1.08,
-   "from_hi": -38.2,
+   "from_hi": -36.5,
    "track": null
   },
   "ELWA": {
@@ -3203,13 +3203,13 @@
   "IBCT": {
    "score": null,
    "status": "مراقبة",
-   "close": 10.1207471560506,
-   "sma50_px": 10.8378,
+   "close": 10.180106376907199,
+   "sma50_px": 10.839,
    "liquid": false,
    "sma50": false,
-   "atr": 5.11,
+   "atr": 5.08,
    "spread": 0.05,
-   "from_hi": -31.2,
+   "from_hi": -30.7,
    "track": null
   },
   "CICH": {
@@ -3269,25 +3269,25 @@
   "MMAT": {
    "score": null,
    "status": "مراقبة",
-   "close": 4.730128013170682,
-   "sma50_px": 4.8228,
+   "close": 4.77029895171141,
+   "sma50_px": 4.8236,
    "liquid": false,
    "sma50": false,
-   "atr": 5.3,
+   "atr": 5.26,
    "spread": 1.25,
-   "from_hi": -16.9,
+   "from_hi": -16.2,
    "track": null
   },
   "FNAR": {
    "score": 0.2588,
    "status": "مراقبة",
-   "close": 9.637966804979252,
-   "sma50_px": 11.5228,
+   "close": 9.697095435684647,
+   "sma50_px": 11.5239,
    "liquid": true,
    "sma50": false,
-   "atr": 5.63,
+   "atr": 5.59,
    "spread": 0.05,
-   "from_hi": -36.3,
+   "from_hi": -36.0,
    "track": null
   },
   "MBEG": {
@@ -3305,13 +3305,13 @@
   "DOMT": {
    "score": 0.7,
    "status": "مراقبة",
-   "close": 24.16099697094414,
-   "sma50_px": 24.1508,
+   "close": 24.529943272192565,
+   "sma50_px": 24.1582,
    "liquid": true,
    "sma50": true,
-   "atr": 5.01,
+   "atr": 4.93,
    "spread": 1.03,
-   "from_hi": -19.5,
+   "from_hi": -18.2,
    "track": {
     "n": 5,
     "win": 2,
@@ -3383,13 +3383,13 @@
   "TALM": {
    "score": 0.4353,
    "status": "مراقبة",
-   "close": 20.020000765616434,
-   "sma50_px": 20.2384,
+   "close": 20.10000076867584,
+   "sma50_px": 20.24,
    "liquid": true,
    "sma50": false,
-   "atr": 3.34,
+   "atr": 3.33,
    "spread": 0.05,
-   "from_hi": -12.6,
+   "from_hi": -12.2,
    "track": {
     "n": 2,
     "win": 2,
@@ -3425,13 +3425,13 @@
   "FTNS": {
    "score": null,
    "status": "مراقبة",
-   "close": 0.9060099971294403,
-   "sma50_px": 1.0901,
+   "close": 0.9200566637516022,
+   "sma50_px": 1.0904,
    "liquid": false,
    "sma50": false,
-   "atr": 5.17,
+   "atr": 5.09,
    "spread": 0.54,
-   "from_hi": -37.9,
+   "from_hi": -37.0,
    "track": null
   },
   "AMES": {
