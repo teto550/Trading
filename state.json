@@ -3781,7 +3781,7 @@
       ],
       "last_signal": "NONE",
       "initialized": false,
-      "seed_failed_on": "2026-11-26"
+      "seed_failed_on": "2026-11-29"
     },
     "VLMRA.CA": {
       "dates": [
@@ -3852,7 +3852,7 @@
       ],
       "last_signal": "NONE",
       "initialized": false,
-      "seed_failed_on": "2026-11-26"
+      "seed_failed_on": "2026-11-29"
     },
     "ACTF.CA": {
       "dates": [
@@ -3923,7 +3923,7 @@
       ],
       "last_signal": "NONE",
       "initialized": false,
-      "seed_failed_on": "2026-11-26"
+      "seed_failed_on": "2026-11-29"
     },
     "ATLC.CA": {
       "dates": [
@@ -4506,7 +4506,7 @@
       ],
       "last_signal": "NONE",
       "initialized": false,
-      "seed_failed_on": "2026-11-26"
+      "seed_failed_on": "2026-11-29"
     },
     "AIHC.CA": {
       "dates": [
@@ -4569,7 +4569,7 @@
       ],
       "last_signal": "NONE",
       "initialized": false,
-      "seed_failed_on": "2026-11-26"
+      "seed_failed_on": "2026-11-29"
     },
     "ARCC.CA": {
       "dates": [
@@ -5153,7 +5153,7 @@
       ],
       "last_signal": "NONE",
       "initialized": false,
-      "seed_failed_on": "2026-11-26"
+      "seed_failed_on": "2026-11-29"
     },
     "COSG.CA": {
       "dates": [
@@ -8499,7 +8499,7 @@
       ],
       "last_signal": "NONE",
       "initialized": false,
-      "seed_failed_on": "2026-11-26"
+      "seed_failed_on": "2026-11-29"
     },
     "GPIM.CA": {
       "dates": [
@@ -8570,7 +8570,7 @@
       ],
       "last_signal": "NONE",
       "initialized": false,
-      "seed_failed_on": "2026-11-26"
+      "seed_failed_on": "2026-11-29"
     },
     "HDBK.CA": {
       "dates": [
@@ -11841,7 +11841,7 @@
       ],
       "last_signal": "NONE",
       "initialized": false,
-      "seed_failed_on": "2026-11-26"
+      "seed_failed_on": "2026-11-29"
     },
     "MOED.CA": {
       "dates": [
@@ -12041,7 +12041,7 @@
       ],
       "last_signal": "NONE",
       "initialized": false,
-      "seed_failed_on": "2026-11-26"
+      "seed_failed_on": "2026-11-29"
     },
     "UNIP.CA": {
       "dates": [
@@ -13512,7 +13512,7 @@
       ],
       "last_signal": "NONE",
       "initialized": false,
-      "seed_failed_on": "2026-11-26",
+      "seed_failed_on": "2026-11-29",
       "spike_warned_on": "2026-11-04"
     },
     "SUGR.CA": {
@@ -14218,7 +14218,7 @@
       ],
       "last_signal": "NONE",
       "initialized": false,
-      "seed_failed_on": "2026-11-26"
+      "seed_failed_on": "2026-11-29"
     },
     "IRAX.CA": {
       "dates": [
@@ -14283,7 +14283,7 @@
       ],
       "last_signal": "NONE",
       "initialized": false,
-      "seed_failed_on": "2026-11-26",
+      "seed_failed_on": "2026-11-29",
       "spike_warned_on": "2026-11-23"
     },
     "CRST.CA": {
@@ -14353,7 +14353,7 @@
       ],
       "last_signal": "NONE",
       "initialized": false,
-      "seed_failed_on": "2026-11-26",
+      "seed_failed_on": "2026-11-29",
       "spike_warned_on": "2026-11-23"
     },
     "RTVC.CA": {
@@ -15316,7 +15316,7 @@
       ],
       "last_signal": "NONE",
       "initialized": false,
-      "seed_failed_on": "2026-11-26"
+      "seed_failed_on": "2026-11-29"
     },
     "AXPH.CA": {
       "dates": [
@@ -17048,7 +17048,7 @@
       ],
       "last_signal": "NONE",
       "initialized": false,
-      "seed_failed_on": "2026-11-26"
+      "seed_failed_on": "2026-11-29"
     },
     "FAIT.CA": {
       "dates": [
@@ -17374,7 +17374,7 @@
       ],
       "last_signal": "NONE",
       "initialized": false,
-      "seed_failed_on": "2026-11-26"
+      "seed_failed_on": "2026-11-29"
     },
     "CANA.CA": {
       "dates": [
@@ -18722,7 +18722,7 @@
       ],
       "last_signal": "NONE",
       "initialized": false,
-      "seed_failed_on": "2026-11-26"
+      "seed_failed_on": "2026-11-29"
     },
     "UASG.CA": {
       "dates": [
@@ -18781,7 +18781,7 @@
       ],
       "last_signal": "NONE",
       "initialized": false,
-      "seed_failed_on": "2026-11-26",
+      "seed_failed_on": "2026-11-29",
       "spike_warned_on": "2026-10-28"
     },
     "AFMC.CA": {
@@ -20001,7 +20001,7 @@
       ],
       "last_signal": "NONE",
       "initialized": false,
-      "seed_failed_on": "2026-11-26"
+      "seed_failed_on": "2026-11-29"
     },
     "MHOT.CA": {
       "dates": [
@@ -20707,7 +20707,7 @@
       ],
       "last_signal": "NONE",
       "initialized": false,
-      "seed_failed_on": "2026-11-26"
+      "seed_failed_on": "2026-11-29"
     },
     "RAKT.CA": {
       "dates": [
@@ -21152,7 +21152,7 @@
       ],
       "last_signal": "NONE",
       "initialized": false,
-      "seed_failed_on": "2026-11-26"
+      "seed_failed_on": "2026-11-29"
     },
     "ALUM.CA": {
       "dates": [
@@ -21342,7 +21342,7 @@
       ],
       "last_signal": "NONE",
       "initialized": false,
-      "seed_failed_on": "2026-11-26"
+      "seed_failed_on": "2026-11-29"
     },
     "GGCC.CA": {
       "dates": [
@@ -21531,7 +21531,7 @@
       ],
       "last_signal": "NONE",
       "initialized": false,
-      "seed_failed_on": "2026-11-26",
+      "seed_failed_on": "2026-11-29",
       "spike_warned_on": "2026-11-09"
     },
     "SUCE.CA": {
@@ -21595,7 +21595,7 @@
       ],
       "last_signal": "NONE",
       "initialized": false,
-      "seed_failed_on": "2026-11-26",
+      "seed_failed_on": "2026-11-29",
       "spike_warned_on": "2026-10-28"
     },
     "TORA.CA": {
@@ -21661,7 +21661,7 @@
       ],
       "last_signal": "NONE",
       "initialized": false,
-      "seed_failed_on": "2026-11-26"
+      "seed_failed_on": "2026-11-29"
     },
     "DCRC.CA": {
       "dates": [
@@ -21718,7 +21718,7 @@
       ],
       "last_signal": "NONE",
       "initialized": false,
-      "seed_failed_on": "2026-11-26",
+      "seed_failed_on": "2026-11-29",
       "spike_warned_on": "2026-11-09"
     },
     "EBSC.CA": {
@@ -22171,7 +22171,7 @@
       ],
       "last_signal": "NONE",
       "initialized": false,
-      "seed_failed_on": "2026-11-26"
+      "seed_failed_on": "2026-11-29"
     },
     "CFGH.CA": {
       "dates": [
@@ -22752,7 +22752,7 @@
       ],
       "last_signal": "NONE",
       "initialized": false,
-      "seed_failed_on": "2026-11-26"
+      "seed_failed_on": "2026-11-29"
     },
     "CERA.CA": {
       "dates": [
@@ -23197,7 +23197,7 @@
       ],
       "last_signal": "NONE",
       "initialized": false,
-      "seed_failed_on": "2026-11-26"
+      "seed_failed_on": "2026-11-29"
     },
     "HCFI.CA": {
       "dates": [
@@ -23258,7 +23258,7 @@
       ],
       "last_signal": "NONE",
       "initialized": false,
-      "seed_failed_on": "2026-11-26"
+      "seed_failed_on": "2026-11-29"
     },
     "ADPC.CA": {
       "dates": [
@@ -23584,7 +23584,7 @@
       ],
       "last_signal": "NONE",
       "initialized": false,
-      "seed_failed_on": "2026-11-26"
+      "seed_failed_on": "2026-11-29"
     },
     "SEIG.CA": {
       "dates": [
@@ -24800,7 +24800,7 @@
       ],
       "last_signal": "NONE",
       "initialized": false,
-      "seed_failed_on": "2026-11-26"
+      "seed_failed_on": "2026-11-29"
     },
     "APPC.CA": {
       "dates": [
@@ -24865,7 +24865,7 @@
       ],
       "last_signal": "NONE",
       "initialized": false,
-      "seed_failed_on": "2026-11-26"
+      "seed_failed_on": "2026-11-29"
     },
     "MKIT.CA": {
       "dates": [
@@ -25803,7 +25803,7 @@
       ],
       "last_signal": "NONE",
       "initialized": false,
-      "seed_failed_on": "2026-11-26"
+      "seed_failed_on": "2026-11-29"
     },
     "IBCT.CA": {
       "dates": [
@@ -25992,7 +25992,7 @@
       ],
       "last_signal": "NONE",
       "initialized": false,
-      "seed_failed_on": "2026-11-26"
+      "seed_failed_on": "2026-11-29"
     },
     "CICH.CA": {
       "dates": [
@@ -26307,7 +26307,7 @@
       ],
       "last_signal": "NONE",
       "initialized": false,
-      "seed_failed_on": "2026-11-26",
+      "seed_failed_on": "2026-11-29",
       "spike_warned_on": "2026-10-28"
     },
     "RACC.CA": {
@@ -26625,7 +26625,7 @@
       ],
       "last_signal": "NONE",
       "initialized": false,
-      "seed_failed_on": "2026-11-26"
+      "seed_failed_on": "2026-11-29"
     },
     "FNAR.CA": {
       "dates": [
@@ -26822,7 +26822,7 @@
       ],
       "last_signal": "NONE",
       "initialized": false,
-      "seed_failed_on": "2026-11-26"
+      "seed_failed_on": "2026-11-29"
     },
     "MBEG.CA": {
       "dates": [
@@ -27276,7 +27276,7 @@
       ],
       "last_signal": "NONE",
       "initialized": false,
-      "seed_failed_on": "2026-11-26"
+      "seed_failed_on": "2026-11-29"
     },
     "OLFI.CA": {
       "dates": [
@@ -27473,7 +27473,7 @@
       ],
       "last_signal": "NONE",
       "initialized": false,
-      "seed_failed_on": "2026-11-26"
+      "seed_failed_on": "2026-11-29"
     },
     "UPMS.CA": {
       "dates": [
@@ -27514,7 +27514,7 @@
       ],
       "last_signal": "NONE",
       "initialized": false,
-      "seed_failed_on": "2026-11-26"
+      "seed_failed_on": "2026-11-29"
     },
     "ACAMD.CA": {
       "dates": [
@@ -27967,7 +27967,7 @@
       ],
       "last_signal": "NONE",
       "initialized": false,
-      "seed_failed_on": "2026-11-26"
+      "seed_failed_on": "2026-11-29"
     },
     "ACAP.CA": {
       "dates": [
@@ -28036,7 +28036,7 @@
       ],
       "last_signal": "NONE",
       "initialized": false,
-      "seed_failed_on": "2026-11-26"
+      "seed_failed_on": "2026-11-29"
     },
     "LUTS.CA": {
       "dates": [
@@ -28359,7 +28359,7 @@
       ],
       "last_signal": "NONE",
       "initialized": false,
-      "seed_failed_on": "2026-11-26"
+      "seed_failed_on": "2026-11-29"
     },
     "PHGC.CA": {
       "dates": [
@@ -28428,7 +28428,7 @@
       ],
       "last_signal": "NONE",
       "initialized": false,
-      "seed_failed_on": "2026-11-26"
+      "seed_failed_on": "2026-11-29"
     },
     "GTEX.CA": {
       "dates": [
@@ -28467,7 +28467,7 @@
       ],
       "last_signal": "NONE",
       "initialized": false,
-      "seed_failed_on": "2026-11-26"
+      "seed_failed_on": "2026-11-29"
     },
     "GGRN.CA": {
       "dates": [
@@ -28536,7 +28536,7 @@
       ],
       "last_signal": "NONE",
       "initialized": false,
-      "seed_failed_on": "2026-11-26"
+      "seed_failed_on": "2026-11-29"
     },
     "HBCO.CA": {
       "dates": [
@@ -28605,7 +28605,7 @@
       ],
       "last_signal": "NONE",
       "initialized": false,
-      "seed_failed_on": "2026-11-26"
+      "seed_failed_on": "2026-11-29"
     },
     "CPME.CA": {
       "dates": [
@@ -28674,7 +28674,7 @@
       ],
       "last_signal": "NONE",
       "initialized": false,
-      "seed_failed_on": "2026-11-26"
+      "seed_failed_on": "2026-11-29"
     },
     "TWSA.CA": {
       "dates": [
@@ -28743,7 +28743,7 @@
       ],
       "last_signal": "NONE",
       "initialized": false,
-      "seed_failed_on": "2026-11-26"
+      "seed_failed_on": "2026-11-29"
     },
     "KORA.CA": {
       "dates": [
@@ -28806,7 +28806,7 @@
       ],
       "last_signal": "NONE",
       "initialized": false,
-      "seed_failed_on": "2026-11-26",
+      "seed_failed_on": "2026-11-29",
       "spike_warned_on": "2026-10-15"
     },
     "AMES.CA": {
@@ -30405,64 +30405,57 @@
     ],
     "tg_offset": 629990218,
     "report_date": "2026-11-26",
-    "morning_date": "2026-11-26",
+    "morning_date": "2026-11-29",
     "morning_picks": {
-      "date": "2026-11-26",
+      "date": "2026-11-29",
       "top": [
-        "EFIH",
-        "ETRS",
+        "ICFC",
+        "EFID",
+        "AJWA",
         "LCSW",
-        "CANA",
-        "AJWA"
+        "FAIT"
       ],
       "all": [
-        "EFIH",
-        "ETRS",
-        "LCSW",
-        "CANA",
-        "AJWA",
-        "FIRE",
-        "CEFM",
-        "AIFI",
         "ICFC",
-        "ZEOT",
-        "DOMT",
-        "FAIT",
         "EFID",
+        "AJWA",
+        "LCSW",
+        "FAIT",
+        "ETRS",
+        "CANA",
+        "FIRE",
+        "SNFC",
+        "EFIH",
+        "AIFI",
+        "SDTI",
+        "ZEOT",
         "HRHO",
         "CSAG",
-        "PHTV",
         "ACGC",
         "MICH",
-        "ENGC",
-        "SCEM",
         "INFI",
+        "SCEM",
         "MOSC",
-        "MENA",
         "GRCA",
         "BIOC",
-        "SNFC",
         "ETEL",
-        "SDTI",
-        "INEG",
-        "ARAB",
+        "DOMT",
         "ORHD",
-        "AFDI",
+        "ARAB",
+        "PHTV",
         "EEII",
-        "EGBE",
-        "UEFM",
         "RTVC",
+        "AFDI",
         "SEIG",
-        "SPIN",
+        "RAYA",
+        "MPRC",
         "COPR",
+        "MENA",
         "EAST",
-        "CAED",
-        "FWRY",
-        "IBCT",
-        "SWDY",
-        "COSG",
         "KABO",
+        "SWDY",
         "SMFR",
+        "COSG",
         "CLHO"
       ]
     },
