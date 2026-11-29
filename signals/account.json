@@ -1,24 +1,37 @@
 {
  "capital": 100000.0,
- "cash": 100000.0,
+ "cash": 87500.28046,
  "fee": 0.002,
  "start": "2026-11-23",
  "last_date": "2026-11-26",
- "pos": {},
- "orders": [
+ "pos": {
+  "SNFC": {
+   "shares": 1100,
+   "entry_px": 11.3407,
+   "entry_date": "2026-11-29",
+   "cost": 12499.71954,
+   "peak_px": 11.3407,
+   "last_px": 11.3407,
+   "atr": 0.02039006222928504,
+   "days": 0,
+   "last_date": "",
+   "slip": 0.0053844388610315725
+  }
+ },
+ "orders": [],
+ "history": [
   {
+   "date": "2026-11-29",
+   "time": "10:17",
    "side": "buy",
    "name": "SNFC",
-   "why": "signal",
-   "decided": "2026-11-26",
-   "budget": 12500.0,
-   "ref_px": 11.280000418503656,
-   "slip": 0.0053844388610315725,
-   "atr": 0.02039006222928504,
-   "score": 0.9882
+   "shares": 1100,
+   "price": 11.3407,
+   "amount": 12474.77,
+   "fee": 24.95,
+   "why": "signal"
   }
  ],
- "history": [],
  "equity": [
   [
    "2026-11-23",
@@ -42,12 +55,12 @@
   ]
  ],
  "alerts": {
-  "date": "2026-11-26",
+  "date": "2026-11-29",
   "warned": [],
   "turned": [
-   "PHTV",
    "SDTI"
-  ]
+  ],
+  "broke": []
  },
  "interest_date": "2026-11-26"
 }
