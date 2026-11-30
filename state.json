@@ -123,7 +123,7 @@
         126.0,
         124.25,
         125.12,
-        125.51
+        125.11
       ],
       "last_signal": "SELL",
       "initialized": true
@@ -251,7 +251,7 @@
         25.0,
         24.61,
         24.6,
-        24.9
+        24.91
       ],
       "last_signal": "BUY",
       "initialized": true
@@ -379,7 +379,7 @@
         20.7,
         21.3,
         21.0,
-        21.3
+        21.31
       ],
       "last_signal": "BUY",
       "initialized": true
@@ -507,7 +507,7 @@
         73.56,
         73.49,
         73.41,
-        73.83
+        73.74
       ],
       "last_signal": "SELL",
       "initialized": true
@@ -635,7 +635,7 @@
         45.93,
         45.98,
         46.41,
-        47.23
+        47.4
       ],
       "last_signal": "SELL",
       "initialized": true
@@ -763,7 +763,7 @@
         31.26,
         30.87,
         31.15,
-        31.04
+        31.89
       ],
       "last_signal": "SELL",
       "initialized": true
@@ -891,7 +891,7 @@
         11.9,
         12.0,
         11.95,
-        11.93
+        11.92
       ],
       "last_signal": "SELL",
       "initialized": true
@@ -1147,7 +1147,7 @@
         5.62,
         5.52,
         5.57,
-        5.82
+        5.78
       ],
       "last_signal": "NONE",
       "initialized": true
@@ -1275,7 +1275,7 @@
         14.2,
         14.4,
         14.7,
-        14.82
+        14.73
       ],
       "last_signal": "BUY",
       "initialized": true
@@ -1403,7 +1403,7 @@
         33.03,
         33.03,
         33.9,
-        35.9
+        35.5
       ],
       "last_signal": "BUY",
       "initialized": true
@@ -1531,7 +1531,7 @@
         293.35,
         292.5,
         299.5,
-        301.0
+        301.15
       ],
       "last_signal": "NONE",
       "initialized": true
@@ -1659,9 +1659,9 @@
         12.03,
         12.25,
         12.5,
-        12.39
+        12.6
       ],
-      "last_signal": "SELL",
+      "last_signal": "BUY",
       "initialized": true
     },
     "ETEL.CA": {
@@ -1787,7 +1787,7 @@
         139.2,
         135.9,
         137.0,
-        135.01
+        134.05
       ],
       "last_signal": "SELL",
       "initialized": true
@@ -1915,7 +1915,7 @@
         17.25,
         17.2,
         17.25,
-        17.61
+        17.67
       ],
       "last_signal": "SELL",
       "initialized": true
@@ -2043,7 +2043,7 @@
         21.8,
         21.47,
         21.89,
-        21.91
+        21.87
       ],
       "last_signal": "SELL",
       "initialized": true
@@ -2171,7 +2171,7 @@
         6.23,
         6.3,
         6.57,
-        6.67
+        6.7
       ],
       "last_signal": "NONE",
       "initialized": true
@@ -2299,7 +2299,7 @@
         26.33,
         26.98,
         26.82,
-        26.86
+        26.75
       ],
       "last_signal": "BUY",
       "initialized": true
@@ -2555,7 +2555,7 @@
         21.85,
         21.72,
         22.17,
-        22.23
+        22.35
       ],
       "last_signal": "NONE",
       "initialized": true
@@ -2683,7 +2683,7 @@
         174.31,
         173.49,
         177.61,
-        179.51
+        178.9
       ],
       "last_signal": "NONE",
       "initialized": true
@@ -2811,7 +2811,7 @@
         37.01,
         36.79,
         36.79,
-        37.53
+        37.58
       ],
       "last_signal": "SELL",
       "initialized": true
@@ -2939,7 +2939,7 @@
         763.0,
         790.0,
         780.02,
-        784.0
+        783.5
       ],
       "last_signal": "SELL",
       "initialized": true,
@@ -3068,7 +3068,7 @@
         10.38,
         10.45,
         10.88,
-        10.91
+        10.89
       ],
       "last_signal": "BUY",
       "initialized": true,
@@ -3197,7 +3197,7 @@
         11.35,
         11.34,
         11.11,
-        11.22
+        11.28
       ],
       "last_signal": "NONE",
       "initialized": true
@@ -3325,7 +3325,7 @@
         5.76,
         6.06,
         6.2,
-        6.46
+        6.44
       ],
       "last_signal": "BUY",
       "initialized": true
@@ -3453,7 +3453,7 @@
         5.05,
         5.01,
         5.08,
-        5.09
+        5.11
       ],
       "last_signal": "SELL",
       "initialized": true
@@ -3581,7 +3581,7 @@
         14.76,
         14.7,
         15.0,
-        15.18
+        15.1
       ],
       "last_signal": "NONE",
       "initialized": true
@@ -3709,7 +3709,7 @@
         78.95,
         79.24,
         81.0,
-        84.74
+        84.5
       ],
       "last_signal": "NONE",
       "initialized": true
@@ -3781,7 +3781,7 @@
         0.647,
         0.644,
         0.646,
-        0.644
+        0.645
       ],
       "last_signal": "NONE",
       "initialized": false,
@@ -3856,7 +3856,7 @@
         25.55,
         25.9,
         26.0,
-        25.57
+        25.58
       ],
       "last_signal": "NONE",
       "initialized": false,
@@ -4188,7 +4188,7 @@
         3.52,
         3.45,
         3.7,
-        3.73
+        3.74
       ],
       "last_signal": "NONE",
       "initialized": true
@@ -4316,7 +4316,7 @@
         0.252,
         0.252,
         0.271,
-        0.274
+        0.277
       ],
       "last_signal": "BUY",
       "initialized": true
@@ -4518,7 +4518,7 @@
         0.47,
         0.481,
         0.5,
-        0.548
+        0.538
       ],
       "last_signal": "NONE",
       "initialized": false,
@@ -4710,7 +4710,7 @@
         65.95,
         65.98,
         67.3,
-        67.6
+        67.35
       ],
       "last_signal": "BUY",
       "initialized": true
@@ -4838,7 +4838,7 @@
         44.47,
         44.0,
         46.19,
-        53.0
+        55.3
       ],
       "last_signal": "BUY",
       "initialized": true,
@@ -4967,7 +4967,7 @@
         0.307,
         0.307,
         0.319,
-        0.33
+        0.332
       ],
       "last_signal": "NONE",
       "initialized": true
@@ -5169,7 +5169,7 @@
         4.08,
         4.1,
         4.13,
-        4.22
+        4.18
       ],
       "last_signal": "NONE",
       "initialized": false,
@@ -5426,7 +5426,7 @@
         6.73,
         6.83,
         7.0,
-        7.14
+        7.12
       ],
       "last_signal": "SELL",
       "initialized": true
@@ -5554,7 +5554,7 @@
         38.03,
         38.18,
         37.97,
-        37.5
+        37.55
       ],
       "last_signal": "BUY",
       "initialized": true
@@ -5682,7 +5682,7 @@
         17.9,
         17.81,
         18.38,
-        19.48
+        19.57
       ],
       "last_signal": "NONE",
       "initialized": true
@@ -5938,7 +5938,7 @@
         22.69,
         22.63,
         22.86,
-        23.32
+        23.25
       ],
       "last_signal": "BUY",
       "initialized": true
@@ -6066,7 +6066,7 @@
         82.0,
         81.1,
         85.45,
-        92.0
+        92.82
       ],
       "last_signal": "BUY",
       "initialized": true
@@ -6194,7 +6194,7 @@
         1.41,
         1.42,
         1.45,
-        1.48
+        1.49
       ],
       "last_signal": "NONE",
       "initialized": true
@@ -6322,7 +6322,7 @@
         9.69,
         10.11,
         10.3,
-        10.25
+        10.24
       ],
       "last_signal": "NONE",
       "initialized": true
@@ -6450,7 +6450,7 @@
         11.97,
         11.85,
         12.45,
-        13.11
+        13.2
       ],
       "last_signal": "NONE",
       "initialized": true
@@ -6578,7 +6578,7 @@
         99.49,
         99.11,
         100.0,
-        102.99
+        103.39
       ],
       "last_signal": "SELL",
       "initialized": true
@@ -6706,7 +6706,7 @@
         36.3,
         36.71,
         39.48,
-        38.72
+        38.65
       ],
       "last_signal": "BUY",
       "initialized": true
@@ -6834,7 +6834,7 @@
         11.15,
         11.03,
         11.1,
-        10.92
+        11.0
       ],
       "last_signal": "BUY",
       "initialized": true
@@ -6962,7 +6962,7 @@
         2.01,
         2.0,
         2.11,
-        2.17
+        2.18
       ],
       "last_signal": "NONE",
       "initialized": true
@@ -7218,7 +7218,7 @@
         7.75,
         7.5,
         7.48,
-        7.5
+        7.53
       ],
       "last_signal": "NONE",
       "initialized": true
@@ -7346,7 +7346,7 @@
         21.45,
         21.12,
         23.54,
-        24.1
+        24.4
       ],
       "last_signal": "NONE",
       "initialized": true
@@ -7474,7 +7474,7 @@
         10.44,
         10.37,
         10.65,
-        11.14
+        11.19
       ],
       "last_signal": "BUY",
       "initialized": true
@@ -7730,7 +7730,7 @@
         277.03,
         276.0,
         279.0,
-        280.0
+        280.18
       ],
       "last_signal": "SELL",
       "initialized": true
@@ -7986,7 +7986,7 @@
         116.02,
         115.93,
         116.4,
-        117.0
+        117.09
       ],
       "last_signal": "BUY",
       "initialized": true
@@ -8114,7 +8114,7 @@
         37.0,
         36.6,
         37.2,
-        37.7
+        37.61
       ],
       "last_signal": "BUY",
       "initialized": true
@@ -8242,7 +8242,7 @@
         14.42,
         14.23,
         14.29,
-        14.0
+        13.98
       ],
       "last_signal": "SELL",
       "initialized": true,
@@ -8371,7 +8371,7 @@
         13.31,
         12.77,
         12.9,
-        13.07
+        13.09
       ],
       "last_signal": "BUY",
       "initialized": true
@@ -8499,7 +8499,7 @@
         0.508,
         0.505,
         0.524,
-        0.542
+        0.544
       ],
       "last_signal": "NONE",
       "initialized": true
@@ -8519,7 +8519,7 @@
         13.37,
         13.42,
         13.5,
-        13.92
+        13.9
       ],
       "last_signal": "NONE",
       "initialized": false,
@@ -8723,7 +8723,7 @@
         102.7,
         100.27,
         99.26,
-        99.5
+        99.51
       ],
       "last_signal": "SELL",
       "initialized": true
@@ -8851,7 +8851,7 @@
         0.616,
         0.634,
         0.675,
-        0.708
+        0.71
       ],
       "last_signal": "NONE",
       "initialized": true
@@ -8979,7 +8979,7 @@
         26.8,
         27.65,
         28.02,
-        27.71
+        28.3
       ],
       "last_signal": "BUY",
       "initialized": true
@@ -9107,7 +9107,7 @@
         6.45,
         6.4,
         6.56,
-        6.99
+        6.97
       ],
       "last_signal": "NONE",
       "initialized": true
@@ -9235,7 +9235,7 @@
         38.28,
         38.63,
         40.34,
-        42.77
+        43.0
       ],
       "last_signal": "NONE",
       "initialized": true
@@ -9363,7 +9363,7 @@
         18.85,
         18.67,
         20.38,
-        22.07
+        22.0
       ],
       "last_signal": "NONE",
       "initialized": true
@@ -9491,7 +9491,7 @@
         41.39,
         43.34,
         43.96,
-        41.0
+        40.99
       ],
       "last_signal": "BUY",
       "initialized": true
@@ -9619,7 +9619,7 @@
         1.3,
         1.3,
         1.32,
-        1.32
+        1.31
       ],
       "last_signal": "NONE",
       "initialized": true
@@ -9747,7 +9747,7 @@
         6.23,
         6.35,
         6.55,
-        6.65
+        6.66
       ],
       "last_signal": "SELL",
       "initialized": true
@@ -9875,7 +9875,7 @@
         1.88,
         1.87,
         1.94,
-        1.95
+        1.94
       ],
       "last_signal": "SELL",
       "initialized": true
@@ -10131,7 +10131,7 @@
         335.0,
         314.33,
         317.0,
-        326.8
+        328.95
       ],
       "last_signal": "SELL",
       "initialized": true
@@ -10259,7 +10259,7 @@
         333.45,
         330.0,
         342.11,
-        351.0
+        349.99
       ],
       "last_signal": "BUY",
       "initialized": true
@@ -10387,7 +10387,7 @@
         9.74,
         9.52,
         9.57,
-        9.62
+        9.65
       ],
       "last_signal": "NONE",
       "initialized": true
@@ -10643,7 +10643,7 @@
         5.17,
         5.16,
         5.34,
-        5.37
+        5.35
       ],
       "last_signal": "NONE",
       "initialized": true
@@ -10771,7 +10771,7 @@
         0.7,
         0.695,
         0.718,
-        0.733
+        0.736
       ],
       "last_signal": "NONE",
       "initialized": true
@@ -10899,7 +10899,7 @@
         1.56,
         1.6,
         1.6,
-        1.59
+        1.6
       ],
       "last_signal": "NONE",
       "initialized": true
@@ -11027,7 +11027,7 @@
         24.0,
         24.0,
         24.31,
-        24.3
+        24.4
       ],
       "last_signal": "SELL",
       "initialized": true
@@ -11155,7 +11155,7 @@
         6.17,
         6.17,
         6.6,
-        6.88
+        6.9
       ],
       "last_signal": "BUY",
       "initialized": true
@@ -11283,7 +11283,7 @@
         4.66,
         4.71,
         4.81,
-        4.84
+        4.81
       ],
       "last_signal": "SELL",
       "initialized": true
@@ -11411,7 +11411,7 @@
         83.58,
         84.08,
         86.0,
-        84.02
+        84.57
       ],
       "last_signal": "BUY",
       "initialized": true
@@ -11539,7 +11539,7 @@
         97.51,
         96.53,
         100.5,
-        99.6
+        98.65
       ],
       "last_signal": "BUY",
       "initialized": true
@@ -11667,7 +11667,7 @@
         23.6,
         23.6,
         23.83,
-        24.2
+        24.48
       ],
       "last_signal": "NONE",
       "initialized": true
@@ -11795,7 +11795,7 @@
         8.46,
         8.45,
         8.7,
-        8.83
+        8.8
       ],
       "last_signal": "NONE",
       "initialized": true
@@ -11869,7 +11869,7 @@
         13.43,
         13.46,
         13.47,
-        13.57
+        13.54
       ],
       "last_signal": "NONE",
       "initialized": false,
@@ -11998,7 +11998,7 @@
         0.471,
         0.461,
         0.488,
-        0.526
+        0.527
       ],
       "last_signal": "SELL",
       "initialized": true,
@@ -12073,7 +12073,7 @@
         9.25,
         9.26,
         9.28,
-        9.27
+        9.28
       ],
       "last_signal": "NONE",
       "initialized": false,
@@ -12202,7 +12202,7 @@
         0.292,
         0.294,
         0.31,
-        0.321
+        0.326
       ],
       "last_signal": "BUY",
       "initialized": true
@@ -12330,7 +12330,7 @@
         6.09,
         6.28,
         6.51,
-        6.58
+        6.65
       ],
       "last_signal": "NONE",
       "initialized": true
@@ -12458,7 +12458,7 @@
         2.55,
         2.56,
         2.75,
-        2.73
+        2.79
       ],
       "last_signal": "NONE",
       "initialized": true
@@ -12586,7 +12586,7 @@
         37.0,
         37.25,
         37.96,
-        38.37
+        38.36
       ],
       "last_signal": "BUY",
       "initialized": true
@@ -12714,7 +12714,7 @@
         46.07,
         46.0,
         47.39,
-        51.01
+        51.88
       ],
       "last_signal": "NONE",
       "initialized": true
@@ -12842,7 +12842,7 @@
         2.0,
         1.96,
         1.99,
-        2.03
+        2.04
       ],
       "last_signal": "SELL",
       "initialized": true
@@ -12970,7 +12970,7 @@
         16.73,
         17.04,
         17.5,
-        17.7
+        17.68
       ],
       "last_signal": "BUY",
       "initialized": true
@@ -13226,7 +13226,7 @@
         55.86,
         55.16,
         57.44,
-        59.17
+        59.45
       ],
       "last_signal": "NONE",
       "initialized": true
@@ -13354,7 +13354,7 @@
         0.419,
         0.413,
         0.433,
-        0.456
+        0.454
       ],
       "last_signal": "BUY",
       "initialized": true
@@ -13676,7 +13676,7 @@
         49.68,
         49.63,
         49.83,
-        50.0
+        49.99
       ],
       "last_signal": "SELL",
       "initialized": true
@@ -13804,7 +13804,7 @@
         8.29,
         8.2,
         8.49,
-        8.7
+        8.63
       ],
       "last_signal": "NONE",
       "initialized": true
@@ -13932,7 +13932,7 @@
         148.28,
         144.72,
         144.44,
-        138.43
+        136.63
       ],
       "last_signal": "BUY",
       "initialized": true
@@ -14060,7 +14060,7 @@
         292.4,
         283.41,
         282.11,
-        284.25
+        284.0
       ],
       "last_signal": "BUY",
       "initialized": true
@@ -14395,7 +14395,7 @@
         1.48,
         1.39,
         1.34,
-        1.34
+        1.33
       ],
       "last_signal": "NONE",
       "initialized": false,
@@ -14781,7 +14781,7 @@
         48.58,
         48.08,
         49.93,
-        49.88
+        49.67
       ],
       "last_signal": "NONE",
       "initialized": true
@@ -15038,7 +15038,7 @@
         7.5,
         7.5,
         7.5,
-        7.52
+        7.5
       ],
       "last_signal": "SELL",
       "initialized": true
@@ -15166,7 +15166,7 @@
         15.14,
         14.71,
         15.6,
-        15.77
+        15.69
       ],
       "last_signal": "BUY",
       "initialized": true
@@ -15294,7 +15294,7 @@
         13.99,
         14.08,
         13.85,
-        13.65
+        13.69
       ],
       "last_signal": "BUY",
       "initialized": true
@@ -15489,7 +15489,7 @@
         1314.18,
         1312.41,
         1310.82,
-        1318.5
+        1315.0
       ],
       "last_signal": "NONE",
       "initialized": true,
@@ -15746,7 +15746,7 @@
         550.05,
         535.58,
         537.69,
-        537.12
+        541.49
       ],
       "last_signal": "BUY",
       "initialized": true
@@ -15874,7 +15874,7 @@
         370.01,
         373.3,
         383.0,
-        388.01
+        388.0
       ],
       "last_signal": "BUY",
       "initialized": true
@@ -16002,7 +16002,7 @@
         788.35,
         772.8,
         775.79,
-        775.0
+        774.8
       ],
       "last_signal": "SELL",
       "initialized": true
@@ -16258,7 +16258,7 @@
         189.2,
         188.63,
         190.03,
-        192.5
+        191.5
       ],
       "last_signal": "NONE",
       "initialized": true
@@ -16643,7 +16643,7 @@
         21.95,
         21.77,
         22.17,
-        22.69
+        22.79
       ],
       "last_signal": "BUY",
       "initialized": true
@@ -16771,7 +16771,7 @@
         2.03,
         2.02,
         2.07,
-        2.18
+        2.17
       ],
       "last_signal": "NONE",
       "initialized": true,
@@ -16900,7 +16900,7 @@
         44.71,
         44.33,
         44.34,
-        47.5
+        50.0
       ],
       "last_signal": "BUY",
       "initialized": true
@@ -17028,7 +17028,7 @@
         66.21,
         65.63,
         67.64,
-        68.25
+        68.8
       ],
       "last_signal": "SELL",
       "initialized": true
@@ -17223,7 +17223,7 @@
         46.15,
         47.48,
         49.18,
-        49.46
+        49.2
       ],
       "last_signal": "BUY",
       "initialized": true,
@@ -17352,7 +17352,7 @@
         30.04,
         31.41,
         30.8,
-        31.4
+        31.74
       ],
       "last_signal": "SELL",
       "initialized": true
@@ -17424,7 +17424,7 @@
         56.0,
         55.4,
         55.63,
-        56.61
+        56.6
       ],
       "last_signal": "NONE",
       "initialized": false,
@@ -17553,7 +17553,7 @@
         32.89,
         32.22,
         32.55,
-        32.65
+        32.85
       ],
       "last_signal": "BUY",
       "initialized": true,
@@ -17682,7 +17682,7 @@
         101.85,
         99.2,
         100.14,
-        106.0
+        104.45
       ],
       "last_signal": "BUY",
       "initialized": true
@@ -17810,7 +17810,7 @@
         287.81,
         285.66,
         294.86,
-        295.0
+        294.01
       ],
       "last_signal": "NONE",
       "initialized": true,
@@ -17939,7 +17939,7 @@
         219.62,
         217.98,
         224.98,
-        225.5
+        225.4
       ],
       "last_signal": "NONE",
       "initialized": true
@@ -18067,7 +18067,7 @@
         15.82,
         15.89,
         15.93,
-        16.07
+        16.08
       ],
       "last_signal": "NONE",
       "initialized": true
@@ -18323,7 +18323,7 @@
         164.62,
         162.39,
         164.51,
-        167.5
+        167.0
       ],
       "last_signal": "NONE",
       "initialized": true,
@@ -18452,7 +18452,7 @@
         153.72,
         152.49,
         156.08,
-        156.31
+        156.7
       ],
       "last_signal": "SELL",
       "initialized": true
@@ -18580,7 +18580,7 @@
         44.85,
         45.02,
         46.55,
-        46.0
+        45.65
       ],
       "last_signal": "BUY",
       "initialized": true
@@ -18708,7 +18708,7 @@
         216.03,
         214.38,
         214.29,
-        215.5
+        215.0
       ],
       "last_signal": "BUY",
       "initialized": true
@@ -19091,7 +19091,7 @@
         357.32,
         352.28,
         352.28,
-        355.9
+        355.8
       ],
       "last_signal": "SELL",
       "initialized": true
@@ -19219,7 +19219,7 @@
         225.87,
         225.25,
         225.67,
-        227.5
+        230.0
       ],
       "last_signal": "NONE",
       "initialized": true,
@@ -19476,7 +19476,7 @@
         126.55,
         120.06,
         123.86,
-        126.9
+        124.35
       ],
       "last_signal": "BUY",
       "initialized": true
@@ -19604,7 +19604,7 @@
         132.21,
         132.44,
         134.87,
-        137.02
+        137.21
       ],
       "last_signal": "BUY",
       "initialized": true
@@ -19732,7 +19732,7 @@
         210.72,
         208.9,
         213.11,
-        216.0
+        214.5
       ],
       "last_signal": "NONE",
       "initialized": true
@@ -19860,7 +19860,7 @@
         496.27,
         476.07,
         475.65,
-        476.0
+        477.8
       ],
       "last_signal": "SELL",
       "initialized": true
@@ -19988,7 +19988,7 @@
         34.47,
         33.63,
         34.48,
-        35.18
+        35.75
       ],
       "last_signal": "NONE",
       "initialized": true,
@@ -20184,7 +20184,7 @@
         14.88,
         15.11,
         15.23,
-        15.4
+        15.3
       ],
       "last_signal": "SELL",
       "initialized": true
@@ -20440,7 +20440,7 @@
         30.18,
         30.45,
         31.97,
-        33.49
+        33.4
       ],
       "last_signal": "NONE",
       "initialized": true
@@ -20892,7 +20892,7 @@
         22.47,
         22.47,
         22.47,
-        21.73
+        21.36
       ],
       "last_signal": "SELL",
       "initialized": true
@@ -21020,7 +21020,7 @@
         12.27,
         12.16,
         12.44,
-        12.57
+        12.76
       ],
       "last_signal": "SELL",
       "initialized": true
@@ -21148,7 +21148,7 @@
         457.04,
         450.62,
         453.66,
-        459.99
+        460.7
       ],
       "last_signal": "NONE",
       "initialized": true
@@ -21337,7 +21337,7 @@
         18.42,
         18.2,
         18.66,
-        19.37
+        19.35
       ],
       "last_signal": "NONE",
       "initialized": true,
@@ -21527,7 +21527,7 @@
         0.515,
         0.517,
         0.537,
-        0.541
+        0.542
       ],
       "last_signal": "NONE",
       "initialized": true
@@ -21912,7 +21912,7 @@
         1.45,
         1.48,
         1.5,
-        1.55
+        1.52
       ],
       "last_signal": "NONE",
       "initialized": true
@@ -22040,7 +22040,7 @@
         128.29,
         124.0,
         121.0,
-        120.55
+        120.36
       ],
       "last_signal": "NONE",
       "initialized": true,
@@ -22170,7 +22170,7 @@
         28.03,
         27.92,
         28.15,
-        28.66
+        28.31
       ],
       "last_signal": "SELL",
       "initialized": true,
@@ -22494,7 +22494,7 @@
         266.01,
         268.12,
         300.0,
-        306.8
+        315.0
       ],
       "last_signal": "BUY",
       "initialized": true
@@ -22622,7 +22622,7 @@
         0.125,
         0.124,
         0.124,
-        0.12
+        0.121
       ],
       "last_signal": "NONE",
       "initialized": true
@@ -22822,7 +22822,7 @@
         12.47,
         12.36,
         12.62,
-        12.85
+        12.8
       ],
       "last_signal": "NONE",
       "initialized": false,
@@ -23079,7 +23079,7 @@
         5.5,
         5.47,
         5.61,
-        5.63
+        5.66
       ],
       "last_signal": "SELL",
       "initialized": true
@@ -23585,9 +23585,9 @@
         1.61,
         1.54,
         1.54,
-        1.59
+        1.58
       ],
-      "last_signal": "BUY",
+      "last_signal": "SELL",
       "initialized": true,
       "spike_warned_on": "2026-10-07"
     },
@@ -23658,7 +23658,7 @@
         12.73,
         12.97,
         13.06,
-        13.36
+        13.27
       ],
       "last_signal": "NONE",
       "initialized": false,
@@ -23787,7 +23787,7 @@
         219.3,
         218.54,
         218.73,
-        220.7
+        220.5
       ],
       "last_signal": "SELL",
       "initialized": true
@@ -24171,7 +24171,7 @@
         57.7,
         57.32,
         59.56,
-        59.3
+        59.28
       ],
       "last_signal": "SELL",
       "initialized": true,
@@ -24428,7 +24428,7 @@
         1.61,
         1.61,
         1.61,
-        1.61
+        1.6
       ],
       "last_signal": "BUY",
       "initialized": true,
@@ -24557,7 +24557,7 @@
         33.55,
         34.35,
         34.74,
-        33.6
+        33.52
       ],
       "last_signal": "BUY",
       "initialized": true
@@ -24813,7 +24813,7 @@
         0.203,
         0.201,
         0.202,
-        0.208
+        0.21
       ],
       "last_signal": "SELL",
       "initialized": true,
@@ -24878,7 +24878,7 @@
         81.27,
         83.66,
         83.66,
-        83.0
+        82.01
       ],
       "last_signal": "NONE",
       "initialized": false,
@@ -25183,7 +25183,7 @@
         62.98,
         63.02,
         63.16,
-        64.95
+        65.0
       ],
       "last_signal": "NONE",
       "initialized": true
@@ -25568,7 +25568,7 @@
         5.85,
         6.18,
         6.35,
-        6.38
+        6.39
       ],
       "last_signal": "SELL",
       "initialized": true
@@ -25825,7 +25825,7 @@
         1.09,
         1.08,
         1.09,
-        1.1
+        1.13
       ],
       "last_signal": "NONE",
       "initialized": true
@@ -25887,7 +25887,7 @@
         16.6,
         16.57,
         16.08,
-        15.65
+        15.8
       ],
       "last_signal": "NONE",
       "initialized": false,
@@ -26016,7 +26016,7 @@
         10.43,
         10.19,
         10.23,
-        10.07
+        10.15
       ],
       "last_signal": "NONE",
       "initialized": true
@@ -26205,7 +26205,7 @@
         10.1,
         10.13,
         10.19,
-        10.19
+        10.16
       ],
       "last_signal": "NONE",
       "initialized": true
@@ -26333,7 +26333,7 @@
         52.42,
         52.76,
         52.19,
-        53.5
+        53.9
       ],
       "last_signal": "SELL",
       "initialized": true
@@ -26521,7 +26521,7 @@
         7.51,
         7.8,
         8.3,
-        8.21
+        8.24
       ],
       "last_signal": "NONE",
       "initialized": true
@@ -26649,7 +26649,7 @@
         4.7,
         4.7,
         4.71,
-        4.83
+        4.93
       ],
       "last_signal": "BUY",
       "initialized": true
@@ -26910,7 +26910,7 @@
         3.6,
         3.85,
         3.62,
-        3.6
+        3.64
       ],
       "last_signal": "NONE",
       "initialized": false,
@@ -27039,7 +27039,7 @@
         4.9,
         4.94,
         5.09,
-        5.15
+        5.17
       ],
       "last_signal": "SELL",
       "initialized": true
@@ -27167,7 +27167,7 @@
         24.77,
         24.51,
         24.23,
-        24.7
+        24.61
       ],
       "last_signal": "BUY",
       "initialized": true
@@ -27295,7 +27295,7 @@
         0.36,
         0.366,
         0.366,
-        0.363
+        0.362
       ],
       "last_signal": "SELL",
       "initialized": true,
@@ -27368,7 +27368,7 @@
         12.93,
         12.83,
         13.49,
-        13.6
+        13.75
       ],
       "last_signal": "NONE",
       "initialized": false,
@@ -27497,7 +27497,7 @@
         20.38,
         20.23,
         20.4,
-        20.4
+        20.39
       ],
       "last_signal": "NONE",
       "initialized": true
@@ -27569,7 +27569,7 @@
         0.325,
         0.325,
         0.335,
-        0.341
+        0.345
       ],
       "last_signal": "NONE",
       "initialized": false,
@@ -27614,7 +27614,7 @@
         9.15,
         9.37,
         9.01,
-        9.37
+        9.1
       ],
       "last_signal": "NONE",
       "initialized": false,
@@ -27743,7 +27743,7 @@
         1.87,
         1.9,
         1.93,
-        1.95
+        1.96
       ],
       "last_signal": "SELL",
       "initialized": true
@@ -27999,9 +27999,9 @@
         20.12,
         19.95,
         20.02,
-        20.27
+        20.23
       ],
-      "last_signal": "BUY",
+      "last_signal": "SELL",
       "initialized": true
     },
     "TANM.CA": {
@@ -28071,7 +28071,7 @@
         5.19,
         5.14,
         5.3,
-        5.39
+        5.44
       ],
       "last_signal": "NONE",
       "initialized": false,
@@ -28144,7 +28144,7 @@
         6.06,
         6.84,
         7.06,
-        6.92
+        6.9
       ],
       "last_signal": "NONE",
       "initialized": false,
@@ -28273,7 +28273,7 @@
         0.626,
         0.667,
         0.664,
-        0.669
+        0.655
       ],
       "last_signal": "SELL",
       "initialized": true
@@ -28401,7 +28401,7 @@
         0.918,
         0.903,
         0.903,
-        0.917
+        0.912
       ],
       "last_signal": "NONE",
       "initialized": true
@@ -28658,7 +28658,7 @@
         0.951,
         0.954,
         0.973,
-        0.978
+        0.98
       ],
       "last_signal": "NONE",
       "initialized": false,
@@ -28731,7 +28731,7 @@
         10.75,
         10.61,
         10.93,
-        10.77
+        10.7
       ],
       "last_signal": "NONE",
       "initialized": false,
@@ -28804,7 +28804,7 @@
         34.63,
         35.97,
         33.53,
-        35.39
+        35.5
       ],
       "last_signal": "NONE",
       "initialized": false,
@@ -28877,7 +28877,7 @@
         6.23,
         6.11,
         6.08,
-        6.4
+        6.37
       ],
       "last_signal": "NONE",
       "initialized": false,
@@ -29074,7 +29074,7 @@
         37.31,
         36.92,
         38.97,
-        40.31
+        40.4
       ],
       "last_signal": "NONE",
       "initialized": true
@@ -29331,7 +29331,7 @@
         1.97,
         1.98,
         2.03,
-        2.09
+        2.05
       ],
       "last_signal": "BUY",
       "initialized": true
@@ -29459,7 +29459,7 @@
         21.76,
         21.36,
         21.97,
-        22.5
+        22.31
       ],
       "last_signal": "BUY",
       "initialized": true
@@ -29587,7 +29587,7 @@
         1.0,
         1.0,
         1.0,
-        1.01
+        1.001
       ],
       "last_signal": "BUY",
       "initialized": true
@@ -29971,7 +29971,7 @@
         23.82,
         23.81,
         24.08,
-        24.4
+        24.43
       ],
       "last_signal": "NONE",
       "initialized": true
@@ -30099,7 +30099,7 @@
         10.32,
         10.07,
         10.4,
-        10.71
+        10.7
       ],
       "last_signal": "NONE",
       "initialized": true
