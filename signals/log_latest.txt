@@ -32,19 +32,18 @@ $WATP.CA: possibly delisted; no timezone found
 $SUCE.CA: possibly delisted; no timezone found
 $TORA.CA: possibly delisted; no timezone found
 $DCRC.CA: possibly delisted; no timezone found
-$GTWL.CA: possibly delisted; no timezone found
 $ALEX.CA: possibly delisted; no timezone found
 $TYCN.CA: possibly delisted; no timezone found
 $ARVA.CA: possibly delisted; no timezone found
 $HCFI.CA: possibly delisted; no timezone found
 $NARE.CA: possibly delisted; no timezone found
-[data] 200/263 سهم، اتجاب تاريخ لـ 167
+[data] 200/263 سهم، اتجاب تاريخ لـ 168
 $UTOP.CA: possibly delisted; no timezone found
 $APPC.CA: possibly delisted; no timezone found
 $UBEE.CA: possibly delisted; no timezone found
 $NAPR.CA: possibly delisted; no timezone found
 $DIFC.CA: possibly delisted; no timezone found
-[data] 225/263 سهم، اتجاب تاريخ لـ 187
+[data] 225/263 سهم، اتجاب تاريخ لـ 188
 $FCMD.CA: possibly delisted; no timezone found
 $VERT.CA: possibly delisted; no timezone found
 $ADRI.CA: possibly delisted; no timezone found
@@ -59,9 +58,9 @@ $GGRN.CA: possibly delisted; no timezone found
 $HBCO.CA: possibly delisted; no timezone found
 $CPME.CA: possibly delisted; no timezone found
 $TWSA.CA: possibly delisted; no timezone found
-[data] 250/263 سهم، اتجاب تاريخ لـ 198
+[data] 250/263 سهم، اتجاب تاريخ لـ 199
 $KORA.CA: possibly delisted; no timezone found
-[data] خلص الجلب: 210 سهم اتجاب من 263
+[data] خلص الجلب: 211 سهم اتجاب من 263
 /home/runner/work/Trading/Trading/backtest/swing_core.py:60: RuntimeWarning: invalid value encountered in log
   lh, ll, lc_ = np.log(H.values.astype(float)), np.log(L.values.astype(float)), np.log(Cv)
 🧭 البوت - جلسة التلات 2026-12-01 (على قفلة 2026-11-30)
@@ -79,7 +78,7 @@ $KORA.CA: possibly delisted; no timezone found
 📋 هيعمل إيه عند الافتتاح:
 🟢 شراء ~843 سهم CLHO × 14.75 ≈ 12,434 جنيه
 
-✅ نتيجة توقعات آخر 20 جلسة: 14 من 15 سهم طلعوا | متوسطهم +4.2% والسوق +4.3%
+✅ نتيجة توقعات آخر 20 جلسة: 14 من 15 سهم طلعوا | متوسطهم +4.2% والسوق +4.2%
    ✅ SPIN +12.2% (من 2026-11-22)
    ✅ MEPA +8.5% (من 2026-11-23)
    ✅ FAIT +7.8% (من 2026-11-24)
