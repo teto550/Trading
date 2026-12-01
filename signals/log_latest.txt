@@ -32,18 +32,19 @@ $WATP.CA: possibly delisted; no timezone found
 $SUCE.CA: possibly delisted; no timezone found
 $TORA.CA: possibly delisted; no timezone found
 $DCRC.CA: possibly delisted; no timezone found
+$GTWL.CA: possibly delisted; no timezone found
 $ALEX.CA: possibly delisted; no timezone found
 $TYCN.CA: possibly delisted; no timezone found
 $ARVA.CA: possibly delisted; no timezone found
 $HCFI.CA: possibly delisted; no timezone found
 $NARE.CA: possibly delisted; no timezone found
-[data] 200/263 سهم، اتجاب تاريخ لـ 168
+[data] 200/263 سهم، اتجاب تاريخ لـ 167
 $UTOP.CA: possibly delisted; no timezone found
 $APPC.CA: possibly delisted; no timezone found
 $UBEE.CA: possibly delisted; no timezone found
 $NAPR.CA: possibly delisted; no timezone found
 $DIFC.CA: possibly delisted; no timezone found
-[data] 225/263 سهم، اتجاب تاريخ لـ 188
+[data] 225/263 سهم، اتجاب تاريخ لـ 187
 $FCMD.CA: possibly delisted; no timezone found
 $VERT.CA: possibly delisted; no timezone found
 $ADRI.CA: possibly delisted; no timezone found
@@ -58,40 +59,45 @@ $GGRN.CA: possibly delisted; no timezone found
 $HBCO.CA: possibly delisted; no timezone found
 $CPME.CA: possibly delisted; no timezone found
 $TWSA.CA: possibly delisted; no timezone found
-[data] 250/263 سهم، اتجاب تاريخ لـ 199
+[data] 250/263 سهم، اتجاب تاريخ لـ 198
 $KORA.CA: possibly delisted; no timezone found
-[data] خلص الجلب: 211 سهم اتجاب من 263
+[data] خلص الجلب: 210 سهم اتجاب من 263
 /home/runner/work/Trading/Trading/backtest/swing_core.py:60: RuntimeWarning: invalid value encountered in log
   lh, ll, lc_ = np.log(H.values.astype(float)), np.log(L.values.astype(float)), np.log(Cv)
-🧭 البوت - جلسة التلات 2026-12-01 (على قفلة 2026-11-30)
-ℹ️ اتضاف من TradingView 1 جلسة Yahoo لسه منزّلهاش (2026-11-30).
+🧭 البوت - جلسة الأربع 2026-12-02 (على قفلة 2026-12-01)
+ℹ️ اتضاف من TradingView 1 جلسة Yahoo لسه منزّلهاش (2026-12-01).
 
 🔮 أفضل الأسهم حسب قواعد البوت دلوقتي (مرشحة للشراء في الـ60 جلسة الجاية):
-1. SNFC | 11.21 ← 📂 معانا في المحفظة
-2. CLHO | 14.75 ← 🟢 هيشتريه بكره
-3. PHTV | 338.66
-4. FWRY | 18.00
-5. TMGH | 86.00
-🛡 السوق هابط (الأسهم فوق متوسط 50 يوم: 28%)، فالبوت في الوضع الدفاعي: بيشتري أهدى 3% من الأسهم بس، وبحد أقصى 4 أسهم.
-📏 عشان يرجع للوضع العادي (8 أسهم): مؤشر السوق محتاج يطلع حوالي +5.7%.
+1. COMI | 125.90 ← 🟢 هيشتريه بكره
+2. SNFC | 11.21 ← 📂 معانا في المحفظة
+3. CIEB | 23.52 ← 🟢 هيشتريه بكره
+4. CLHO | 14.50 ← 📂 معانا في المحفظة
+5. FWRY | 18.49
+🛡 السوق هابط (الأسهم فوق متوسط 50 يوم: 37%)، فالبوت في الوضع الدفاعي: بيشتري أهدى 3% من الأسهم بس، وبحد أقصى 4 أسهم.
+📏 عشان يرجع للوضع العادي (8 أسهم): مؤشر السوق محتاج يطلع حوالي +5.2%.
 
 📋 هيعمل إيه عند الافتتاح:
-🟢 شراء ~843 سهم CLHO × 14.75 ≈ 12,434 جنيه
+🟢 شراء ~98 سهم COMI × 125.90 ≈ 12,338 جنيه
+🟢 شراء ~525 سهم CIEB × 23.52 ≈ 12,348 جنيه
 
-✅ نتيجة توقعات آخر 20 جلسة: 14 من 15 سهم طلعوا | متوسطهم +4.2% والسوق +4.2%
-   ✅ SPIN +12.2% (من 2026-11-22)
-   ✅ MEPA +8.5% (من 2026-11-23)
-   ✅ FAIT +7.8% (من 2026-11-24)
-   ✅ EBSC +7.7% (من 2026-11-22)
-   ✅ CCRS +6.2% (من 2026-11-23)
-   ✅ MFSC +5.1% (من 2026-11-22)
-   ✅ AIFI +4.9% (من 2026-11-23)
-   ✅ SDTI +4.1% (من 2026-11-22)
+🧾 اللي اتنفذ:
+🛒 اشتريت 843 سهم CLHO بسعر 14.76 = 12,440 جنيه (+ عمولة 25)
+
+✅ نتيجة توقعات آخر 20 جلسة: 14 من 17 سهم طلعوا | متوسطهم +4.5% والسوق +4.2%
+   ✅ SDTI +17.8% (من 2026-11-22)
+   ✅ EBSC +12.0% (من 2026-11-22)
+   ✅ SPIN +11.0% (من 2026-11-22)
+   ✅ CCRS +9.3% (من 2026-11-23)
+   ✅ FAIT +7.1% (من 2026-11-24)
+   ✅ AIFI +6.1% (من 2026-11-23)
+   ✅ MFSC +3.9% (من 2026-11-22)
+   ✅ FWRY +2.7% (من 2026-11-30)
    ➖ ثابتين: SNFC
+   ❌ نزلوا: SAUD -1.2%، CLHO -1.4%
 
-📂 المحفظة (1 سهم):
+📂 المحفظة (2 سهم):
 - SNFC: 1,100 سهم | 11.34 ← 11.21 | -169 جنيه (-1.3%)
-💼 الحساب: 99,831 جنيه (-0.17% من 100,000) | كاش 87,500 | السوق +3.3%
+- CLHO: 843 سهم | 14.76 ← 14.50 | -242 جنيه (-1.9%)
+💼 الحساب: 99,589 جنيه (-0.41% من 100,000) | كاش 75,035 | السوق +3.7%
 
 ⚠️ حساب تجريبي بفلوس وهمية، مش ضمان مكسب.
-[signals] رسالة قفلة 2026-11-30 اتبعتت قبل كده، مش هبعتها تاني
