@@ -1650,81 +1650,83 @@
    "target": "2026-12-02",
    "data_date": "2026-12-01",
    "picks": [
-    "ISPH",
     "OLFI",
-    "EXPA",
     "CICH",
-    "ADCI",
-    "EGAL",
-    "OCPH",
     "UEFM",
+    "ADCI",
+    "EXPA",
+    "ISPH",
+    "EGAL",
     "COMI",
-    "MCRO"
+    "MCRO",
+    "OCPH"
    ],
    "labels": {
-    "ISPH": "انتظر",
-    "OLFI": "انتظر",
-    "EXPA": "انتظر",
+    "OLFI": "شراء",
     "CICH": "انتظر",
-    "ADCI": "انتظر",
-    "EGAL": "انتظر",
-    "OCPH": "انتظر",
     "UEFM": "انتظر",
+    "ADCI": "انتظر",
+    "EXPA": "انتظر",
+    "ISPH": "انتظر",
+    "EGAL": "انتظر",
     "COMI": "شراء",
-    "MCRO": "انتظر"
+    "MCRO": "انتظر",
+    "OCPH": "انتظر"
    },
-   "news": {},
+   "news": {
+    "OLFI": "neutral"
+   },
    "by_model": {
     "xgb": [
-     "ISPH",
-     "EXPA",
      "ADCI",
-     "COMI",
+     "UEFM",
+     "ISPH",
      "OLFI",
+     "COMI",
      "EGAL",
-     "OCPH",
+     "EXPA",
      "CERA",
      "CICH",
-     "UEFM"
+     "MCRO"
     ],
     "lgbm": [
-     "ISPH",
-     "ADCI",
-     "EGAL",
-     "OLFI",
-     "OCPH",
+     "UEFM",
      "EXPA",
-     "SWDY",
+     "ADCI",
      "CSAG",
+     "ISPH",
+     "OLFI",
+     "SWDY",
+     "EGAL",
      "CICH",
-     "MCRO"
+     "OCPH"
     ],
     "cat": [
-     "OLFI",
      "UEFM",
-     "ISPH",
-     "EXPA",
-     "EGAL",
-     "COMI",
      "ADCI",
-     "OCPH",
+     "OLFI",
+     "EXPA",
      "CICH",
-     "MCRO"
+     "COMI",
+     "ISPH",
+     "EGAL",
+     "MCRO",
+     "OCPH"
     ],
     "ens": [
-     "ISPH",
-     "OLFI",
-     "ADCI",
-     "EXPA",
-     "EGAL",
-     "OCPH",
      "UEFM",
+     "ADCI",
+     "OLFI",
+     "EXPA",
+     "ISPH",
+     "EGAL",
      "CICH",
      "COMI",
-     "MCRO"
+     "MCRO",
+     "OCPH"
     ]
    },
-   "made": "2026-12-01 15:09"
+   "made": "2026-12-02 04:48"
   }
  ]
 }
