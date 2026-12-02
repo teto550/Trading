@@ -1,6 +1,6 @@
 {
  "capital": 100000.0,
- "cash": 75034.9112836,
+ "cash": 50205.668116,
  "fee": 0.002,
  "start": "2026-11-23",
  "last_date": "2026-12-01",
@@ -28,32 +28,33 @@
    "days": 0,
    "last_date": "2026-12-01",
    "slip": 0.0005
+  },
+  "COMI": {
+   "shares": 98,
+   "entry_px": 126.0737,
+   "entry_date": "2026-12-02",
+   "cost": 12379.933045200001,
+   "peak_px": 126.0737,
+   "last_px": 126.0737,
+   "atr": 0.016123903708034293,
+   "days": 0,
+   "last_date": "",
+   "slip": 0.0013796453400268488
+  },
+  "OLFI": {
+   "shares": 604,
+   "entry_px": 20.5703,
+   "entry_date": "2026-12-02",
+   "cost": 12449.3101224,
+   "peak_px": 20.5703,
+   "last_px": 20.5703,
+   "atr": 0.02714781370395735,
+   "days": 0,
+   "last_date": "",
+   "slip": 0.0005
   }
  },
- "orders": [
-  {
-   "side": "buy",
-   "name": "COMI",
-   "why": "signal",
-   "decided": "2026-12-01",
-   "budget": 12452.8,
-   "ref_px": 125.9,
-   "slip": 0.0013796453400268488,
-   "atr": 0.016123903708034293,
-   "score": 1.0
-  },
-  {
-   "side": "buy",
-   "name": "OLFI",
-   "why": "signal",
-   "decided": "2026-12-01",
-   "budget": 12452.8,
-   "ref_px": 20.51969404694168,
-   "slip": 0.0005,
-   "atr": 0.02714781370395735,
-   "score": 0.9825
-  }
- ],
+ "orders": [],
  "history": [
   {
    "date": "2026-11-29",
@@ -75,6 +76,28 @@
    "price": 14.7574,
    "amount": 12440.49,
    "fee": 24.88,
+   "why": "signal"
+  },
+  {
+   "date": "2026-12-02",
+   "time": "10:15",
+   "side": "buy",
+   "name": "COMI",
+   "shares": 98,
+   "price": 126.0737,
+   "amount": 12355.22,
+   "fee": 24.71,
+   "why": "signal"
+  },
+  {
+   "date": "2026-12-02",
+   "time": "10:15",
+   "side": "buy",
+   "name": "OLFI",
+   "shares": 604,
+   "price": 20.5703,
+   "amount": 12424.46,
+   "fee": 24.85,
    "why": "signal"
   }
  ],
@@ -116,11 +139,9 @@
   ]
  ],
  "alerts": {
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "warned": [],
-  "turned": [
-   "FWRY"
-  ],
+  "turned": [],
   "broke": []
  },
  "interest_date": "2026-12-01"
