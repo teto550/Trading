@@ -1813,80 +1813,80 @@
    "data_date": "2026-12-03",
    "picks": [
     "AJWA",
-    "ISPH",
     "SDTI",
-    "CSAG",
-    "ETRS",
+    "ISPH",
+    "BTFH",
     "CIEB",
+    "ARCC",
     "SNFC",
     "EFIH",
     "ADCI",
-    "AIFI"
+    "ORWE"
    ],
    "labels": {
     "AJWA": "انتظر",
-    "ISPH": "انتظر",
     "SDTI": "انتظر",
-    "CSAG": "انتظر",
-    "ETRS": "انتظر",
+    "ISPH": "انتظر",
+    "BTFH": "انتظر",
     "CIEB": "انتظر",
+    "ARCC": "انتظر",
     "SNFC": "احتفاظ",
     "EFIH": "انتظر",
     "ADCI": "انتظر",
-    "AIFI": "انتظر"
+    "ORWE": "انتظر"
    },
    "news": {},
    "by_model": {
     "xgb": [
      "AJWA",
      "SNFC",
-     "EFIH",
-     "AIFI",
      "ISPH",
-     "ADCI",
      "BTFH",
+     "ADCI",
+     "EFIH",
      "SDTI",
-     "CEFM",
-     "MTIE"
+     "CIEB",
+     "MTIE",
+     "ORWE"
     ],
     "lgbm": [
      "AJWA",
      "SNFC",
-     "EFIH",
-     "ETRS",
      "SDTI",
-     "ICFC",
+     "CIEB",
+     "AIFI",
      "ISPH",
-     "GGCC",
-     "FAIT",
-     "ADCI"
+     "ADCI",
+     "AXPH",
+     "ARCC",
+     "BTFH"
     ],
     "cat": [
      "AJWA",
      "SNFC",
+     "EFIH",
      "CSAG",
      "SCEM",
-     "EFIH",
-     "ISPH",
      "ETRS",
      "SDTI",
-     "CIEB",
-     "FAIT"
+     "ADCI",
+     "BTFH",
+     "CPCI"
     ],
     "ens": [
      "AJWA",
      "SNFC",
-     "EFIH",
-     "ISPH",
      "SDTI",
-     "CSAG",
+     "EFIH",
      "ADCI",
-     "ETRS",
-     "AIFI",
-     "CIEB"
+     "ISPH",
+     "BTFH",
+     "CIEB",
+     "ARCC",
+     "ORWE"
     ]
    },
-   "made": "2026-12-03 15:11"
+   "made": "2026-12-03 20:33"
   }
  ]
 }
