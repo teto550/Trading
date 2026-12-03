@@ -1,20 +1,20 @@
-# EGX Paper Trade - آخر تحديث 2026-12-02 14:31
+# EGX Paper Trade - آخر تحديث 2026-12-03 13:55
 
 - احتفاظ 20 يوم تداول، شراء عند افتتاح اليوم التالي للإشارة، تكلفة 20.0 bps في الاتجاه
-- دفعات متسجلة: 38 | ناضجة (عدّى عليها 20 يوم): 18
+- دفعات متسجلة: 39 | ناضجة (عدّى عليها 20 يوم): 19
 - توقع الباكتست: حوالي +0.28% للصفقة بعد التكلفة (ميزة صغيرة وغير ثابتة)
 
 | | الفرق عن السوق | بعد التكلفة | نسبة الدفعات الكسبانة | تذبذب الدفعة |
 |---|---|---|---|---|
-| XGBoost | -2.00% | -2.40% | 11% (18) | 2.56% |
-| Low-vol (مرجع) | -1.46% | -1.86% | 17% (18) | 2.90% |
+| XGBoost | -1.95% | -2.35% | 11% (19) | 2.49% |
+| Low-vol (مرجع) | -1.45% | -1.85% | 16% (19) | 2.82% |
 
-متوسط عائد السوق (الأسهم الصالحة) لنفس الفترات: +1.75% للصفقة
-الدفعات من 2026-10-07 إلى 2026-11-02
+متوسط عائد السوق (الأسهم الصالحة) لنفس الفترات: +2.01% للصفقة
+الدفعات من 2026-10-07 إلى 2026-11-03
 
-## اختيارات آخر دفعة (2026-12-01)
-XGBoost (29): SNFC, CIEB, CSAG, EFIH, SKPC, GBCO, CICH, ETRS, CPCI, EGAL, CIRA, MFPC, SUGR, ADIB, BTFH, OLFI, ORWE, TALM, ICID, ALCN, COMI, SAUD, ACAMD, DOMT, PHAR, BINV, ACGC, AJWA, EMFD
+## اختيارات آخر دفعة (2026-12-02)
+XGBoost (30): SNFC, CIEB, GBCO, EFIH, CSAG, ORWE, CPCI, ADIB, ETRS, CIRA, SKPC, CICH, EGAL, BTFH, ALCN, ICID, SCFM, ISPH, BINV, TALM, COMI, OLFI, SAUD, MASR, HRHO, SCTS, AXPH, DOMT, ACAMD, EMFD
 
-LightGBM+Alpha158 (29): MILS, CERA, SPMD, UEFM, SCFM, AIFI, SNFC, SCEM, SAUD, MFSC, PRCL, DSCW, MTIE, DOMT, FAIT, CIRA, CEFM, EGAL, ECAP, ICID, MEPA, CSAG, BTFH, RREI, EPCO, FWRY, EFIH, OLFI, ACGC
+LightGBM+Alpha158 (30): CERA, HRHO, SAUD, CIRA, ACGC, MICH, EBSC, SNFC, ZEOT, CPCI, DOMT, SCEM, SPMD, AIFI, MILS, ETEL, EFIH, UEFM, DSCW, MEPA, EGAL, SCFM, EMFD, SUGR, ECAP, MTIE, CIEB, ATQA, FAIT, BTFH
 
-Low-vol (29): CPCI, COMI, SNFC, CICH, CIEB, ORWE, AMOC, SKPC, CSAG, ETRS, ADCI, OLFI, SCFM, SWDY, CLHO, GBCO, BINV, EGAL, ACGC, FAIT, CIRA, TALM, WCDF, BTFH, EFIH, ATQA, ADIB, ECAP, ISPH
+Low-vol (30): CPCI, COMI, SNFC, ORWE, CICH, CIEB, SCFM, ETRS, SKPC, CSAG, ADCI, AMOC, OLFI, SWDY, GBCO, CLHO, BINV, EGAL, CIRA, TALM, ACGC, FAIT, WCDF, EAST, ADIB, BTFH, ALCN, ISPH, ATQA, ECAP
