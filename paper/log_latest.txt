@@ -61,5 +61,4 @@ $TWSA.CA: possibly delisted; no timezone found
 [data] 250/263 سهم، اتجاب تاريخ لـ 199
 $KORA.CA: possibly delisted; no timezone found
 [data] خلص الجلب: 211 سهم اتجاب من 263
-[done] دفعة 2026-12-02 (موجودة) | ناضجة: 19 | تأخر Yahoo: 1 يوم | رسالة تليجرام: أيوه
-[تليجرام] اتقفل في الوضع المركّز (paper_trade.py) - الرسالة اتسجلت في اللوج بس
+[done] دفعة 2026-12-03 (جديدة) | ناضجة: 20 | تأخر Yahoo: 3 يوم | رسالة تليجرام: لأ
