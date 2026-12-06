@@ -1892,81 +1892,81 @@
    "target": "2026-12-07",
    "data_date": "2026-12-06",
    "picks": [
+    "BTFH",
     "EGAL",
-    "DSCW",
-    "FWRY",
-    "CLHO",
-    "AIFI",
     "CPCI",
+    "DSCW",
     "OLFI",
+    "SNFC",
     "ETEL",
-    "SCFM",
-    "ADCI"
+    "CLHO",
+    "FWRY",
+    "SPMD"
    ],
    "labels": {
+    "BTFH": "انتظر",
     "EGAL": "انتظر",
-    "DSCW": "انتظر",
-    "FWRY": "انتظر",
-    "CLHO": "احتفاظ",
-    "AIFI": "انتظر",
     "CPCI": "انتظر",
+    "DSCW": "انتظر",
     "OLFI": "احتفاظ",
+    "SNFC": "احتفاظ",
     "ETEL": "انتظر",
-    "SCFM": "انتظر",
-    "ADCI": "انتظر"
+    "CLHO": "احتفاظ",
+    "FWRY": "انتظر",
+    "SPMD": "انتظر"
    },
    "news": {},
    "by_model": {
     "xgb": [
-     "FWRY",
      "EGAL",
      "CPCI",
      "DSCW",
      "CLHO",
-     "ADCI",
-     "AIFI",
-     "SNFC",
-     "FAIT",
-     "SCFM"
+     "OLFI",
+     "ETEL",
+     "BTFH",
+     "SCFM",
+     "MCRO",
+     "ISPH"
     ],
     "lgbm": [
      "EGAL",
-     "FWRY",
-     "AJWA",
-     "CLHO",
+     "CPCI",
      "DSCW",
+     "SNFC",
+     "FWRY",
      "OLFI",
-     "AIFI",
-     "SCFM",
-     "SCEM",
-     "HRHO"
+     "GSSC",
+     "POUL",
+     "BTFH",
+     "CLHO"
     ],
     "cat": [
      "SNFC",
-     "CPCI",
      "EGAL",
-     "DSCW",
-     "ETEL",
-     "AIFI",
-     "CLHO",
+     "CPCI",
      "OLFI",
-     "FAIT",
-     "POUL"
+     "ETEL",
+     "DSCW",
+     "AIFI",
+     "ORWE",
+     "FWRY",
+     "CLHO"
     ],
     "ens": [
      "EGAL",
-     "DSCW",
-     "FWRY",
-     "CLHO",
-     "AIFI",
      "CPCI",
+     "DSCW",
      "OLFI",
+     "SNFC",
      "ETEL",
-     "SCFM",
-     "ADCI"
+     "CLHO",
+     "BTFH",
+     "FWRY",
+     "SPMD"
     ]
    },
-   "made": "2026-12-06 15:11"
+   "made": "2026-12-06 17:46"
   }
  ]
 }

@@ -32,19 +32,18 @@ $WATP.CA: possibly delisted; no timezone found
 $SUCE.CA: possibly delisted; no timezone found
 $TORA.CA: possibly delisted; no timezone found
 $DCRC.CA: possibly delisted; no timezone found
-$GTWL.CA: possibly delisted; no timezone found
 $ALEX.CA: possibly delisted; no timezone found
 $TYCN.CA: possibly delisted; no timezone found
 $ARVA.CA: possibly delisted; no timezone found
 $HCFI.CA: possibly delisted; no timezone found
 $NARE.CA: possibly delisted; no timezone found
-[data] 200/263 سهم، اتجاب تاريخ لـ 167
+[data] 200/263 سهم، اتجاب تاريخ لـ 168
 $UTOP.CA: possibly delisted; no timezone found
 $APPC.CA: possibly delisted; no timezone found
 $UBEE.CA: possibly delisted; no timezone found
 $NAPR.CA: possibly delisted; no timezone found
 $DIFC.CA: possibly delisted; no timezone found
-[data] 225/263 سهم، اتجاب تاريخ لـ 187
+[data] 225/263 سهم، اتجاب تاريخ لـ 188
 $FCMD.CA: possibly delisted; no timezone found
 $VERT.CA: possibly delisted; no timezone found
 $ADRI.CA: possibly delisted; no timezone found
@@ -59,9 +58,9 @@ $GGRN.CA: possibly delisted; no timezone found
 $HBCO.CA: possibly delisted; no timezone found
 $CPME.CA: possibly delisted; no timezone found
 $TWSA.CA: possibly delisted; no timezone found
-[data] 250/263 سهم، اتجاب تاريخ لـ 198
+[data] 250/263 سهم، اتجاب تاريخ لـ 199
 $KORA.CA: possibly delisted; no timezone found
-[data] خلص الجلب: 210 سهم اتجاب من 263
+[data] خلص الجلب: 211 سهم اتجاب من 263
 /home/runner/work/Trading/Trading/backtest/swing_core.py:60: RuntimeWarning: invalid value encountered in log
   lh, ll, lc_ = np.log(H.values.astype(float)), np.log(L.values.astype(float)), np.log(Cv)
 🧭 البوت - جلسة الاتنين 2026-12-07 (على قفلة 2026-12-06)
@@ -71,28 +70,29 @@ $KORA.CA: possibly delisted; no timezone found
 1. COMI | 125.50 ← 📂 معانا في المحفظة
 2. SNFC | 11.52 ← 📂 معانا في المحفظة
 3. CIEB | 23.52
-4. FAIT | 48.09
+4. FAIT | 48.29
 5. TMGH | 87.30
-🛡 السوق هابط (الأسهم فوق متوسط 50 يوم: 38%)، فالبوت في الوضع الدفاعي: بيشتري أهدى 3% من الأسهم بس، وبحد أقصى 4 أسهم.
-📏 عشان يرجع للوضع العادي (8 أسهم): مؤشر السوق محتاج يطلع حوالي +7.4%.
+🛡 السوق هابط (الأسهم فوق متوسط 50 يوم: 37%)، فالبوت في الوضع الدفاعي: بيشتري أهدى 3% من الأسهم بس، وبحد أقصى 4 أسهم.
+📏 عشان يرجع للوضع العادي (8 أسهم): مؤشر السوق محتاج يطلع حوالي +7.5%.
 
-✅ نتيجة توقعات آخر 20 جلسة: 13 من 20 سهم طلعوا | متوسطهم +2.9% والسوق +1.5%
+✅ نتيجة توقعات آخر 20 جلسة: 14 من 20 سهم طلعوا | متوسطهم +3.0% والسوق +1.5%
    ✅ CCRS +15.5% (من 2026-11-23)
    ✅ SPIN +11.0% (من 2026-11-22)
    ✅ SDTI +10.4% (من 2026-11-22)
    ✅ AIFI +8.2% (من 2026-11-23)
    ✅ EBSC +7.7% (من 2026-11-22)
-   ✅ FAIT +4.9% (من 2026-11-24)
+   ✅ FAIT +5.3% (من 2026-11-24)
    ✅ FWRY +3.4% (من 2026-11-30)
    ✅ SNFC +2.8% (من 2026-11-24)
-   ➖ ثابتين: PHTV، CIEB
+   ➖ ثابتين: CIEB
    ❌ نزلوا: MFSC -0.2%، COMI -0.3%، SAUD -2.4%، OLFI -2.5%، CLHO -5.4%
 
 📂 المحفظة (4 سهم):
 - SNFC: 1,100 سهم | 11.34 ← 11.52 | +172 جنيه (+1.4%)
 - COMI: 98 سهم | 126.07 ← 125.50 | -81 جنيه (-0.7%)
-- OLFI: 604 سهم | 20.57 ← 20.04 | -345 جنيه (-2.8%)
+- OLFI: 604 سهم | 20.57 ← 20.05 | -339 جنيه (-2.7%)
 - CLHO: 843 سهم | 14.76 ← 13.91 | -739 جنيه (-5.9%)
-💼 الحساب: 99,007 جنيه (-0.99% من 100,000) | كاش 50,206 | السوق +1.5%
+💼 الحساب: 99,013 جنيه (-0.99% من 100,000) | كاش 50,206 | السوق +1.5%
 
 ⚠️ حساب تجريبي بفلوس وهمية، مش ضمان مكسب.
+[signals] رسالة قفلة 2026-12-06 اتبعتت قبل كده، مش هبعتها تاني
