@@ -35,10 +35,8 @@ def hm(d):
 # (الملف, هل وقته دلوقتي؟, أقل مدة بين تشغيلين بالدقايق أو "day" = مرة بعد القفل كل يوم)
 JOBS = [
     ("movers.yml", lambda d: trading(d) and (9, 50) <= hm(d) <= (14, 15), 0),
-    ("monitor.yml", lambda d: trading(d) and (10, 5) <= hm(d) <= (15, 30), 28),
     ("tomorrow.yml", lambda d: trading(d) and (15, 5) <= hm(d) <= (23, 30), "day"),
-    ("horizon.yml", lambda d: trading(d) and (15, 40) <= hm(d) <= (23, 30), "day"),
-    ("paper_trade.yml", lambda d: trading(d) and (15, 50) <= hm(d) <= (23, 30), "day"),
+    # monitor.yml و horizon.yml و paper_trade.yml اتوقفوا (08/12/2026): رسايلهم مقفولة ونتايجهم مش بتستخدم
 ]
 AFTER_CLOSE = (14, 50)
 

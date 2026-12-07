@@ -70,18 +70,28 @@ def save_state(s):
 
 
 def prev_closes(today):
-    """قفلة آخر يوم قبل النهارده من state.json بتاع المونيتور."""
+    """قفلة آخر يوم قبل النهارده. المصدر الأساسي TradingView (المونيتور اتوقف 08/12/2026 فـ state.json مبقاش
+    بيتحدث)، وstate.json احتياطي بس للأسهم اللي TradingView مرجّعهاش."""
     out = {}
     try:
         with open(os.path.join(HERE, "state.json"), encoding="utf-8") as f:
             st = json.load(f)["stocks"]
+        for t, v in st.items():
+            d, p = v.get("dates") or [], v.get("daily") or []
+            if not p:
+                continue
+            out[t] = p[-2] if (d and d[-1] >= today and len(p) >= 2) else p[-1]
     except Exception:  # noqa: BLE001
-        return out
-    for t, v in st.items():
-        d, p = v.get("dates") or [], v.get("daily") or []
-        if not p:
-            continue
-        out[t] = p[-2] if (d and d[-1] >= today and len(p) >= 2) else p[-1]
+        pass
+    try:
+        import egxdata
+        for n, r in egxdata.tv_snapshot().items():
+            # شمعة النهاردة → قفلة امبارح هي prev، شمعة يوم قبل كده → قفلتها هي آخر قفلة قبل النهاردة
+            pc = r.get("prev") if r.get("date") == today else r.get("close")
+            if pc and pc > 0:
+                out[f"{n}.CA"] = float(pc)
+    except Exception as e:  # noqa: BLE001
+        print(f"[prev] TradingView فشل، هستخدم state.json: {str(e)[:120]}")
     return out
 
 
