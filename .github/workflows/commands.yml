@@ -36,16 +36,25 @@ jobs:
         run: python monitor_once.py --commands --poll 20000
       - name: Save last answered message
         if: always()
+        # الـjob ده بيعمل "git checkout FETCH_HEAD -- forecast news signals ..." عشان يرد بأحدث توقعات،
+        # والأمر ده بيعمل stage لنسخ ممكن تبقى قديمة بساعات (زي signals/account.json). زمان الـcommit هنا
+        # كان بياخدهم معاه و"-X theirs" بيخلي النسخة القديمة تكسب → صفقات المحفظة التجريبية ممكن تضيع.
+        # دلوقتي: بنبني الـcommit فوق أحدث نسخة على GitHub وفيه tg_offset.txt بس، ومفيش أي ملف تاني بيتلمس.
         run: |
+          [ -f tg_offset.txt ] || exit 0
+          REF="${GITHUB_REF_NAME:-main}"
+          cp tg_offset.txt "$RUNNER_TEMP/tg_offset.txt"
           git config user.name "alert-bot"
           git config user.email "bot@users.noreply.github.com"
-          if [ -f tg_offset.txt ]; then
-            git add tg_offset.txt
-          fi
-          git diff --cached --quiet && exit 0
-          git commit -m "update tg offset [skip ci]"
           for i in 1 2 3 4 5 6; do
-            git pull --rebase --autostash -X theirs origin "${GITHUB_REF_NAME:-main}" || true
-            git push && break
+            git fetch -q origin "$REF"
+            git reset -q --hard FETCH_HEAD
+            git clean -fdq -- forecast news signals data || true
+            cp "$RUNNER_TEMP/tg_offset.txt" tg_offset.txt
+            git add tg_offset.txt
+            git diff --cached --quiet && exit 0
+            git commit -q -m "update tg offset [skip ci]"
+            git push -q origin "HEAD:$REF" && exit 0
             echo "push race, retry $i"; sleep $((RANDOM % 8 + 3))
           done
+          exit 1
