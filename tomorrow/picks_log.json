@@ -1976,77 +1976,77 @@
     "DSCW",
     "NINH",
     "EGAL",
+    "POUL",
     "MTIE",
-    "ORWE",
-    "HELI",
     "GBCO",
-    "MBSC",
-    "SNFC"
+    "HELI",
+    "MASR",
+    "MBSC"
    ],
    "labels": {
     "ADCI": "انتظر",
     "DSCW": "انتظر",
     "NINH": "انتظر",
     "EGAL": "انتظر",
+    "POUL": "انتظر",
     "MTIE": "انتظر",
-    "ORWE": "انتظر",
-    "HELI": "انتظر",
     "GBCO": "انتظر",
-    "MBSC": "انتظر",
-    "SNFC": "احتفاظ"
+    "HELI": "انتظر",
+    "MASR": "انتظر",
+    "MBSC": "انتظر"
    },
    "news": {},
    "by_model": {
     "xgb": [
      "ADCI",
-     "SNFC",
      "DSCW",
+     "POUL",
+     "SNFC",
+     "HELI",
      "NINH",
      "EGAL",
      "MTIE",
-     "MBSC",
-     "ORWE",
-     "EPCO",
+     "MASR",
      "GBCO"
     ],
     "lgbm": [
-     "SNFC",
      "ADCI",
-     "DSCW",
-     "EGAL",
      "NINH",
-     "MTIE",
-     "AXPH",
+     "DSCW",
+     "MBSC",
+     "EGAL",
      "ORWE",
-     "HRHO",
-     "EPCO"
+     "ODIN",
+     "GBCO",
+     "MASR",
+     "SCTS"
     ],
     "cat": [
      "ADCI",
      "DSCW",
-     "NINH",
+     "SNFC",
      "EGAL",
-     "HELI",
+     "NINH",
      "MTIE",
-     "ORWE",
      "MBSC",
-     "GBCO",
-     "CPCI"
+     "POUL",
+     "ORWE",
+     "HELI"
     ],
     "ens": [
      "ADCI",
      "DSCW",
      "NINH",
      "EGAL",
+     "POUL",
      "MTIE",
-     "SNFC",
-     "ORWE",
-     "HELI",
      "GBCO",
+     "HELI",
+     "MASR",
      "MBSC"
     ]
    },
-   "made": "2026-12-07 21:47"
+   "made": "2026-12-08 07:31"
   }
  ]
 }
