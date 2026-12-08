@@ -2047,6 +2047,86 @@
     ]
    },
    "made": "2026-12-08 07:31"
+  },
+  {
+   "target": "2026-12-09",
+   "data_date": "2026-12-08",
+   "picks": [
+    "CIEB",
+    "CERA",
+    "GBCO",
+    "MTIE",
+    "FAIT",
+    "MPRC",
+    "EXPA",
+    "DSCW",
+    "SNFC",
+    "AJWA"
+   ],
+   "labels": {
+    "CIEB": "انتظر",
+    "CERA": "انتظر",
+    "GBCO": "انتظر",
+    "MTIE": "انتظر",
+    "FAIT": "انتظر",
+    "MPRC": "انتظر",
+    "EXPA": "انتظر",
+    "DSCW": "انتظر",
+    "SNFC": "احتفاظ",
+    "AJWA": "انتظر"
+   },
+   "news": {},
+   "by_model": {
+    "xgb": [
+     "CIEB",
+     "CERA",
+     "SNFC",
+     "DSCW",
+     "GBCO",
+     "MPRC",
+     "CPCI",
+     "OCPH",
+     "MTIE",
+     "EXPA"
+    ],
+    "lgbm": [
+     "CIEB",
+     "CERA",
+     "TMGH",
+     "AJWA",
+     "MTIE",
+     "EXPA",
+     "PHAR",
+     "CSAG",
+     "GBCO",
+     "SNFC"
+    ],
+    "cat": [
+     "CIEB",
+     "SNFC",
+     "FAIT",
+     "TMGH",
+     "CERA",
+     "GBCO",
+     "MTIE",
+     "MPRC",
+     "SCEM",
+     "OLFI"
+    ],
+    "ens": [
+     "CIEB",
+     "CERA",
+     "SNFC",
+     "GBCO",
+     "MTIE",
+     "FAIT",
+     "AJWA",
+     "MPRC",
+     "EXPA",
+     "DSCW"
+    ]
+   },
+   "made": "2026-12-08 15:11"
   }
  ]
 }

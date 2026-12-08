@@ -32,18 +32,19 @@ $WATP.CA: possibly delisted; no timezone found
 $SUCE.CA: possibly delisted; no timezone found
 $TORA.CA: possibly delisted; no timezone found
 $DCRC.CA: possibly delisted; no timezone found
+$GTWL.CA: possibly delisted; no timezone found
 $ALEX.CA: possibly delisted; no timezone found
 $TYCN.CA: possibly delisted; no timezone found
 $ARVA.CA: possibly delisted; no timezone found
 $HCFI.CA: possibly delisted; no timezone found
 $NARE.CA: possibly delisted; no timezone found
-[data] 200/263 سهم، اتجاب تاريخ لـ 168
+[data] 200/263 سهم، اتجاب تاريخ لـ 167
 $UTOP.CA: possibly delisted; no timezone found
 $APPC.CA: possibly delisted; no timezone found
 $UBEE.CA: possibly delisted; no timezone found
 $NAPR.CA: possibly delisted; no timezone found
 $DIFC.CA: possibly delisted; no timezone found
-[data] 225/263 سهم، اتجاب تاريخ لـ 188
+[data] 225/263 سهم، اتجاب تاريخ لـ 187
 $FCMD.CA: possibly delisted; no timezone found
 $VERT.CA: possibly delisted; no timezone found
 $ADRI.CA: possibly delisted; no timezone found
@@ -58,40 +59,40 @@ $GGRN.CA: possibly delisted; no timezone found
 $HBCO.CA: possibly delisted; no timezone found
 $CPME.CA: possibly delisted; no timezone found
 $TWSA.CA: possibly delisted; no timezone found
-[data] 250/263 سهم، اتجاب تاريخ لـ 199
+[data] 250/263 سهم، اتجاب تاريخ لـ 198
 $KORA.CA: possibly delisted; no timezone found
-[data] خلص الجلب: 211 سهم اتجاب من 263
+[data] خلص الجلب: 210 سهم اتجاب من 263
 /home/runner/work/Trading/Trading/backtest/swing_core.py:60: RuntimeWarning: invalid value encountered in log
   lh, ll, lc_ = np.log(H.values.astype(float)), np.log(L.values.astype(float)), np.log(Cv)
-🧭 البوت - جلسة التلات 2026-12-08 (على قفلة 2026-12-07)
-ℹ️ اتضاف من TradingView 1 جلسة Yahoo لسه منزّلهاش (2026-12-07).
+🧭 البوت - جلسة الأربع 2026-12-09 (على قفلة 2026-12-08)
+ℹ️ اتضاف من TradingView 1 جلسة Yahoo لسه منزّلهاش (2026-12-08).
 
 🔮 أفضل الأسهم حسب قواعد البوت دلوقتي (مرشحة للشراء في الـ60 جلسة الجاية):
-1. COMI | 126.89 ← 📂 معانا في المحفظة
-2. SNFC | 11.75 ← 📂 معانا في المحفظة
-3. CIEB | 23.70
-4. FAIT | 48.10
-5. FWRY | 18.50
-🛡 السوق هابط (الأسهم فوق متوسط 50 يوم: 36%)، فالبوت في الوضع الدفاعي: بيشتري أهدى 3% من الأسهم بس، وبحد أقصى 4 أسهم.
-📏 عشان يرجع للوضع العادي (8 أسهم): مؤشر السوق محتاج يطلع حوالي +7.1%.
+1. COMI | 126.11 ← 📂 معانا في المحفظة
+2. SNFC | 11.79 ← 📂 معانا في المحفظة
+3. CIEB | 23.91
+4. FAIT | 47.91
+5. FWRY | 18.30
+🛡 السوق هابط (الأسهم فوق متوسط 50 يوم: 35%)، فالبوت في الوضع الدفاعي: بيشتري أهدى 3% من الأسهم بس، وبحد أقصى 4 أسهم.
+📏 عشان يرجع للوضع العادي (8 أسهم): مؤشر السوق محتاج يطلع حوالي +8.0%.
 
-✅ نتيجة توقعات آخر 20 جلسة: 17 من 20 سهم طلعوا | متوسطهم +3.4% والسوق +1.8%
-   ✅ CCRS +14.0% (من 2026-11-23)
-   ✅ SDTI +11.9% (من 2026-11-22)
-   ✅ SPIN +10.9% (من 2026-11-22)
-   ✅ EBSC +9.2% (من 2026-11-22)
-   ✅ AIFI +6.1% (من 2026-11-23)
-   ✅ FAIT +4.9% (من 2026-11-24)
-   ✅ SNFC +4.8% (من 2026-11-24)
-   ✅ TMGH +4.5% (من 2026-11-30)
-   ❌ نزلوا: SCEM -1.0%، OLFI -3.1%، CLHO -8.1%
+✅ نتيجة توقعات آخر 20 جلسة: 14 من 20 سهم طلعوا | متوسطهم +3.6% والسوق +0.9%
+   ✅ CCRS +22.3% (من 2026-11-23)
+   ✅ EBSC +16.2% (من 2026-11-22)
+   ✅ SDTI +10.0% (من 2026-11-22)
+   ✅ SPIN +8.8% (من 2026-11-22)
+   ✅ AIFI +6.5% (من 2026-11-23)
+   ✅ TMGH +5.5% (من 2026-11-30)
+   ✅ SNFC +5.2% (من 2026-11-24)
+   ✅ FAIT +4.5% (من 2026-11-24)
+   ➖ ثابتين: MEPA
+   ❌ نزلوا: PHTV -1.5%، MFSC -1.6%، SCEM -2.8%، OLFI -5.0%، CLHO -10.2%
 
 📂 المحفظة (4 سهم):
-- SNFC: 1,100 سهم | 11.34 ← 11.75 | +425 جنيه (+3.4%)
-- COMI: 98 سهم | 126.07 ← 126.89 | +55 جنيه (+0.4%)
-- OLFI: 604 سهم | 20.57 ← 19.94 | -406 جنيه (-3.3%)
-- CLHO: 843 سهم | 14.76 ← 13.51 | -1,076 جنيه (-8.6%)
-💼 الحساب: 98,999 جنيه (-1.00% من 100,000) | كاش 50,206 | السوق +1.8%
+- SNFC: 1,100 سهم | 11.34 ← 11.79 | +469 جنيه (+3.8%)
+- COMI: 98 سهم | 126.07 ← 126.11 | -21 جنيه (-0.2%)
+- OLFI: 604 سهم | 20.57 ← 19.79 | -496 جنيه (-4.0%)
+- CLHO: 843 سهم | 14.76 ← 13.20 | -1,338 جنيه (-10.7%)
+💼 الحساب: 98,614 جنيه (-1.39% من 100,000) | كاش 50,206 | السوق +1.0%
 
 ⚠️ حساب تجريبي بفلوس وهمية، مش ضمان مكسب.
-[signals] رسالة قفلة 2026-12-07 اتبعتت قبل كده، مش هبعتها تاني
