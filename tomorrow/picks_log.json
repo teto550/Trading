@@ -2054,79 +2054,79 @@
    "picks": [
     "CIEB",
     "CERA",
+    "FAIT",
+    "CPCI",
+    "GBCO",
     "MTIE",
     "DSCW",
-    "TMGH",
-    "GBCO",
-    "SNFC",
-    "CPCI",
-    "AJWA",
-    "ELSH"
+    "ADCI",
+    "ELSH",
+    "AXPH"
    ],
    "labels": {
     "CIEB": "انتظر",
     "CERA": "انتظر",
+    "FAIT": "انتظر",
+    "CPCI": "انتظر",
+    "GBCO": "انتظر",
     "MTIE": "انتظر",
     "DSCW": "انتظر",
-    "TMGH": "انتظر",
-    "GBCO": "انتظر",
-    "SNFC": "احتفاظ",
-    "CPCI": "انتظر",
-    "AJWA": "انتظر",
-    "ELSH": "انتظر"
+    "ADCI": "انتظر",
+    "ELSH": "انتظر",
+    "AXPH": "انتظر"
    },
    "news": {},
    "by_model": {
     "xgb": [
-     "CIEB",
      "SNFC",
-     "AJWA",
-     "CERA",
-     "DSCW",
+     "CIEB",
      "MTIE",
-     "CPCI",
      "GBCO",
+     "CERA",
+     "CPCI",
+     "ADCI",
+     "DSCW",
      "ELSH",
-     "EXPA"
+     "FAIT"
     ],
     "lgbm": [
      "CIEB",
-     "AJWA",
-     "TMGH",
      "CERA",
-     "MTIE",
-     "AIFI",
-     "CPCI",
-     "SNFC",
+     "BINV",
+     "FAIT",
      "DSCW",
-     "ADCI"
+     "ADCI",
+     "CPCI",
+     "GBCO",
+     "CSAG",
+     "MTIE"
     ],
     "cat": [
-     "CIEB",
      "FAIT",
-     "CPCI",
-     "SNFC",
-     "GBCO",
-     "ETRS",
+     "CIEB",
      "MPRC",
+     "SNFC",
+     "CPCI",
      "CERA",
+     "GBCO",
+     "ELSH",
      "MTIE",
-     "ELSH"
+     "OLFI"
     ],
     "ens": [
      "CIEB",
-     "SNFC",
      "CERA",
+     "FAIT",
      "CPCI",
+     "GBCO",
      "MTIE",
-     "AJWA",
      "DSCW",
+     "ADCI",
      "ELSH",
-     "TMGH",
-     "GBCO"
+     "AXPH"
     ]
    },
-   "made": "2026-12-08 20:39"
+   "made": "2026-12-09 04:13"
   }
  ]
 }
