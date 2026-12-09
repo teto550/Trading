@@ -2133,80 +2133,80 @@
    "data_date": "2026-12-09",
    "picks": [
     "SNFC",
-    "AIFI",
-    "NINH",
-    "ELEC",
-    "FAIT",
-    "MASR",
-    "HRHO",
-    "COMI",
     "CSAG",
-    "EGCH"
+    "NINH",
+    "ETEL",
+    "EGCH",
+    "AIFI",
+    "TMGH",
+    "WKOL",
+    "ELEC",
+    "EGAL"
    ],
    "labels": {
     "SNFC": "احتفاظ",
-    "AIFI": "انتظر",
-    "NINH": "انتظر",
-    "ELEC": "انتظر",
-    "FAIT": "انتظر",
-    "MASR": "انتظر",
-    "HRHO": "انتظر",
-    "COMI": "احتفاظ",
     "CSAG": "انتظر",
-    "EGCH": "انتظر"
+    "NINH": "انتظر",
+    "ETEL": "انتظر",
+    "EGCH": "انتظر",
+    "AIFI": "انتظر",
+    "TMGH": "انتظر",
+    "WKOL": "انتظر",
+    "ELEC": "انتظر",
+    "EGAL": "انتظر"
    },
    "news": {},
    "by_model": {
     "xgb": [
-     "CSAG",
      "SNFC",
-     "EGCH",
+     "CSAG",
      "NINH",
-     "AIFI",
-     "MASR",
      "ELEC",
-     "COMI",
+     "EGCH",
+     "WKOL",
      "EGAL",
-     "TMGH"
+     "ETEL",
+     "TMGH",
+     "MASR"
     ],
     "lgbm": [
      "SNFC",
      "CSAG",
      "AIFI",
-     "FAIT",
-     "EGCH",
-     "CIRA",
+     "AXPH",
+     "ETEL",
      "NINH",
-     "EGAL",
-     "ELEC",
+     "COMI",
+     "EGCH",
+     "ETRS",
      "WKOL"
     ],
     "cat": [
-     "SNFC",
      "CSAG",
-     "SCEM",
-     "EGCH",
-     "FAIT",
-     "NINH",
-     "ELEC",
-     "HRHO",
+     "SNFC",
+     "EFIH",
+     "ETEL",
      "AIFI",
-     "MASR"
+     "EGCH",
+     "NINH",
+     "TMGH",
+     "MASR",
+     "ELEC"
     ],
     "ens": [
      "SNFC",
      "CSAG",
+     "NINH",
+     "ETEL",
      "EGCH",
      "AIFI",
-     "NINH",
+     "TMGH",
+     "WKOL",
      "ELEC",
-     "FAIT",
-     "MASR",
-     "HRHO",
-     "COMI"
+     "EGAL"
     ]
    },
-   "made": "2026-12-09 15:12"
+   "made": "2026-12-09 23:13"
   }
  ]
 }
