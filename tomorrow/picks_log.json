@@ -2212,81 +2212,81 @@
    "target": "2026-12-13",
    "data_date": "2026-12-10",
    "picks": [
-    "SNFC",
     "ADCI",
     "EGCH",
-    "GDWA",
     "GGCC",
-    "DSCW",
-    "AXPH",
-    "NINH",
+    "OLFI",
     "CERA",
-    "MEPA"
+    "EGAL",
+    "AXPH",
+    "SNFC",
+    "MEPA",
+    "SKPC"
    ],
    "labels": {
-    "SNFC": "احتفاظ",
     "ADCI": "انتظر",
     "EGCH": "انتظر",
-    "GDWA": "انتظر",
     "GGCC": "انتظر",
-    "DSCW": "انتظر",
-    "AXPH": "انتظر",
-    "NINH": "انتظر",
+    "OLFI": "احتفاظ",
     "CERA": "انتظر",
-    "MEPA": "انتظر"
+    "EGAL": "انتظر",
+    "AXPH": "انتظر",
+    "SNFC": "احتفاظ",
+    "MEPA": "انتظر",
+    "SKPC": "انتظر"
    },
    "news": {},
    "by_model": {
     "xgb": [
      "SNFC",
-     "ADCI",
-     "EGCH",
-     "GDWA",
-     "DSCW",
      "MEPA",
-     "NINH",
+     "ADCI",
      "GGCC",
-     "AXPH",
-     "SKPC"
+     "EGCH",
+     "SKPC",
+     "CERA",
+     "OLFI",
+     "EGAL",
+     "SWDY"
     ],
     "lgbm": [
      "SNFC",
-     "AIFI",
      "ADCI",
-     "GDWA",
+     "AIFI",
      "MEPA",
      "EGCH",
      "GGCC",
      "AXPH",
      "CERA",
-     "ZMID"
+     "OLFI",
+     "EGAL"
     ],
     "cat": [
      "SNFC",
-     "ADCI",
-     "GGCC",
-     "DSCW",
-     "EGCH",
-     "MEPA",
-     "GDWA",
      "OLFI",
-     "SKPC",
-     "AXPH"
+     "ADCI",
+     "MEPA",
+     "EGCH",
+     "EGAL",
+     "GGCC",
+     "CERA",
+     "COMI",
+     "SKPC"
     ],
     "ens": [
      "SNFC",
      "ADCI",
-     "EGCH",
-     "GDWA",
      "MEPA",
+     "EGCH",
      "GGCC",
-     "DSCW",
-     "AXPH",
-     "NINH",
-     "CERA"
+     "OLFI",
+     "CERA",
+     "EGAL",
+     "SKPC",
+     "AXPH"
     ]
    },
-   "made": "2026-12-10 15:12"
+   "made": "2026-12-11 00:56"
   }
  ]
 }
