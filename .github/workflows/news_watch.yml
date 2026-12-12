@@ -1,0 +1,47 @@
+name: News Watch
+on:
+  schedule:
+    # كل 30 دقيقة طول اليوم والأسبوع. الـcron بتاع GitHub بيتأخر أحيانًا، فـ ensure_movers.py (جوه Telegram Commands)
+    # كمان بيشغّله كل 30 دقيقة. الـconcurrency بيمنع إن نسختين يشتغلوا مع بعض.
+    - cron: "11,41 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "اطبع الرسالة بس من غير ما تبعتها"
+        required: false
+        default: "false"
+concurrency:
+  group: news-watch
+  cancel-in-progress: false
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Watch news + linked stocks
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          NEWS_DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+        run: python -u news_watch.py
+      - name: Commit state
+        if: always()
+        run: |
+          git config user.name "alert-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add news/watch_state.json news/alerts_log.json signals/leadlag_sent.json 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "news watch [skip ci]"
+          for i in 1 2 3 4 5 6; do
+            git pull --rebase --autostash -X theirs origin "${GITHUB_REF_NAME:-main}" || true
+            git push && break
+            echo "push race, retry $i"; sleep $((RANDOM % 8 + 3))
+          done

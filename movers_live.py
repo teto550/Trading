@@ -39,6 +39,26 @@ PRED_TIMES = ((10, 30), (11, 30), (12, 30), (13, 30))   # مواعيد التو�
 SCORE_AT = (14, 25)
 CONFIRM = 0.3   # تأكيد الحركة الحية للتوقع (% عن قفلة امبارح)
 SCORECARD = os.path.join(HERE, "live_scorecard.json")
+LEADLAG = os.environ.get("MOVERS_LEADLAG", "true").lower() == "true"   # تنبيه الأسهم المرتبطة أثناء الجلسة
+LL_FROM = (12, 0)   # من 12 الضهر: حركة القايد بتبقى أثبت (الإحصاء مبني على القفلة)
+
+
+def leadlag_tick(t_now):
+    """لو سهم قايد (من signals/leadlag.json) عدّى حده النهاردة: تنبيه بالأسهم اللي بتتبعه الجلسة الجاية."""
+    import egxdata
+    import leadlag as lm
+    import news_watch as nwt
+    ll = lm.load()
+    if not ll or not ll.get("pairs"):
+        return
+    sent = nwt._load(nwt.SENT_LL, {})
+    log = nwt._load(nwt.LOG, [])
+    lines = nwt.leadlag_lines(ll, egxdata.tv_snapshot(), t_now, sent, log, f"{t_now:%Y-%m-%d}", live=True)
+    if lines:
+        mo.send_telegram("🔗 أسهم مرتبطة:\n" + "\n".join(lines[:12]) + "\n\n" + nwt.accuracy_line(log, "leadlag")
+                         + "\n⚠️ احتمال من إحصاء الماضي، مش ضمان ولا توصية.")
+    nwt._save(nwt.SENT_LL, sent)
+    nwt._save(nwt.LOG, log)
 
 
 def now():
@@ -325,6 +345,11 @@ def main():
                 pa.live_tick(egxdata.tv_snapshot(), t_now, PAPER_K, mo.send_telegram)
             except Exception as e:  # noqa: BLE001
                 print(f"[الحساب التجريبي] {str(e)[:150]}")
+            if LEADLAG and (hm(t_now) >= LL_FROM or FORCE):
+                try:
+                    leadlag_tick(t_now)
+                except Exception as e:  # noqa: BLE001
+                    print(f"[الأسهم المرتبطة] {str(e)[:150]}")
             if r:
                 med, ups, downs, chg, ok = r
                 if DETECT and ((ups or downs) and hm(t_now) >= (10, 0) or FORCE):

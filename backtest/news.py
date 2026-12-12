@@ -201,7 +201,7 @@ def relevant(title, ticker, nm):
     tl = title.lower()
     if re.search(r"tradingview|simply wall st|stock analysis|\bestimates\b|marketscreener|investing\.com", tl):
         return False                                   # صفحات TradingView مش أخبار
-    if re.search(r"مباراة|مباراه|ودي(?:ة|ا|ًا)|الدوري|كرة القدم|كأس|بنتيجة|يهزم|يتعادل|يفوز على|يواجه|مواجهة|الأهلي|الزمالك|football|soccer|\bmatch\b|\bleague\b", tl):
+    if re.search(r"مباراة|مباراه|(?<!\w)ودي(?:ة|ا|ًا)(?!\w)|الدوري|كرة القدم|كأس|بنتيجة|يهزم|يتعادل|يفوز على|يواجه|مواجهة|الأهلي|الزمالك|football|soccer|\bmatch\b|\bleague\b", tl):
         return False                                   # أخبار رياضة (أندية بتشارك اسم الشركة)
     if re.search(rf"(?<![A-Za-z]){re.escape(ticker.upper())}(?![A-Za-z])", title):   # الكود بحروف كبيرة بس (عشان "Middle East" متتحسبش EAST)
         return True

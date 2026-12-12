@@ -36,6 +36,7 @@ def hm(d):
 JOBS = [
     ("movers.yml", lambda d: trading(d) and (9, 50) <= hm(d) <= (14, 15), 0),
     ("tomorrow.yml", lambda d: trading(d) and (15, 5) <= hm(d) <= (23, 30), "day"),
+    ("news_watch.yml", lambda d: True, 30),   # أخبار 24 ساعة كل 30 دقيقة (الـcron بتاعه احتياطي لأنه بيتأخر)
     # monitor.yml و horizon.yml و paper_trade.yml اتوقفوا (08/12/2026): رسايلهم مقفولة ونتايجهم مش بتستخدم
 ]
 AFTER_CLOSE = (14, 50)
