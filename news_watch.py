@@ -270,12 +270,15 @@ def assess_new(per_new, names):
     return out, how
 
 
+EGYPT = r"مصر|المصري|المصرية|البورصة|الجنيه|egypt|egyptian|\begx|\bcbe\b|cairo"
 SPECULATIVE = r"توقعات|توقع|يتوقع|احتمال|مخاوف|ترقب|هل |expect|could|may |might|forecast|poll"
 
 
 def macro_tags(title):
     if re.search(SPECULATIVE, title, re.I):
         return []                                  # توقعات ومخاوف مش قرار حصل
+    if not re.search(EGYPT, title, re.I):
+        return []                                  # خبر عن بلد تانية (الفيدرالي الأمريكي مثلاً)
     tags = []
     for rx, d, lead in MACRO_RULES:
         if re.search(rx, title, re.I):
@@ -443,6 +446,8 @@ def main():
     per_new = {t: [it for it in items if fresh(it)] for t, items in per.items()}
     per_new = {t: v for t, v in per_new.items() if v}
     mk_new = [it for it in market if fresh(it)]
+    print(f"[news_watch] المصدر: {PROVIDER['name']} | عناوين السوق: {len(market)} (جديد {len(mk_new)}) | "
+          f"أسهم ليها أخبار: {len(per)} (جديد {len(per_new)}): {', '.join(sorted(per))[:300]}")
     for items in list(per.values()) + [market]:
         for it in items:
             seen.setdefault(key_of(it[0]), t_now.timestamp())
