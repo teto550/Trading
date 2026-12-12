@@ -141,15 +141,42 @@ class RateLimited(Exception):
     pass
 
 
-def rss(query, lang, t_now):
+PROVIDER = {"name": "google"}      # بيتحول لـ bing لو Google رفض (429) في نفس التشغيلة
+
+
+def _clean_title(title, src):
+    if src and title.endswith(" - " + src):
+        title = title[: -len(src) - 3]
+    return title.strip()
+
+
+def _bing(query, lang, t_now):
     import requests
     import news as nw
-    try:
-        return nw._rss(f"{query} when:1d", lang, t_now.astimezone(timezone.utc))
-    except requests.HTTPError as e:
-        if e.response is not None and e.response.status_code == 429:
-            raise RateLimited() from e
-        raise
+    from urllib.parse import quote
+    loc = "setlang=ar&cc=EG" if lang == "ar" else "setlang=en&cc=EG"
+    r = requests.get(f"https://www.bing.com/news/search?q={quote(query)}&format=rss&{loc}", headers=nw.UA, timeout=15)
+    if r.status_code == 429:
+        raise RateLimited()
+    r.raise_for_status()
+    return nw.parse_rss(r.text, t_now.astimezone(timezone.utc), window_days=2)
+
+
+def rss(query, lang, t_now):
+    """عناوين آخر يوم: Google News، ولو رفض (429) بنكمّل التشغيلة من Bing News."""
+    import requests
+    import news as nw
+    if PROVIDER["name"] == "google":
+        try:
+            items = nw._rss(f"{query} when:1d", lang, t_now.astimezone(timezone.utc))
+            return [(_clean_title(t, s), s, a) for t, s, a in items]
+        except requests.HTTPError as e:
+            if e.response is None or e.response.status_code != 429:
+                raise
+            print("[news_watch] Google News رفض (429)، هكمّل من Bing News")
+            PROVIDER["name"] = "bing"
+    items = _bing(query, lang, t_now)
+    return [(_clean_title(t, s), s, a) for t, s, a in items]
 
 
 def stock_queries(t, nm):
@@ -200,8 +227,8 @@ def fetch(tickers, names, t_now):
         if items:
             per[t] = items
     if limited:
-        notes.append("Google News رفض طلبات كتير (429)، فالأسهم اللي مالحقتش هتتشاف في التشغيلة الجاية.")
-        print("[news_watch] 429 من Google News، وقفت الجلب للتشغيلة دي")
+        notes.append("Google News و Bing رفضوا طلبات كتير (429)، فالأسهم اللي مالحقتش هتتشاف في التشغيلة الجاية.")
+        print("[news_watch] 429 من مصادر الأخبار، وقفت الجلب للتشغيلة دي")
     return market, per, notes
 
 
@@ -243,7 +270,12 @@ def assess_new(per_new, names):
     return out, how
 
 
+SPECULATIVE = r"توقعات|توقع|يتوقع|احتمال|مخاوف|ترقب|هل |expect|could|may |might|forecast|poll"
+
+
 def macro_tags(title):
+    if re.search(SPECULATIVE, title, re.I):
+        return []                                  # توقعات ومخاوف مش قرار حصل
     tags = []
     for rx, d, lead in MACRO_RULES:
         if re.search(rx, title, re.I):
@@ -444,12 +476,19 @@ def main():
         sections.append("📰 أخبار أسهم جديدة:\n" + "\n".join(stock_lines[:MAX_ITEMS]))
 
     mlines = []
+    seen_story = set()
     for it in mk_new:
         tags = macro_tags(it[0])
         if not tags:
             continue
         d = next((x for x, _ in tags if x), 0)
         leads = [lead for _, lead in tags if lead]
+        if not d and not any(lm.followers_of(ll, lead) for lead in leads):
+            continue                               # خبر عام من غير اتجاه ولا أسهم مرتبطة: مش هيفيدك
+        k = key_of(it[0])[:25]
+        if k in seen_story:
+            continue
+        seen_story.add(k)
         icon = "🟢" if d > 0 else ("🔴" if d < 0 else "🌍")
         line = f"{icon} «{it[0][:150]}» - {it[1] or ''}"
         if d:

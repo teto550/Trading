@@ -46,6 +46,8 @@ TR_N, TR_HIT, TR_AVG, TR_T = 20, 0.62, 0.006, 3.0
 TE_N, TE_HIT, TE_AVG = 10, 0.60, 0.005
 MAX_PER_LEADER = 5
 MAX_PAIRS = 80
+CUTOFFS = (60.0, 62.5, 65.0, 67.5, 70.0, 75.0)   # نسبة صح في الاختبار
+MAX_CHANCE = 0.25        # أقصى نسبة متوقعة إنها صدفة (من الـplacebo) في القايمة اللي بتتبعت
 
 
 def excess_returns(C, liquid):
@@ -174,29 +176,50 @@ def build(C, liquid, macro_fetch=None, start=START, train_end=TRAIN_END, placebo
     names = [c.replace(".CA", "") for c in C.columns]
     LR, thr, lok, lnames = leaders_from_stocks(R, liquid, train)
     pairs = scan(LR, thr, lok, Xv, train, names, lnames)
-    placebo = [len(scan(LR, thr, lok, Xv, train, names, lnames, shift=s)) for s in placebo_shifts]
-    mpairs, mplac = [], []
+    plac = [scan(LR, thr, lok, Xv, train, names, lnames, shift=s) for s in placebo_shifts]
+    cut, share = calibrate(pairs, plac)
+    kept = [p for p in pairs if p["hit_test"] >= cut]
+    mpairs, mplac, mcut, mshare = [], [], CUTOFFS[0], None
     if macro_fetch is not None:
         m = macro_leaders(C.index, macro_fetch)
         if m is not None:
             mR, mthr, mok, mnames = m
             mpairs = scan(mR, mthr, mok, Xv, train, names, mnames)
-            mplac = [len(scan(mR, mthr, mok, Xv, train, names, mnames, shift=s)) for s in placebo_shifts]
-    allp = sorted(pairs, key=lambda b: (-b["hit_test"] * np.sqrt(b["n_test"])))[:MAX_PAIRS]
+            mplac = [scan(mR, mthr, mok, Xv, train, names, mnames, shift=s) for s in placebo_shifts]
+            mcut, mshare = calibrate(mpairs, mplac)
+            mpairs = [p for p in mpairs if p["hit_test"] >= mcut]
+    allp = sorted(kept, key=lambda b: (-b["hit_test"] * np.sqrt(b["n_test"])))[:MAX_PAIRS]
     return {"built": datetime.now(TZ).strftime("%Y-%m-%d %H:%M"), "data_end": str(C.index[-1].date()),
             "start": start, "train_end": train_end, "pairs": allp, "macro": mpairs,
-            "placebo_stock": placebo, "placebo_macro": mplac,
+            "passed_before_cut": len(pairs), "cutoff": cut, "chance_share": share,
+            "placebo_stock": [len(x) for x in plac], "placebo_macro": [len(x) for x in mplac],
+            "macro_cutoff": mcut, "macro_chance_share": mshare,
             "rules": {"min_move": MIN_MOVE * 100, "sigma_k": SIGMA_K, "train": [TR_N, TR_HIT, TR_AVG, TR_T],
                       "test": [TE_N, TE_HIT, TE_AVG]}}
 
 
+def calibrate(pairs, placebos):
+    """أقل حد لنسبة صح في الاختبار يخلّي عدد أزواج الصدفة المتوقع (متوسط الـplacebo) ≤ MAX_CHANCE من القايمة.
+    بيرجّع (الحد، نسبة الصدفة المتوقعة). لو مفيش حد ينفع: أعلى حد (والقايمة غالبًا فاضية)."""
+    for c in CUTOFFS:
+        real = sum(1 for p in pairs if p["hit_test"] >= c)
+        chance = float(np.mean([sum(1 for p in pl if p["hit_test"] >= c) for pl in placebos])) if placebos else 0.0
+        if real and chance <= MAX_CHANCE * real:
+            return c, round(chance / real, 2)
+    return 101.0, None
+
+
 def report_md(res):
-    pl = res["placebo_stock"]
+    sh = res.get("chance_share")
+    msh = res.get("macro_chance_share")
     lines = [f"# Lead-lag (الأسهم المرتبطة) - {res['built']}", "",
              f"- بيانات لحد {res['data_end']}، تدريب {res['start']} → {res['train_end']}، اختبار بعدها",
-             f"- أزواج أسهم عدّت: **{len(res['pairs'])}** | بالصدفة (placebo): {pl} "
-             f"→ {'فيه إشارة أكتر من الصدفة' if pl and len(res['pairs']) > 2 * max(pl) else 'قريبة من الصدفة، اتعامل بحذر'}",
-             f"- سيناريوهات اقتصاد كلي عدّت: **{len(res['macro'])}** | بالصدفة: {res['placebo_macro']}", "",
+             f"- أزواج عدّت التدريب والاختبار: {res.get('passed_before_cut')} | بالصدفة (placebo، تواريخ متزحلقة): "
+             f"{res['placebo_stock']}",
+             f"- المعتمد (صح في الاختبار ≥ {res.get('cutoff')}%): **{len(res['pairs'])}** زوج، "
+             f"المتوقع إنه صدفة منهم حوالي {'—' if sh is None else f'{sh * 100:.0f}%'}",
+             f"- سيناريوهات اقتصاد كلي (الدولار/برنت/الدهب): **{len(res['macro'])}** | بالصدفة: {res['placebo_macro']} "
+             f"| صدفة متوقعة {'—' if msh is None else f'{msh * 100:.0f}%'}", "",
              "| القايد | التابع | lag | الاتجاه | حد | تدريب صح% (n) | اختبار صح% (n) | متوسط اختبار% |",
              "|---|---|---|---|---|---|---|---|"]
     for b in res["pairs"] + res["macro"]:

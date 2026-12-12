@@ -100,6 +100,11 @@ def test_rate_limit():
     def boom(q, lang, now):
         raise requests.HTTPError(response=R())
     nw._rss = boom
+
+    def bing_boom(q, lang, now):
+        raise w.RateLimited()
+    w._bing = bing_boom
+    w.PROVIDER["name"] = "google"
     m, per, notes = w.fetch(["SWDY"], {"SWDY": {"ar": "السويدي"}}, datetime.now(TZ))
     assert m == [] and per == {} and notes
 
