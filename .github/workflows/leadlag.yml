@@ -1,0 +1,38 @@
+name: Linked Stocks (lead-lag)
+on:
+  schedule:
+    # كل خميس بالليل: إعادة بناء الأسهم المرتبطة والسيناريوهات على أحدث داتا
+    - cron: "23 19 * * 4"
+  workflow_dispatch:
+concurrency:
+  group: leadlag
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r backtest/requirements.txt
+      - name: Build lead-lag pairs
+        run: |
+          set -o pipefail
+          python -u backtest/leadlag.py 2>&1 | tee backtest/results/log_leadlag_latest.txt
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "alert-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add signals/leadlag.json backtest/results/report_leadlag_latest.md backtest/results/log_leadlag_latest.txt 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "leadlag rebuild [skip ci]"
+          for i in 1 2 3 4 5 6; do
+            git pull --rebase --autostash -X theirs origin "${GITHUB_REF_NAME:-main}" || true
+            git push && break
+            sleep $((RANDOM % 8 + 3))
+          done
