@@ -41,6 +41,8 @@ MAX_ITEMS = 8
 MAX_AGE_H = 24
 TRADING_DAYS = {6, 0, 1, 2, 3}
 SESSION_END = (14, 50)          # بعد القفل + تأخير TradingView 15 دقيقة
+HEARTBEAT_AT = (15, 0)          # رسالة "البوت شغال" مرة كل يوم تداول بعد القفل
+HEARTBEAT = os.environ.get("NEWS_HEARTBEAT", "true").lower() == "true"
 BAD_AR = {"مباشر", "مباشر مصر", "البورصة"}
 
 MARKET_QUERIES = [
@@ -244,6 +246,9 @@ def kw_score(title):
     return pos - neg, ev
 
 
+GEMINI = {"last": None}
+
+
 def assess_new(per_new, names):
     """{ticker: [(title, src, age)]} → {ticker: [(item, sent, why, how)]} للأخبار اللي تستاهل تتبعت."""
     import news as nw
@@ -252,7 +257,9 @@ def assess_new(per_new, names):
         try:
             verdict = nw.assess(per_new, names)
             how = "Gemini"
+            GEMINI["last"] = "ok"
         except Exception as e:  # noqa: BLE001
+            GEMINI["last"] = "fail"
             print(f"[news_watch] Gemini فشل، هستخدم الكلمات: {str(e)[:120]}")
             verdict = {}
     out = {}
@@ -423,6 +430,45 @@ def scenario_lines(ll, moves, t_now, sent, log):
 
 
 # ============================================================
+def day_stats(state, t_now, checked, run=True):
+    """عدّاد اليوم (بتوقيت القاهرة): كام تشغيلة وكام عنوان جديد اتفحص."""
+    today = t_now.date().isoformat()
+    d = state.get("day") or {}
+    if d.get("date") != today:
+        d = {"date": today, "runs": 0, "checked": 0, "google": 0, "bing": 0}
+    if run:
+        d["runs"] += 1
+        d["checked"] += checked
+        d[PROVIDER["name"]] = d.get(PROVIDER["name"], 0) + 1
+    state["day"] = d
+    return d
+
+
+def heartbeat_text(state, log, t_now):
+    """رسالة يومية بعد القفل: البوت اشتغل، كام خبر اتفحص، وكام تنبيه اتبعت. None لو مش وقتها."""
+    if not HEARTBEAT or t_now.weekday() not in TRADING_DAYS or (t_now.hour, t_now.minute) < HEARTBEAT_AT:
+        return None
+    today = t_now.date().isoformat()
+    if state.get("hb_sent") == today:
+        return None
+    d = state.get("day") or {}
+    if d.get("date") != today:
+        return None
+    news_n = sum(1 for a in log if a.get("kind") == "news" and str(a.get("at", ""))[:10] == today)
+    ll_n = sum(1 for a in log if a.get("kind") == "leadlag" and str(a.get("at", ""))[:10] == today)
+    lines = [f"✅ البوت شغال - تقرير {AR_DAY[t_now.weekday()]} {t_now:%d-%m}",
+             f"• الأخبار اتفحصت {d['runs']} مرة النهارده، و{d['checked']} عنوان جديد اتراجع.",
+             f"• تنبيهات اتبعتت: أخبار {news_n}، أسهم مرتبطة {ll_n}."]
+    if not news_n and not ll_n:
+        lines.append("• مفيش خبر ولا حركة النهارده عدّت الفلتر، فمبعتش تنبيهات.")
+    if d.get("bing"):
+        lines.append(f"• Google News رفض {d['bing']} مرة، واتكمّل من Bing.")
+    if d.get("gemini_fail") and not d.get("gemini_ok"):
+        lines.append("• Gemini مش شغال (الرصيد خلصان)، فالفرز بالكلمات بس.")
+    lines.append("لو الرسالة دي مجتش في يوم تداول، يبقى فيه حاجة واقفة.")
+    return "\n".join(lines)
+
+
 def main():
     import leadlag as lm
     import news as nw
@@ -454,8 +500,12 @@ def main():
     for items in list(per.values()) + [market]:
         for it in items:
             seen.setdefault(key_of(it[0]), t_now.timestamp())
+    day_stats(state, t_now, len(mk_new) + sum(len(v) for v in per_new.values()))
 
     picked, how = assess_new(per_new, names)
+    if GEMINI["last"]:
+        k = "gemini_" + GEMINI["last"]
+        state["day"][k] = state["day"].get(k, 0) + 1
     snap = {}
     try:
         import egxdata
@@ -540,6 +590,10 @@ def main():
         print("[news_watch] مفيش جديد يستاهل يتبعت")
     for n in notes:
         print("[news_watch]", n)
+    hb = None if first_run else heartbeat_text(state, log, t_now)
+    if hb:
+        send(hb)
+        state["hb_sent"] = t_now.date().isoformat()
     state.update(seen=seen, last_run=t_now.isoformat(), how=how)
     _save(STATE, state)
     _save(LOG, log)

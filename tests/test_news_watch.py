@@ -109,8 +109,39 @@ def test_rate_limit():
     assert m == [] and per == {} and notes
 
 
+def test_heartbeat():
+    SENT.clear()
+    FEED.clear()
+    tmp = tempfile.mkdtemp()
+    setup(tmp, datetime(2026, 12, 13, 10, 0, tzinfo=TZ))      # الأحد: يوم تداول
+    w.PROVIDER["name"] = "google"
+    w._bing = lambda q, lang, now: []
+    w.macro_moves = lambda: {}
+    w.main()                                                   # أول تشغيلة (تسجيل)
+    hb = lambda: [m for m in SENT if m.startswith("✅ البوت شغال")]  # noqa: E731
+    assert not hb(), SENT
+    FEED["البورصة المصرية"] = [("البورصة المصرية تنهي تعاملاتها على ارتفاع", "مصراوي", 0.05)]
+    w.now = lambda: datetime(2026, 12, 13, 11, 0, tzinfo=TZ)
+    w.main()
+    assert not hb(), "قبل القفل مفيش رسالة يومية"
+    w.now = lambda: datetime(2026, 12, 13, 15, 10, tzinfo=TZ)
+    w.main()
+    assert len(hb()) == 1, SENT
+    msg = hb()[0]
+    assert "3 مرة" in msg and "1 عنوان" in msg and "أسهم مرتبطة 1" in msg, msg
+    w.now = lambda: datetime(2026, 12, 13, 15, 40, tzinfo=TZ)
+    w.main()
+    assert len(hb()) == 1, "الرسالة اليومية تتبعت مرة واحدة بس"
+    SENT.clear()
+    w.now = lambda: datetime(2026, 12, 18, 15, 10, tzinfo=TZ)  # الجمعة: مفيش تداول
+    w.main()
+    assert not hb(), SENT
+    print(msg)
+
+
 if __name__ == "__main__":
     test_flow()
     test_session_hours_no_leadlag()
     test_rate_limit()
+    test_heartbeat()
     print("news_watch tests OK")
