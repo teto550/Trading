@@ -1,5 +1,5 @@
 {
- "cursor": 51,
+ "cursor": 63,
  "seen": {
   "البنكالتجاريالدوليمصرسيأيبيcomiالإدارةمباشر": 1797094027.034375,
   "زيادةأسعارالوقودتختبرقدرةالبورصةعلىاستعادةالاتجاهالصاعد": 1797094027.034375,
@@ -806,17 +806,21 @@
   "سعرالدولارفيالبنوكمساءاليومالأحد13ديسمبر2026": 1797185734.135422,
   "تراجعسعرصرفالدولارفيالبنوكالمصريةآخرتحديث": 1797185734.135422,
   "silverslides55globallythisweekasfedhikeweighs": 1797185734.135422,
-  "johnlucagoldretainsitsappealasatruestoreofvaluedespitemarketvolatility": 1797185734.135422
+  "johnlucagoldretainsitsappealasatruestoreofvaluedespitemarketvolatility": 1797185734.135422,
+  "الرئيسيةأخبارحياةمصرتوقعاتفاقيةتمويلاستثماريبقيمة40مليونيورومعالبنكالت": 1797187646.276975,
+  "أسعارالعملاتاليومفيمصرمقابل": 1797187646.276975,
+  "egyptstocksfall12assellingdeepens": 1797187646.276975,
+  "egyptwidensshortsellingto80shares": 1797187646.276975
  },
- "last_run": "2026-12-13T20:15:34.135422+02:00",
+ "last_run": "2026-12-13T20:47:26.276975+02:00",
  "how": "بالكلمات",
  "day": {
   "date": "2026-12-13",
-  "runs": 18,
-  "checked": 371,
+  "runs": 19,
+  "checked": 374,
   "google": 12,
-  "bing": 6,
-  "gemini_fail": 12
+  "bing": 7,
+  "gemini_fail": 13
  },
  "hb_sent": "2026-12-13"
 }
