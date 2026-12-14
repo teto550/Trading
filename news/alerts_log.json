@@ -5,7 +5,9 @@
   "t": "RTVC",
   "dir": 1,
   "why": "CCAP +6.4%",
-  "res": null
+  "res": "ok",
+  "ret": 0.0,
+  "excess": 2.72
  },
  {
   "kind": "news",
@@ -15,7 +17,9 @@
   "title": "البنك التجاري الدولي يمنح «حياة مصر» تمويلًا بـ40 مليون يورو لدعم توسعاتها العالمية",
   "px": 124.8,
   "by": "بالكلمات",
-  "res": null
+  "res": "ok",
+  "ret": 0.14,
+  "excess": 2.86
  },
  {
   "kind": "leadlag",
@@ -23,7 +27,9 @@
   "t": "RTVC",
   "dir": -1,
   "why": "HRHO -4.7%",
-  "res": null
+  "res": "no",
+  "ret": 0.0,
+  "excess": 2.72
  },
  {
   "kind": "leadlag",
@@ -31,7 +37,9 @@
   "t": "IDRE",
   "dir": -1,
   "why": "HRHO -4.7%",
-  "res": null
+  "res": "no",
+  "ret": -2.7,
+  "excess": 0.02
  },
  {
   "kind": "news",
@@ -41,7 +49,9 @@
   "title": "Cleopatra Hospitals stock: Q3 net profit falls 6.3%",
   "px": 12.83,
   "by": "بالكلمات",
-  "res": null
+  "res": "ok",
+  "ret": -4.83,
+  "excess": -2.12
  },
  {
   "kind": "news",
@@ -51,7 +61,9 @@
   "title": "Arabian Cement stock sets EGP 4.250 cash dividend for December payment",
   "px": 62.79,
   "by": "بالكلمات",
-  "res": null
+  "res": "no",
+  "ret": -4.97,
+  "excess": -2.25
  },
  {
   "kind": "leadlag",
