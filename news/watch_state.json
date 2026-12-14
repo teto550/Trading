@@ -1,5 +1,5 @@
 {
- "cursor": 117,
+ "cursor": 129,
  "seen": {
   "البنكالتجاريالدوليمصرسيأيبيcomiالإدارةمباشر": 1797094027.034375,
   "زيادةأسعارالوقودتختبرقدرةالبورصةعلىاستعادةالاتجاهالصاعد": 1797094027.034375,
@@ -1324,15 +1324,21 @@
   "هليتجهالبنكالمركزيلرفعسعرالفائدةباجتماعهالمقبلخبيريوضح": 1797275755.819514,
   "رسمياسعرالدولاراليومالإثنين14122026مقابلالجنيهالمصريداخلالبنوك": 1797275755.819514,
   "bankofcanadaseenholdingkeyrateafterinflationtumblesinnovember": 1797275755.819514,
-  "trumpannouncesproposedoildealwithchinasaysuscouldsendcrudetobeijingfor": 1797275755.819514
+  "trumpannouncesproposedoildealwithchinasaysuscouldsendcrudetobeijingfor": 1797275755.819514,
+  "البورصةتعتمدحزمةقواعدحوكمةالذكاءالاصطناعيلدعمكفاءةالتداولوحمايةالبيانا": 1797277693.470092,
+  "نشرةبنكيالودائعوالشهاداتترتفعلـ793تريليونجنيه": 1797277693.470092,
+  "المركزييرفضبيعسنداتخزانةبقيمةملياريجنيهبسببارتفاعأسعارالفائدة": 1797277693.470092,
+  "أسعارالذهبفيمصرتهبطلأدنىمستوىفيأسبوعوفجوة250جنيها": 1797277693.470092,
+  "unemploymentisfallingwhategyptsdatahidesandtheworldbanklaysbare": 1797277693.470092,
+  "globalmarketsreboundbutaiconcernsandcentralbankdecisionskeepvolatility": 1797277693.470092
  },
- "last_run": "2026-12-14T21:15:55.819514+02:00",
+ "last_run": "2026-12-14T21:48:13.470092+02:00",
  "how": "بالكلمات",
  "day": {
   "date": "2026-12-14",
-  "runs": 42,
-  "checked": 479,
-  "google": 22,
+  "runs": 43,
+  "checked": 486,
+  "google": 23,
   "bing": 20,
   "gemini_fail": 13
  },
