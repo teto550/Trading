@@ -2292,81 +2292,81 @@
    "target": "2026-12-14",
    "data_date": "2026-12-13",
    "picks": [
-    "CSAG",
     "AJWA",
     "ETRS",
-    "FAIT",
-    "ICID",
-    "FWRY",
-    "EFIC",
     "AIFI",
-    "CIRA",
-    "SNFC"
+    "ICID",
+    "FAIT",
+    "EFIC",
+    "FWRY",
+    "SUGR",
+    "SNFC",
+    "CSAG"
    ],
    "labels": {
-    "CSAG": "انتظر",
     "AJWA": "انتظر",
     "ETRS": "انتظر",
-    "FAIT": "انتظر",
-    "ICID": "انتظر",
-    "FWRY": "انتظر",
-    "EFIC": "انتظر",
     "AIFI": "انتظر",
-    "CIRA": "انتظر",
-    "SNFC": "احتفاظ"
+    "ICID": "انتظر",
+    "FAIT": "انتظر",
+    "EFIC": "انتظر",
+    "FWRY": "انتظر",
+    "SUGR": "انتظر",
+    "SNFC": "احتفاظ",
+    "CSAG": "انتظر"
    },
    "news": {},
    "by_model": {
     "xgb": [
      "SNFC",
-     "FAIT",
      "CSAG",
-     "AJWA",
+     "FAIT",
      "ETRS",
-     "FWRY",
-     "CLHO",
+     "AJWA",
+     "AIFI",
+     "ICID",
      "EFIC",
-     "EXPA",
-     "CCRS"
+     "CLHO",
+     "ADCI"
     ],
     "lgbm": [
-     "SNFC",
      "AJWA",
-     "CSAG",
-     "ICID",
-     "ICFC",
-     "NIPH",
-     "FWRY",
-     "CPCI",
+     "SNFC",
      "ETRS",
-     "GBCO"
+     "CSAG",
+     "AIFI",
+     "ICID",
+     "EFIH",
+     "EFIC",
+     "SCFM",
+     "SUGR"
     ],
     "cat": [
      "CSAG",
      "SNFC",
      "AJWA",
      "ETRS",
-     "ICID",
+     "AIFI",
      "FAIT",
      "SUGR",
      "FWRY",
-     "AIFI",
-     "AFDI"
+     "ICID",
+     "EFIC"
     ],
     "ens": [
      "SNFC",
      "CSAG",
      "AJWA",
      "ETRS",
-     "FAIT",
-     "ICID",
-     "FWRY",
-     "EFIC",
      "AIFI",
-     "CIRA"
+     "ICID",
+     "FAIT",
+     "EFIC",
+     "FWRY",
+     "SUGR"
     ]
    },
-   "made": "2026-12-13 23:49"
+   "made": "2026-12-14 08:50"
   }
  ]
 }
