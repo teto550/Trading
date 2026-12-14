@@ -179,10 +179,16 @@
   ]
  ],
  "alerts": {
-  "date": "2026-12-02",
+  "date": "2026-12-14",
   "warned": [],
-  "turned": [],
-  "broke": []
+  "turned": [
+   "FWRY",
+   "TMGH",
+   "CIEB"
+  ],
+  "broke": [
+   "CLHO"
+  ]
  },
  "interest_date": "2026-12-13"
 }
