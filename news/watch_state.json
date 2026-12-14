@@ -1,5 +1,5 @@
 {
- "cursor": 45,
+ "cursor": 57,
  "seen": {
   "البنكالتجاريالدوليمصرسيأيبيcomiالإدارةمباشر": 1797094027.034375,
   "زيادةأسعارالوقودتختبرقدرةالبورصةعلىاستعادةالاتجاهالصاعد": 1797094027.034375,
@@ -1272,13 +1272,13 @@
   "egypttoendsurplussugarexportsfromjanuaryministersays": 1797264171.16871,
   "maputocairoaxischapocourtsegypton13december": 1797264171.16871
  },
- "last_run": "2026-12-14T18:02:51.168710+02:00",
+ "last_run": "2026-12-14T18:35:14.800836+02:00",
  "how": "بالكلمات",
  "day": {
   "date": "2026-12-14",
-  "runs": 36,
+  "runs": 37,
   "checked": 424,
-  "google": 19,
+  "google": 20,
   "bing": 17,
   "gemini_fail": 12
  },
