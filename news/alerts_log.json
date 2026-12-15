@@ -71,7 +71,9 @@
   "t": "RTVC",
   "dir": -1,
   "why": "HELI -5.7%",
-  "res": null
+  "res": "no",
+  "ret": 5.07,
+  "excess": 5.07
  },
  {
   "kind": "leadlag",
@@ -79,7 +81,9 @@
   "t": "OFH",
   "dir": -1,
   "why": "ENGC -6.2%",
-  "res": null
+  "res": "no",
+  "ret": 1.06,
+  "excess": 1.06
  },
  {
   "kind": "leadlag",
@@ -87,6 +91,8 @@
   "t": "OFH",
   "dir": -1,
   "why": "PRDC -5.5%",
-  "res": null
+  "res": "no",
+  "ret": 1.06,
+  "excess": 1.06
  }
 ]
