@@ -1,6 +1,6 @@
 {
  "capital": 100000.0,
- "cash": 50205.668116,
+ "cash": 60481.393180600004,
  "fee": 0.002,
  "start": "2026-11-23",
  "last_date": "2026-12-14",
@@ -16,18 +16,6 @@
    "days": 11,
    "last_date": "2026-12-14",
    "slip": 0.0053844388610315725
-  },
-  "CLHO": {
-   "shares": 843,
-   "entry_px": 14.7574,
-   "entry_date": "2026-12-01",
-   "cost": 12465.3691764,
-   "peak_px": 14.7574,
-   "last_px": 12.21,
-   "atr": 0.03249394805074276,
-   "days": 9,
-   "last_date": "2026-12-14",
-   "slip": 0.0005
   },
   "COMI": {
    "shares": 98,
@@ -54,16 +42,7 @@
    "slip": 0.0005
   }
  },
- "orders": [
-  {
-   "side": "sell",
-   "name": "CLHO",
-   "why": "stop",
-   "decided": "2026-12-14",
-   "ref_px": 12.209999927392904,
-   "slip": 0.0005
-  }
- ],
+ "orders": [],
  "history": [
   {
    "date": "2026-11-29",
@@ -108,6 +87,22 @@
    "amount": 12424.46,
    "fee": 24.85,
    "why": "signal"
+  },
+  {
+   "date": "2026-12-15",
+   "time": "10:15",
+   "side": "sell",
+   "name": "CLHO",
+   "shares": 843,
+   "price": 12.2139,
+   "amount": 10296.32,
+   "fee": 20.59,
+   "pnl": -2189.64,
+   "pnl_pct": -17.57,
+   "why": "stop",
+   "entry_date": "2026-12-01",
+   "entry_px": 14.7574,
+   "days": 9
   }
  ],
  "equity": [
@@ -193,16 +188,13 @@
   ]
  ],
  "alerts": {
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "warned": [],
   "turned": [
-   "FWRY",
-   "TMGH",
-   "CIEB"
+   "ACGC",
+   "EMFD"
   ],
-  "broke": [
-   "CLHO"
-  ]
+  "broke": []
  },
  "interest_date": "2026-12-14"
 }
