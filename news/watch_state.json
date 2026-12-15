@@ -1,5 +1,5 @@
 {
- "cursor": 18,
+ "cursor": 30,
  "seen": {
   "البنكالتجاريالدوليمصرسيأيبيcomiالإدارةمباشر": 1797094027.034375,
   "زيادةأسعارالوقودتختبرقدرةالبورصةعلىاستعادةالاتجاهالصاعد": 1797094027.034375,
@@ -1395,17 +1395,22 @@
   "سعرالدولارعلىمدارالساعة5427جنيهشراءالأخضرفىبنكمصر": 1797300805.240406,
   "dollaratoneyearhighpressureaheadfromcentralbankratemoves": 1797300805.240406,
   "gambiasfarmersunionwelcomeshighergroundnutproducerpricefor202627season": 1797300805.240406,
-  "polandsboomingeconomyrunsupagainstitsconstitutionaldebtcapintellinewsl": 1797300805.240406
+  "polandsboomingeconomyrunsupagainstitsconstitutionaldebtcapintellinewsl": 1797300805.240406,
+  "orascomconstructionswaveprojectreachesfirstwatermilestoneinabudhabi": 1797302730.272113,
+  "سعرالدولاراليومالثلاثاء15122026مقابلالجنيهمعبدايةالتعاملات": 1797302730.272113,
+  "polandschinaimportshitrecordasaihardwareliftstradetoalltimehigh": 1797302730.272113,
+  "polandsfoodinflationsettoclimbbackto46in2027asdelayedshocksfeedthrough": 1797302730.272113,
+  "hungarypasses2027budgettargets49deficitintellinewslambda": 1797302730.272113
  },
- "last_run": "2026-12-15T04:13:25.240406+02:00",
+ "last_run": "2026-12-15T04:45:30.272113+02:00",
  "how": "بالكلمات",
  "day": {
   "date": "2026-12-15",
-  "runs": 8,
-  "checked": 39,
+  "runs": 9,
+  "checked": 44,
   "google": 6,
-  "bing": 2,
-  "gemini_fail": 4
+  "bing": 3,
+  "gemini_fail": 5
  },
  "hb_sent": "2026-12-14"
 }
