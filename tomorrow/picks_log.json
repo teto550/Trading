@@ -2527,6 +2527,88 @@
     ]
    },
    "made": "2026-12-16 09:51"
+  },
+  {
+   "target": "2026-12-17",
+   "data_date": "2026-12-16",
+   "picks": [
+    "SNFC",
+    "ARAB",
+    "AMOC",
+    "ICID",
+    "ETEL",
+    "EGAL",
+    "GGCC",
+    "EHDR",
+    "EFIC",
+    "HELI"
+   ],
+   "labels": {
+    "SNFC": "شراء",
+    "ARAB": "انتظر",
+    "AMOC": "انتظر",
+    "ICID": "انتظر",
+    "ETEL": "انتظر",
+    "EGAL": "انتظر",
+    "GGCC": "انتظر",
+    "EHDR": "انتظر",
+    "EFIC": "انتظر",
+    "HELI": "انتظر"
+   },
+   "news": {
+    "SNFC": "neutral"
+   },
+   "by_model": {
+    "xgb": [
+     "ARAB",
+     "SNFC",
+     "ICID",
+     "EGAL",
+     "ETEL",
+     "AMOC",
+     "CIRA",
+     "CSAG",
+     "GGCC",
+     "AJWA"
+    ],
+    "lgbm": [
+     "SNFC",
+     "ARAB",
+     "ENGC",
+     "AIFI",
+     "ARCC",
+     "GGCC",
+     "AMOC",
+     "EHDR",
+     "EGAL",
+     "ETEL"
+    ],
+    "cat": [
+     "SNFC",
+     "ICID",
+     "ARAB",
+     "AMOC",
+     "ETEL",
+     "GGCC",
+     "EGAL",
+     "HELI",
+     "EHDR",
+     "EFIC"
+    ],
+    "ens": [
+     "SNFC",
+     "ARAB",
+     "AMOC",
+     "ICID",
+     "ETEL",
+     "EGAL",
+     "GGCC",
+     "EHDR",
+     "EFIC",
+     "HELI"
+    ]
+   },
+   "made": "2026-12-16 15:08"
   }
  ]
 }
