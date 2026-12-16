@@ -1,5 +1,5 @@
 {
- "cursor": 85,
+ "cursor": 98,
  "seen": {
   "البنكالتجاريالدوليمصرسيأيبيcomiالإدارةمباشر": 1797094027.034375,
   "زيادةأسعارالوقودتختبرقدرةالبورصةعلىاستعادةالاتجاهالصاعد": 1797094027.034375,
@@ -1916,16 +1916,17 @@
   "الذهبيتراجعاليومالأربعاء16ديسمبربحدودطفيفةفيسعرالأوقيةبالسوق": 1797389186.508151,
   "nigeriainflationeasesto1392asmonthlypricerisesspeedup": 1797389186.508151,
   "taiwanstechselloffcomplicatescentralbankratedecision": 1797389186.508151,
-  "saudiandkuwaitibanksfacefundingpressuresasgulfratesriseemiratesnbdintr": 1797389186.508151
+  "saudiandkuwaitibanksfacefundingpressuresasgulfratesriseemiratesnbdintr": 1797389186.508151,
+  "مصرتجمع774مليارجنيهمن17بنكاقبلأياممناجتماعالمركزي": 1797391109.973793
  },
- "last_run": "2026-12-16T04:46:26.508151+02:00",
+ "last_run": "2026-12-16T05:18:29.973793+02:00",
  "how": "بالكلمات",
  "day": {
   "date": "2026-12-16",
-  "runs": 9,
-  "checked": 53,
+  "runs": 10,
+  "checked": 54,
   "google": 5,
-  "bing": 4,
+  "bing": 5,
   "gemini_fail": 1
  },
  "hb_sent": "2026-12-15"
