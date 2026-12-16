@@ -42,6 +42,7 @@
    "slip": 0.0005
   }
  },
+<<<<<<< Updated upstream
  "orders": [
   {
    "side": "buy",
@@ -55,6 +56,9 @@
    "score": 0.9818
   }
  ],
+=======
+ "orders": [],
+>>>>>>> Stashed changes
  "history": [
   {
    "date": "2026-11-29",
@@ -115,6 +119,17 @@
    "entry_date": "2026-12-01",
    "entry_px": 14.7574,
    "days": 9
+  },
+  {
+   "date": "2026-12-16",
+   "time": "10:17",
+   "side": "cancel",
+   "name": "CIEB",
+   "shares": 0,
+   "price": 23.0,
+   "amount": 0,
+   "fee": 0,
+   "why": "اتلغى: السهم قلب قبل التنفيذ"
   }
  ],
  "equity": [
@@ -205,11 +220,10 @@
   ]
  ],
  "alerts": {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "warned": [],
   "turned": [
-   "ACGC",
-   "EMFD"
+   "CIEB"
   ],
   "broke": []
  },
