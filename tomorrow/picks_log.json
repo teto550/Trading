@@ -2452,81 +2452,81 @@
    "target": "2026-12-16",
    "data_date": "2026-12-15",
    "picks": [
-    "ICID",
     "AIFI",
     "SWDY",
-    "ORWE",
+    "ICID",
+    "AXPH",
     "ELEC",
-    "FERC",
-    "ADCI",
-    "SPIN",
-    "WKOL",
-    "CERA"
+    "ORWE",
+    "CERA",
+    "EFID",
+    "EGAS",
+    "SNFC"
    ],
    "labels": {
-    "ICID": "انتظر",
     "AIFI": "انتظر",
     "SWDY": "انتظر",
-    "ORWE": "انتظر",
+    "ICID": "انتظر",
+    "AXPH": "انتظر",
     "ELEC": "انتظر",
-    "FERC": "انتظر",
-    "ADCI": "انتظر",
-    "SPIN": "انتظر",
-    "WKOL": "انتظر",
-    "CERA": "انتظر"
+    "ORWE": "انتظر",
+    "CERA": "انتظر",
+    "EFID": "انتظر",
+    "EGAS": "انتظر",
+    "SNFC": "احتفاظ"
    },
    "news": {},
    "by_model": {
     "xgb": [
      "ICID",
      "AIFI",
-     "FERC",
      "SWDY",
-     "ELEC",
-     "EFID",
-     "AJWA",
+     "AXPH",
      "SNFC",
-     "CERA",
-     "MFPC"
+     "MOIN",
+     "EFID",
+     "FERC",
+     "GDWA",
+     "ELEC"
     ],
     "lgbm": [
      "AIFI",
-     "FERC",
-     "ICID",
+     "SNFC",
+     "ELEC",
+     "AXPH",
      "SWDY",
-     "ORWE",
-     "WKOL",
-     "ADCI",
-     "EGAL",
      "CERA",
-     "ELEC"
+     "ORWE",
+     "AJWA",
+     "EFID",
+     "ICID"
     ],
     "cat": [
      "ICID",
-     "ORWE",
-     "SNFC",
-     "AIFI",
      "SWDY",
+     "AIFI",
+     "SNFC",
+     "AXPH",
+     "ORWE",
      "ELEC",
-     "EFID",
+     "HDBK",
      "SPIN",
-     "WKOL",
-     "HDBK"
+     "EGAS"
     ],
     "ens": [
-     "ICID",
      "AIFI",
      "SWDY",
-     "ORWE",
+     "SNFC",
+     "ICID",
+     "AXPH",
      "ELEC",
-     "FERC",
-     "SPIN",
-     "WKOL",
+     "ORWE",
      "CERA",
-     "ADCI"
+     "EFID",
+     "EGAS"
     ]
    },
-   "made": "2026-12-15 15:06"
+   "made": "2026-12-16 04:27"
   }
  ]
 }
