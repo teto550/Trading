@@ -2534,81 +2534,81 @@
    "picks": [
     "SNFC",
     "ARAB",
-    "AMOC",
+    "EFID",
+    "AIFI",
+    "CSAG",
+    "UNIT",
     "ICID",
-    "ETEL",
     "EGAL",
-    "GGCC",
-    "EHDR",
-    "EFIC",
-    "HELI"
+    "FAIT",
+    "AJWA"
    ],
    "labels": {
     "SNFC": "شراء",
     "ARAB": "انتظر",
-    "AMOC": "انتظر",
+    "EFID": "انتظر",
+    "AIFI": "انتظر",
+    "CSAG": "انتظر",
+    "UNIT": "انتظر",
     "ICID": "انتظر",
-    "ETEL": "انتظر",
     "EGAL": "انتظر",
-    "GGCC": "انتظر",
-    "EHDR": "انتظر",
-    "EFIC": "انتظر",
-    "HELI": "انتظر"
+    "FAIT": "انتظر",
+    "AJWA": "انتظر"
    },
    "news": {
     "SNFC": "neutral"
    },
    "by_model": {
     "xgb": [
-     "ARAB",
      "SNFC",
-     "ICID",
+     "ARAB",
+     "AIFI",
+     "UNIT",
+     "AJWA",
+     "FAIT",
+     "EFID",
      "EGAL",
-     "ETEL",
-     "AMOC",
-     "CIRA",
-     "CSAG",
-     "GGCC",
-     "AJWA"
+     "ICID",
+     "GGCC"
     ],
     "lgbm": [
-     "SNFC",
      "ARAB",
+     "SNFC",
      "ENGC",
-     "AIFI",
      "ARCC",
-     "GGCC",
-     "AMOC",
-     "EHDR",
-     "EGAL",
-     "ETEL"
+     "AIFI",
+     "EGCH",
+     "EFID",
+     "MCQE",
+     "CSAG",
+     "EGAL"
     ],
     "cat": [
      "SNFC",
-     "ICID",
      "ARAB",
-     "AMOC",
-     "ETEL",
-     "GGCC",
-     "EGAL",
-     "HELI",
-     "EHDR",
-     "EFIC"
+     "UNIT",
+     "CSAG",
+     "AJWA",
+     "EFID",
+     "ETRS",
+     "TMGH",
+     "ICID",
+     "SAUD"
     ],
     "ens": [
      "SNFC",
      "ARAB",
-     "AMOC",
+     "EFID",
+     "AIFI",
+     "CSAG",
+     "UNIT",
      "ICID",
-     "ETEL",
      "EGAL",
-     "GGCC",
-     "EHDR",
-     "EFIC",
-     "HELI"
+     "FAIT",
+     "AJWA"
     ]
    },
-   "made": "2026-12-16 15:08"
+   "made": "2026-12-16 19:22"
   }
  ]
 }
