@@ -16,5 +16,10 @@ jobs:
       - run: pip install -r backtest/requirements.txt pytest
       - name: Unit tests
         run: python -m pytest -q tests
-      - name: Lab
+      - name: Lab (holdout 2026)
+        run: python -u backtest/leadlag_lab.py
+      - name: Lab (holdout from 2025-07, 18 months)
+        env:
+          LAB_TRAIN_END: "2024-01-01"
+          LAB_HOLD: "2025-07-01"
         run: python -u backtest/leadlag_lab.py

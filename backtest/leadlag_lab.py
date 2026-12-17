@@ -11,8 +11,8 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.dirname(HERE))
 import leadlag as lm  # noqa: E402
 
-SEL_TRAIN_END = "2024-07-01"
-HOLD = "2026-01-01"
+SEL_TRAIN_END = os.environ.get("LAB_TRAIN_END", "2024-07-01")
+HOLD = os.environ.get("LAB_HOLD", "2026-01-01")
 
 
 def fut(X, lag):
@@ -57,6 +57,7 @@ def variant(C, V, O, liquid, lead_excess, trade_filter, min_tov_follow, entry_op
     plac = [lm.scan(LR[sel], thr, lok[sel], Xv[sel], train[sel], names, names, shift=s) for s in (41, 97, 173)]
     cut, share = lm.calibrate(pairs, plac)
     kept = [p for p in pairs if p["hit_test"] >= cut]
+    by_cut = {}
 
     # holdout: نفس تعريف التابع، والخروج بقفلة t+lag
     if entry_open:
@@ -90,7 +91,10 @@ def variant(C, V, O, liquid, lead_excess, trade_filter, min_tov_follow, entry_op
         return f"all {f(a[:, 0])} | leader-up {f(up)} | leader-down {f(dn)}"
 
     pl_kept = [[p for p in pl if p["hit_test"] >= cut] for pl in plac]
-    return {"pairs": len(pairs), "kept": len(kept), "cut": cut, "chance": share,
+    for c in (60.0, 65.0, 70.0, 75.0):
+        ks = [p for p in pairs if p["hit_test"] >= c]
+        by_cut[c] = f"{len(ks)} pairs (placebo {[sum(1 for p in pl if p['hit_test'] >= c) for pl in plac]}) -> {evaluate(ks)}"
+    return {"by_cut": by_cut, "pairs": len(pairs), "kept": len(kept), "cut": cut, "chance": share,
             "placebo": [len(x) for x in plac], "hold": evaluate(kept),
             "hold_placebo": " || ".join(evaluate(x) for x in pl_kept)}
 
@@ -103,17 +107,19 @@ def main():
     C, H, L, V, O, note = egxdata.extend_panel(C, H, L, V, O, live=False)
     _f, _m, _n, _noc, _lock, liquid, _fl = bt.build_features(C, H, L, V, O, 1_000_000)
     print("data", C.index[0].date(), "→", C.index[-1].date(), C.shape, flush=True)
+    print("train end", SEL_TRAIN_END, "holdout from", HOLD)
     for name, kw in [
         ("A current", dict(lead_excess=False, trade_filter=False, min_tov_follow=0, entry_open=False)),
-        ("A current, open entry", dict(lead_excess=False, trade_filter=False, min_tov_follow=0, entry_open=True)),
-        ("B leader excess", dict(lead_excess=True, trade_filter=False, min_tov_follow=0, entry_open=False)),
-        ("C excess + traded", dict(lead_excess=True, trade_filter=True, min_tov_follow=0, entry_open=False)),
-        ("D excess + traded + 3M", dict(lead_excess=True, trade_filter=True, min_tov_follow=3e6, entry_open=False)),
-        ("D open entry", dict(lead_excess=True, trade_filter=True, min_tov_follow=3e6, entry_open=True)),
         ("E raw + traded + 3M", dict(lead_excess=False, trade_filter=True, min_tov_follow=3e6, entry_open=False)),
     ]:
         r = variant(C, V, O, liquid, **kw)
-        print(f"\n### {name}\n{r}", flush=True)
+        print(f"\n### {name}", flush=True)
+        for k, v in r.items():
+            if k == "by_cut":
+                for c, txt in v.items():
+                    print(f"  cut {c}: {txt}")
+            else:
+                print(f"  {k}: {v}")
 
 
 if __name__ == "__main__":
