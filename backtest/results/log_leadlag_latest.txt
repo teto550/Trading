@@ -32,19 +32,18 @@ $WATP.CA: possibly delisted; no timezone found
 $SUCE.CA: possibly delisted; no timezone found
 $TORA.CA: possibly delisted; no timezone found
 $DCRC.CA: possibly delisted; no timezone found
-$GTWL.CA: possibly delisted; no timezone found
 $ALEX.CA: possibly delisted; no timezone found
 $TYCN.CA: possibly delisted; no timezone found
 $ARVA.CA: possibly delisted; no timezone found
 $HCFI.CA: possibly delisted; no timezone found
 $NARE.CA: possibly delisted; no timezone found
-[data] 200/263 سهم، اتجاب تاريخ لـ 167
+[data] 200/263 سهم، اتجاب تاريخ لـ 168
 $UTOP.CA: possibly delisted; no timezone found
 $APPC.CA: possibly delisted; no timezone found
 $UBEE.CA: possibly delisted; no timezone found
 $NAPR.CA: possibly delisted; no timezone found
 $DIFC.CA: possibly delisted; no timezone found
-[data] 225/263 سهم، اتجاب تاريخ لـ 187
+[data] 225/263 سهم، اتجاب تاريخ لـ 188
 $FCMD.CA: possibly delisted; no timezone found
 $VERT.CA: possibly delisted; no timezone found
 $ADRI.CA: possibly delisted; no timezone found
@@ -59,40 +58,17 @@ $GGRN.CA: possibly delisted; no timezone found
 $HBCO.CA: possibly delisted; no timezone found
 $CPME.CA: possibly delisted; no timezone found
 $TWSA.CA: possibly delisted; no timezone found
-[data] 250/263 سهم، اتجاب تاريخ لـ 198
+[data] 250/263 سهم، اتجاب تاريخ لـ 199
 $KORA.CA: possibly delisted; no timezone found
-[data] خلص الجلب: 210 سهم اتجاب من 263
-# Lead-lag (الأسهم المرتبطة) - 2026-12-12 18:46
+[data] خلص الجلب: 211 سهم اتجاب من 263
+ℹ️ اتضاف من TradingView 1 جلسة Yahoo لسه منزّلهاش (2026-12-17).
+# Lead-lag (الأسهم المرتبطة) - 2026-12-17 18:42
 
-- بيانات لحد 2026-12-10، تدريب 2019-01-01 → 2025-01-01، اختبار بعدها
-- أزواج عدّت التدريب والاختبار: 36 | بالصدفة (placebo، تواريخ متزحلقة): [12, 11, 10]
-- المعتمد (صح في الاختبار ≥ 65.0%): **24** زوج، المتوقع إنه صدفة منهم حوالي 24%
+- بيانات لحد 2026-12-17، تدريب 2019-01-01 → 2025-01-01، اختبار بعدها
+- أزواج عدّت التدريب والاختبار: 35 | بالصدفة (placebo، تواريخ متزحلقة): [12, 11, 5]
+- المعتمد (صح في الاختبار ≥ 101.0%): **0** زوج، المتوقع إنه صدفة منهم حوالي —
 - سيناريوهات اقتصاد كلي (الدولار/برنت/الدهب): **0** | بالصدفة: [0, 0, 0] | صدفة متوقعة —
 
 | القايد | التابع | lag | الاتجاه | حد | تدريب صح% (n) | اختبار صح% (n) | متوسط اختبار% |
 |---|---|---|---|---|---|---|---|
-| COSG | SKPC | 2 | same | 5.25% | 64.8 (54) | 68.8 (32) | 0.6 |
-| PHAR | SWDY | 2 | same | 3.91% | 65.3 (49) | 67.9 (28) | 1.52 |
-| PHAR | HDBK | 2 | same | 3.91% | 70.0 (40) | 67.9 (28) | 0.92 |
-| PRCL | RREI | 2 | same | 7.24% | 75.0 (32) | 68.0 (25) | 1.48 |
-| PRCL | AREH | 1 | same | 7.24% | 67.4 (46) | 68.0 (25) | 1.11 |
-| PRDC | OFH | 2 | same | 5.21% | 75.9 (29) | 65.4 (26) | 0.88 |
-| KABO | ETEL | 2 | same | 6.19% | 68.3 (63) | 71.4 (21) | 0.85 |
-| ATQA | RREI | 2 | same | 6.99% | 64.4 (45) | 71.4 (21) | 2.65 |
-| HELI | RTVC | 2 | same | 5.56% | 67.2 (58) | 81.2 (16) | 1.66 |
-| DAPH | ENGC | 1 | same | 6.82% | 75.0 (32) | 73.7 (19) | 0.8 |
-| KABO | DAPH | 2 | opp | 6.19% | 70.8 (48) | 76.5 (17) | 1.57 |
-| ARAB | RTVC | 2 | same | 6.03% | 71.0 (69) | 65.2 (23) | 0.53 |
-| MPCO | ACAMD | 2 | same | 7.04% | 68.9 (74) | 66.7 (21) | 0.88 |
-| ATQA | ELWA | 1 | same | 6.99% | 69.4 (36) | 70.6 (17) | 0.82 |
-| HRHO | RTVC | 2 | same | 4.53% | 71.7 (53) | 73.3 (15) | 1.67 |
-| ENGC | OFH | 1 | same | 5.99% | 65.9 (44) | 66.7 (18) | 0.71 |
-| ELSH | EPCO | 1 | same | 7.01% | 69.0 (58) | 76.9 (13) | 0.78 |
-| CCAP | RTVC | 2 | same | 6.09% | 66.2 (65) | 68.8 (16) | 1.41 |
-| TMGH | TALM | 1 | same | 5.27% | 72.4 (29) | 71.4 (14) | 0.68 |
-| SWDY | SAUD | 1 | same | 5.5% | 75.0 (36) | 71.4 (14) | 1.16 |
-| EXPA | HDBK | 2 | same | 4.49% | 68.6 (35) | 71.4 (14) | 1.48 |
-| HRHO | IDRE | 2 | same | 4.53% | 73.1 (26) | 66.7 (15) | 1.84 |
-| MASR | IDRE | 2 | same | 5.13% | 67.9 (28) | 66.7 (15) | 3.33 |
-| ORHD | CCAP | 2 | same | 5.84% | 65.8 (79) | 66.7 (12) | 2.52 |
 
