@@ -132,6 +132,13 @@
    "EAST",
    "SAUD",
    "ETRS"
+  ],
+  "2026-12-17": [
+   "COMI",
+   "SNFC",
+   "FAIT",
+   "TMGH",
+   "FWRY"
   ]
  }
 }
