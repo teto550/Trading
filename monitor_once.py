@@ -635,7 +635,10 @@ def paper_portfolio_text():
             print("[محفظة] مقدرتش أحدّث الملف:", e)
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "backtest"))
     import paper_account as pa
-    acc = pa.load()
+    try:
+        acc = pa.load()
+    except pa.AccountCorrupt as e:
+        return f"⚠️ ملف الحساب التجريبي فيه مشكلة ومقدرتش أقراه ({e}). التقرير الجاي هيحاول يصلحه."
     if not acc:
         return "💼 الحساب التجريبي لسه ماتفتحش (بيتفتح بـ100,000 جنيه أول ما تقرير المسا يشتغل)."
     prices = {}

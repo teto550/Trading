@@ -35,6 +35,7 @@ jobs:
         run: |
           git config user.name "alert-bot"
           git config user.email "bot@users.noreply.github.com"
+          python ci_state_guard.py || true
           git add movers_state.json live_scorecard.json || true
           [ -d signals ] && git add -A signals || true
           [ -d news ] && git add -A news || true

@@ -38,6 +38,7 @@ jobs:
         run: |
           git config user.name "alert-bot"
           git config user.email "bot@users.noreply.github.com"
+          python ci_state_guard.py || true
           git add news/watch_state.json news/alerts_log.json signals/leadlag_sent.json 2>/dev/null || true
           git diff --cached --quiet || git commit -m "news watch [skip ci]"
           for i in 1 2 3 4 5 6; do
