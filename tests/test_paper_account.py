@@ -1,0 +1,115 @@
+"""الحساب التجريبي: ملف بايظ ميتحولش لحساب جديد، وgit_sync ميسيبش علامات conflict."""
+import json
+import os
+import subprocess
+import sys
+
+import pytest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "backtest"))
+import paper_account as pa  # noqa: E402
+
+ACC = {"capital": 100000.0, "cash": 60000.0, "fee": 0.002, "start": "2026-11-23", "last_date": "2026-12-15",
+       "pos": {"SNFC": {"shares": 1100}}, "orders": [], "history": [{"date": "2026-11-29"}],
+       "equity": [["2026-12-15", 97055.99, 0.958887]], "alerts": {}}
+
+
+def git(cwd, *a):
+    return subprocess.run(["git", *a], cwd=cwd, check=True, capture_output=True, text=True)
+
+
+@pytest.fixture
+def acct(tmp_path, monkeypatch):
+    f = tmp_path / "signals" / "account.json"
+    f.parent.mkdir()
+    monkeypatch.setattr(pa, "FILE", str(f))
+    monkeypatch.setattr(pa, "ROOT", str(tmp_path))
+    return f
+
+
+def test_conflict_markers_take_latest_side(acct):
+    good = json.dumps(ACC, indent=1).splitlines()
+    i = next(k for k, ln in enumerate(good) if '"orders"' in ln)
+    broken = good[:i] + ["<<<<<<< Updated upstream", ' "orders": [{"side": "buy", "name": "CIEB"}],', "=======",
+                         ' "orders": [],', ">>>>>>> Stashed changes"] + good[i + 1:]
+    acct.write_text("\n".join(broken), encoding="utf-8")
+    acc = pa.load()
+    assert acc["orders"] == [] and acc["start"] == "2026-11-23"
+    assert json.loads(acct.read_text(encoding="utf-8"))["cash"] == 60000.0   # اتحفظ مصلّح
+
+
+def test_broken_without_history_raises_not_reset(acct):
+    acct.write_text('{"cash": 1,', encoding="utf-8")
+    with pytest.raises(pa.AccountCorrupt):
+        pa.load()
+
+
+def test_missing_file_is_none(acct):
+    assert pa.load() is None
+
+
+def test_recovers_last_good_from_git(tmp_path, monkeypatch):
+    repo = tmp_path / "r"
+    repo.mkdir()
+    git(repo, "init", "-q", "-b", "main")
+    f = repo / "signals" / "account.json"
+    f.parent.mkdir()
+    f.write_text(json.dumps(ACC), encoding="utf-8")
+    git(repo, "add", ".")
+    git(repo, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "good")
+    f.write_text("<<<<<<< x\n{garbage", encoding="utf-8")
+    git(repo, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-am", "bad")
+    monkeypatch.setattr(pa, "FILE", str(f))
+    monkeypatch.setattr(pa, "ROOT", str(repo))
+    acc = pa.load()
+    assert acc["start"] == "2026-11-23" and acc["pos"] == {"SNFC": {"shares": 1100}}
+
+
+def test_git_sync_worktree_leaves_job_files_alone(tmp_path, monkeypatch):
+    origin = tmp_path / "origin.git"
+    git(tmp_path, "init", "-q", "--bare", "-b", "main", str(origin))
+    work = tmp_path / "work"
+    git(tmp_path, "clone", "-q", str(origin), str(work))
+    (work / "signals").mkdir()
+    (work / "signals" / "account.json").write_text(json.dumps(ACC), encoding="utf-8")
+    (work / "movers_state.json").write_text("{}", encoding="utf-8")
+    git(work, "add", ".")
+    git(work, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "init")
+    git(work, "push", "-q", "origin", "main")
+    # حد تاني (news watch) عمل push في نفس الوقت
+    other = tmp_path / "other"
+    git(tmp_path, "clone", "-q", str(origin), str(other))
+    (other / "news.json").write_text('{"a": 1}', encoding="utf-8")
+    git(other, "add", ".")
+    git(other, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "news")
+    git(other, "push", "-q", "origin", "main")
+    # الـjob عنده ملفات متعدلة ومش متعملها commit + الحساب اتغير
+    (work / "movers_state.json").write_text('{"dirty": true}', encoding="utf-8")
+    acc = dict(ACC, cash=1234.0)
+    monkeypatch.setattr(pa, "FILE", str(work / "signals" / "account.json"))
+    monkeypatch.setattr(pa, "ROOT", str(work))
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    monkeypatch.setenv("GITHUB_REF_NAME", "main")
+    pa.save(acc)
+    pa.git_sync()
+    assert json.loads((work / "movers_state.json").read_text()) == {"dirty": True}
+    git(other, "pull", "-q", "origin", "main")
+    assert json.loads((other / "signals" / "account.json").read_text())["cash"] == 1234.0
+    assert (other / "news.json").exists()
+    assert "<<<<<<<" not in (work / "signals" / "account.json").read_text()
+
+
+def test_guard_restores_broken_json(tmp_path):
+    repo = tmp_path / "g"
+    repo.mkdir()
+    git(repo, "init", "-q", "-b", "main")
+    (repo / "a.json").write_text('{"ok": 1}', encoding="utf-8")
+    (repo / "b.json").write_text('{"ok": 1}', encoding="utf-8")
+    git(repo, "add", ".")
+    git(repo, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "x")
+    (repo / "a.json").write_text('<<<<<<< Updated upstream\n{"ok": 2}\n=======\n{}\n>>>>>>> Stashed changes\n')
+    (repo / "b.json").write_text('{"ok": 3}', encoding="utf-8")
+    subprocess.run([sys.executable, os.path.join(ROOT, "ci_state_guard.py")], cwd=repo, check=True)
+    assert json.loads((repo / "a.json").read_text()) == {"ok": 1}
+    assert json.loads((repo / "b.json").read_text()) == {"ok": 3}

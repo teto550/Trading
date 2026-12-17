@@ -32,6 +32,7 @@ jobs:
         run: |
           git config user.name "alert-bot"
           git config user.email "bot@users.noreply.github.com"
+          python ci_state_guard.py || true
           # على النجاح بنشيل ملف الخطأ القديم
           if [ -f paper/summary.md ] && [ -f paper/error_latest.txt ] && [ paper/summary.md -nt paper/error_latest.txt ]; then
             git rm -q --ignore-unmatch paper/error_latest.txt || true

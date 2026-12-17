@@ -36,6 +36,7 @@ jobs:
         run: |
           git config user.name "alert-bot"
           git config user.email "bot@users.noreply.github.com"
+          python ci_state_guard.py || true
           git add state.json
           [ -d data ] && git add -A data || true
           # alert_log.csv بيتعمل بس أول ما يحصل تنبيه فعلي - لسه مش

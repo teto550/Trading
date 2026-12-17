@@ -50,6 +50,7 @@ jobs:
         run: |
           git config user.name "alert-bot"
           git config user.email "bot@users.noreply.github.com"
+          python ci_state_guard.py || true
           git add -A tomorrow
           [ -d signals ] && git add -A signals || true
           git add tickers.txt || true

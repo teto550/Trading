@@ -43,39 +43,150 @@ def new(fee, start):
             "pos": {}, "orders": [], "history": [], "equity": [], "alerts": {}}
 
 
+class AccountCorrupt(RuntimeError):
+    """ملف الحساب موجود بس بايظ ومقدرناش نرجّعه: منفتحش حساب جديد بداله (ده اللي مسح تاريخ الحساب في 16 ديسمبر)."""
+
+
+MARKERS = ("<<<<<<< ", "=======", ">>>>>>> ")
+
+
+def _resolve_markers(text):
+    """لو git ساب علامات conflict في الملف (stash pop): بناخد الجزء الأحدث ("Stashed changes" = تعديلات التشغيل
+    الحالي، أو "theirs" في rebase). بيرجّع النص المصلّح أو None."""
+    if "<<<<<<< " not in text:
+        return None
+    out, side = [], None
+    for line in text.splitlines(keepends=True):
+        if line.startswith("<<<<<<< "):
+            side = "ours"
+            continue
+        if side and line.rstrip("\n") == "=======":
+            side = "theirs"
+            continue
+        if side and line.startswith(">>>>>>> "):
+            side = None
+            continue
+        if side == "ours":
+            continue
+        out.append(line)
+    return "".join(out)
+
+
+def _git(*a):
+    import subprocess
+    try:
+        return subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True, timeout=120)
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _from_history():
+    """آخر نسخة سليمة من الملف في تاريخ git (بنجيب تاريخ كفاية لو الـclone سطحي)."""
+    rel = os.path.relpath(FILE, ROOT)
+    ref = os.environ.get("GITHUB_REF_NAME", "main") or "main"
+    _git("fetch", "-q", "--depth=80", "origin", ref)
+    for rev in ("HEAD", "FETCH_HEAD"):
+        r = _git("log", "--format=%H", "-n", "80", rev, "--", rel)
+        if not r or r.returncode != 0:
+            continue
+        for h in r.stdout.split():
+            sh = _git("show", f"{h}:{rel}")
+            if not sh or sh.returncode != 0:
+                continue
+            try:
+                acc = json.loads(sh.stdout)
+            except ValueError:
+                continue
+            if isinstance(acc, dict) and "cash" in acc:
+                print(f"[الحساب التجريبي] رجّعت آخر نسخة سليمة من commit {h[:7]}")
+                return acc
+    return None
+
+
+def _valid(acc):
+    return isinstance(acc, dict) and all(k in acc for k in ("cash", "pos", "orders", "history", "equity"))
+
+
 def load():
+    """بيرجّع الحساب، أو None لو الملف مش موجود أصلًا (أول مرة). لو الملف بايظ: بيحاول يصلحه (علامات conflict)
+    أو يرجّع آخر نسخة سليمة من git ويحفظها. لو فشل كل ده بيرفع AccountCorrupt بدل ما يفتح حساب جديد."""
     try:
         with open(FILE, encoding="utf-8") as fh:
-            return json.load(fh)
-    except (OSError, ValueError):
+            text = fh.read()
+    except OSError:
         return None
+    try:
+        acc = json.loads(text)
+        if _valid(acc):
+            return acc
+    except ValueError:
+        pass
+    print(f"[الحساب التجريبي] ⚠️ الملف {FILE} بايظ، بحاول أصلحه", flush=True)
+    fixed = _resolve_markers(text)
+    acc = None
+    if fixed is not None:
+        try:
+            acc = json.loads(fixed)
+            print("[الحساب التجريبي] اتصلح من علامات الـconflict (أخدت أحدث نسخة)")
+        except ValueError:
+            acc = None
+    if not _valid(acc):
+        acc = _from_history()
+    if not _valid(acc):
+        raise AccountCorrupt(f"ملف الحساب {FILE} بايظ ومفيش نسخة سليمة في git")
+    save(acc)
+    return acc
 
 
 def save(acc):
     os.makedirs(os.path.dirname(FILE), exist_ok=True)
     acc["history"] = acc["history"][-1000:]
     acc["equity"] = acc["equity"][-2000:]
-    with open(FILE, "w", encoding="utf-8") as fh:
+    tmp = FILE + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
         json.dump(acc, fh, ensure_ascii=False, indent=1)
+    os.replace(tmp, FILE)          # كتابة ذرية: ملف نص مكتوب مايتحفظش أبدًا
 
 
 def git_sync(msg="paper account [skip ci]"):
-    """على GitHub Actions: commit + push لملف الحساب فورًا (عشان أي تنفيذ لحظي ميضيعش لو الـjob وقع، و"محفظتي" تشوفه)."""
+    """على GitHub Actions: push لملف الحساب فورًا (عشان أي تنفيذ لحظي ميضيعش لو الـjob وقع، و"محفظتي" تشوفه).
+    بيشتغل في worktree منفصل فوق آخر نسخة على GitHub، فمبيلمسش ملفات الـjob الشغالة ومفيش stash/conflict
+    (الطريقة القديمة pull --autostash سابت علامات conflict جوه account.json واتعملها commit)."""
     if not os.environ.get("GITHUB_ACTIONS"):
         return
-    import subprocess
     import random
+    import shutil
+    import tempfile
     import time as _t
-    run = lambda *a: subprocess.run(list(a), cwd=ROOT, capture_output=True, text=True, timeout=120)  # noqa: E731
-    run("git", "add", FILE)
-    if run("git", "diff", "--cached", "--quiet").returncode == 0:
-        return
-    run("git", "commit", "-m", msg)
+    rel = os.path.relpath(FILE, ROOT)
     ref = os.environ.get("GITHUB_REF_NAME", "main") or "main"
+    with open(FILE, encoding="utf-8") as fh:
+        json.load(fh)                 # منبعتش ملف بايظ أبدًا
     for _ in range(5):
-        run("git", "pull", "--rebase", "--autostash", "-X", "theirs", "origin", ref)
-        if run("git", "push").returncode == 0:
-            return
+        wt = tempfile.mkdtemp(prefix="acct_")
+        try:
+            f = _git("fetch", "-q", "--depth=1", "origin", ref)
+            if not f or f.returncode != 0:
+                raise RuntimeError("fetch")
+            a = _git("worktree", "add", "-q", "--detach", wt, "FETCH_HEAD")
+            if not a or a.returncode != 0:
+                raise RuntimeError("worktree")
+            dst = os.path.join(wt, rel)
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            shutil.copyfile(FILE, dst)
+            _git("-C", wt, "add", rel)
+            if _git("-C", wt, "diff", "--cached", "--quiet").returncode == 0:
+                return
+            _git("-C", wt, "-c", "user.name=alert-bot", "-c", "user.email=bot@users.noreply.github.com",
+                 "commit", "-q", "-m", msg)
+            p = _git("-C", wt, "push", "-q", "origin", f"HEAD:{ref}")
+            if p and p.returncode == 0:
+                return
+        except Exception as e:  # noqa: BLE001
+            print("[الحساب التجريبي] git_sync:", e)
+        finally:
+            _git("worktree", "remove", "--force", wt)
+            shutil.rmtree(wt, ignore_errors=True)
         _t.sleep(3 + random.random() * 5)
     print("[الحساب التجريبي] push فشل، هيتعمل في آخر الـjob")
 
