@@ -1,0 +1,34 @@
+name: TEST bot fix (temporary)
+on:
+  push:
+    branches: [test/bot-fix]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: pip install -r backtest/requirements.txt pytest
+      - name: Unit tests
+        run: python -m pytest -q tests
+      - name: Account loads (restored)
+        run: python -c "import sys;sys.path.insert(0,'backtest');import paper_account as pa;a=pa.load();print(a['start'],a['last_date'],list(a['pos']),round(pa.equity(a)))"
+      - name: Build lead-lag on real data (no commit)
+        run: python -u backtest/leadlag.py --no-macro
+      - name: News watch dry run (no Telegram secrets)
+        env:
+          NEWS_DRY_RUN: "true"
+          NEWS_PER_RUN: "20"
+        run: python -u news_watch.py
+      - name: Signals report dry run on the restored account (copy, no Telegram)
+        env:
+          PAPER_ACCOUNT_FILE: /tmp/acct/account.json
+        run: |
+          mkdir -p /tmp/acct && cp signals/account.json /tmp/acct/account.json
+          python -u backtest/signals_report.py --no-telegram --no-record 2>&1 | tail -60
+          python -c "import json;a=json.load(open('/tmp/acct/account.json'));print(a['last_date'],a['equity'][-3:],list(a['pos']),a['orders'])"
