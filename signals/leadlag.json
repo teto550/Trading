@@ -1,11 +1,11 @@
 {
- "built": "2026-12-17 18:42",
+ "built": "2026-12-18 00:57",
  "data_end": "2026-12-17",
  "start": "2019-01-01",
  "train_end": "2025-01-01",
  "pairs": [],
  "macro": [],
- "passed_before_cut": 35,
+ "passed_before_cut": 36,
  "cutoff": 101.0,
  "chance_share": null,
  "placebo_stock": [
