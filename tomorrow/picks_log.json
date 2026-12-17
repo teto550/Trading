@@ -2614,27 +2614,27 @@
    "target": "2026-12-20",
    "data_date": "2026-12-17",
    "picks": [
-    "ETEL",
-    "SNFC",
     "EFID",
-    "AMOC",
+    "SNFC",
+    "EGAL",
+    "ETEL",
     "COMI",
-    "POUL",
+    "AMOC",
     "EHDR",
     "AMIA",
-    "EAST",
+    "NHPS",
     "SPMD"
    ],
    "labels": {
-    "ETEL": "انتظر",
-    "SNFC": "احتفاظ",
     "EFID": "انتظر",
-    "AMOC": "انتظر",
+    "SNFC": "احتفاظ",
+    "EGAL": "انتظر",
+    "ETEL": "انتظر",
     "COMI": "شراء",
-    "POUL": "انتظر",
+    "AMOC": "انتظر",
     "EHDR": "انتظر",
     "AMIA": "انتظر",
-    "EAST": "انتظر",
+    "NHPS": "انتظر",
     "SPMD": "انتظر"
    },
    "news": {
@@ -2642,55 +2642,55 @@
    },
    "by_model": {
     "xgb": [
-     "EFID",
-     "ETEL",
      "SNFC",
-     "EAST",
-     "ETRS",
-     "SPMD",
+     "ETEL",
+     "EFID",
+     "EGAL",
+     "COMI",
+     "NHPS",
      "AMOC",
      "EHDR",
-     "FAIT",
-     "POUL"
+     "AMIA",
+     "EAST"
     ],
     "lgbm": [
-     "ETEL",
-     "SNFC",
      "EFID",
-     "EFIH",
+     "SNFC",
+     "EGAL",
      "COMI",
+     "SPMD",
+     "POUL",
      "AMIA",
-     "EAST",
-     "ETRS",
-     "AMOC",
-     "FAIT"
+     "ICID",
+     "EHDR",
+     "NHPS"
     ],
     "cat": [
-     "SNFC",
      "ETEL",
+     "EFID",
      "EHDR",
-     "AMOC",
-     "POUL",
-     "AMIA",
-     "SPMD",
      "EGAL",
+     "SNFC",
      "MASR",
-     "COMI"
+     "COMI",
+     "AMOC",
+     "AMIA",
+     "SPMD"
     ],
     "ens": [
-     "ETEL",
-     "SNFC",
      "EFID",
-     "AMOC",
+     "SNFC",
+     "EGAL",
+     "ETEL",
+     "COMI",
      "EHDR",
      "AMIA",
-     "COMI",
-     "EAST",
-     "POUL",
-     "SPMD"
+     "NHPS",
+     "SPMD",
+     "AMOC"
     ]
    },
-   "made": "2026-12-17 15:09"
+   "made": "2026-12-17 15:18"
   }
  ]
 }

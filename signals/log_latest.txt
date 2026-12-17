@@ -32,18 +32,19 @@ $WATP.CA: possibly delisted; no timezone found
 $SUCE.CA: possibly delisted; no timezone found
 $TORA.CA: possibly delisted; no timezone found
 $DCRC.CA: possibly delisted; no timezone found
+$GTWL.CA: possibly delisted; no timezone found
 $ALEX.CA: possibly delisted; no timezone found
 $TYCN.CA: possibly delisted; no timezone found
 $ARVA.CA: possibly delisted; no timezone found
 $HCFI.CA: possibly delisted; no timezone found
 $NARE.CA: possibly delisted; no timezone found
-[data] 200/263 سهم، اتجاب تاريخ لـ 168
+[data] 200/263 سهم، اتجاب تاريخ لـ 167
 $UTOP.CA: possibly delisted; no timezone found
 $APPC.CA: possibly delisted; no timezone found
 $UBEE.CA: possibly delisted; no timezone found
 $NAPR.CA: possibly delisted; no timezone found
 $DIFC.CA: possibly delisted; no timezone found
-[data] 225/263 سهم، اتجاب تاريخ لـ 188
+[data] 225/263 سهم، اتجاب تاريخ لـ 187
 $FCMD.CA: possibly delisted; no timezone found
 $VERT.CA: possibly delisted; no timezone found
 $ADRI.CA: possibly delisted; no timezone found
@@ -58,9 +59,9 @@ $GGRN.CA: possibly delisted; no timezone found
 $HBCO.CA: possibly delisted; no timezone found
 $CPME.CA: possibly delisted; no timezone found
 $TWSA.CA: possibly delisted; no timezone found
-[data] 250/263 سهم، اتجاب تاريخ لـ 199
+[data] 250/263 سهم، اتجاب تاريخ لـ 198
 $KORA.CA: possibly delisted; no timezone found
-[data] خلص الجلب: 211 سهم اتجاب من 263
+[data] خلص الجلب: 210 سهم اتجاب من 263
 /home/runner/work/Trading/Trading/backtest/swing_core.py:60: RuntimeWarning: invalid value encountered in log
   lh, ll, lc_ = np.log(H.values.astype(float)), np.log(L.values.astype(float)), np.log(Cv)
 🧭 البوت - جلسة الأحد 2026-12-20 (على قفلة 2026-12-17)
@@ -73,7 +74,7 @@ $KORA.CA: possibly delisted; no timezone found
 4. TMGH | 83.80
 5. FWRY | 17.90
 🛡 السوق هابط (الأسهم فوق متوسط 50 يوم: 16%)، فالبوت في الوضع الدفاعي: بيشتري أهدى 3% من الأسهم بس، وبحد أقصى 4 أسهم.
-📏 عشان يرجع للوضع العادي (8 أسهم): مؤشر السوق محتاج يطلع حوالي +14.7%.
+📏 عشان يرجع للوضع العادي (8 أسهم): مؤشر السوق محتاج يطلع حوالي +14.8%.
 
 📋 هيعمل إيه عند الافتتاح:
 🟢 شراء ~98 سهم COMI × 126.47 ≈ 12,394 جنيه
@@ -81,7 +82,7 @@ $KORA.CA: possibly delisted; no timezone found
 🧾 اللي اتنفذ:
 🛒 اشتريت 1,016 سهم SNFC بسعر 12.28 = 12,478 جنيه (+ عمولة 19)
 
-✅ نتيجة توقعات آخر 20 جلسة: 12 من 23 سهم طلعوا | متوسطهم -0.2% والسوق -5.0%
+✅ نتيجة توقعات آخر 20 جلسة: 12 من 23 سهم طلعوا | متوسطهم -0.2% والسوق -5.1%
    ✅ CCRS +17.1% (من 2026-11-23)
    ✅ SNFC +10.3% (من 2026-11-24)
    ✅ AIFI +10.2% (من 2026-11-23)
@@ -97,4 +98,4 @@ $KORA.CA: possibly delisted; no timezone found
 💼 الحساب: 100,061 جنيه (+0.06% من 100,000) | كاش 87,504 | السوق -0.6%
 
 ⚠️ حساب تجريبي بفلوس وهمية، مش ضمان مكسب.
-[تليجرام] خطأ: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+[signals] رسالة قفلة 2026-12-17 اتبعتت قبل كده، مش هبعتها تاني
