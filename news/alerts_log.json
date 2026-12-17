@@ -101,7 +101,9 @@
   "t": "RTVC",
   "dir": 1,
   "why": "ARAB +6.7%",
-  "res": null
+  "res": "no",
+  "ret": 0.0,
+  "excess": 0.0
  },
  {
   "kind": "news",
@@ -111,7 +113,9 @@
   "title": "«القاهرة للأدوية» تتصدر الأسهم الرابحة.. وحق اكتتاب «القلعة» الأكثر تراجعاً",
   "px": 486.92,
   "by": "بالكلمات",
-  "res": null
+  "res": "ok",
+  "ret": -3.13,
+  "excess": -3.13
  },
  {
   "kind": "news",
@@ -121,7 +125,9 @@
   "title": "Talaat Moustafa Group stock: TMG signs 10.73m Omani rial contract",
   "px": 81.25,
   "by": "بالكلمات",
-  "res": null
+  "res": "ok",
+  "ret": 3.14,
+  "excess": 3.14
  },
  {
   "kind": "news",
