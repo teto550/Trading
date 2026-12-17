@@ -1,0 +1,20 @@
+name: TEST leadlag lab (temporary)
+on:
+  push:
+    branches: [test/leadlag-lab]
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: pip install -r backtest/requirements.txt pytest
+      - name: Unit tests
+        run: python -m pytest -q tests
+      - name: Lab
+        run: python -u backtest/leadlag_lab.py
