@@ -145,3 +145,32 @@ if __name__ == "__main__":
     test_rate_limit()
     test_heartbeat()
     print("news_watch tests OK")
+
+
+def test_leadlag_up_only_and_mute():
+    thu = datetime(2026, 12, 10, 15, 0, tzinfo=TZ)
+    down = {"COMI": {"close": 120, "chg": -5.0, "date": "2026-12-10"}}
+    assert w.leadlag_lines(LL, down, thu, {}, [], "2026-12-10"), "الافتراضي: الاتجاهين"
+    w.LL_DIRS = "up"
+    assert w.leadlag_lines(LL, down, thu, {}, [], "2026-12-10") == [], "up: القايد نازل منبعتش"
+    w.LL_DIRS = "both"
+    weak = {"COMI": {"close": 130, "chg": 3.5, "date": "2026-12-10"}}
+    assert w.leadlag_lines(LL, weak, thu, {}, [], "2026-12-10", live=True) == [], "أثناء الجلسة محتاج هامش"
+    assert w.leadlag_lines(LL, weak, thu, {}, [], "2026-12-10")            # بعد القفل يكفي الحد
+    bad = [{"kind": "leadlag", "t": "CIEB", "why": "COMI +5.0%", "res": "no"} for _ in range(3)]
+    assert w.leadlag_lines(LL, SNAP, thu, {}, bad, "2026-12-10") == [], "زوج فشل 3 مرات في الحقيقي يتسكت"
+    log = []
+    w.leadlag_lines(LL, SNAP, thu, {}, log, "2026-12-10")
+    assert log[0]["pair"] == "COMI>CIEB" and log[0]["lag"] == 1
+
+
+def test_score_lag2_waits_and_sums():
+    flat = {"B": [1, 1, 1, 100, 1, 100], "C": [1, 1, 1, 100, 1, 100]}
+    d1 = {"2026-12-13": {"A": [1, 1, 1, 102, 1, 100], **flat}}
+    egxdata.load_bars = lambda: d1
+    log = [{"kind": "leadlag", "at": "2026-12-10T15:00:00+02:00", "t": "A", "dir": 1, "lag": 2, "res": None}]
+    w.score_log(log)
+    assert log[0]["res"] is None, "lag 2 لازم يستنى الجلسة التانية"
+    egxdata.load_bars = lambda: {**d1, "2026-12-14": {"A": [1, 1, 1, 98.94, 1, 102], **flat}}
+    w.score_log(log)
+    assert log[0]["res"] == "no" and abs(log[0]["ret"] + 1.06) < 0.02, log   # +2% وبعدين -3% = خسران
