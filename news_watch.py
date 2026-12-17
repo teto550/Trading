@@ -18,6 +18,7 @@
 NEWS_DRY_RUN=true → بيطبع الرسالة بدل ما يبعتها.
 """
 import json
+import math
 import os
 import re
 import sys
@@ -41,6 +42,11 @@ MAX_ITEMS = 8
 MAX_AGE_H = 24
 TRADING_DAYS = {6, 0, 1, 2, 3}
 SESSION_END = (14, 50)          # بعد القفل + تأخير TradingView 15 دقيقة
+# الأسهم المرتبطة: up = نبعت بس لما القايد يطلع. الاختبار على 2025-2026 ماحسمش إن النزول أوحش
+# (2026 لوحدها أوحش، ومن 7/2025 أحسن)، فالافتراضي الاتنين، والزوج اللي يفشل في الحقيقي بيتسكت لوحده.
+LL_DIRS = os.environ.get("LEADLAG_DIRECTIONS", "both")    # up | both
+LL_MUTE_N, LL_MUTE_HIT = 3, 0.34    # زوج اتقيّم 3 مرات+ وصح أقل من الثلث في الحقيقي → بيتسكت
+LL_LIVE_MARGIN = 1.0                # أثناء الجلسة: القايد لازم يعدّي حده بنقطة زيادة (الحركة ممكن تهدى قبل القفل)
 HEARTBEAT_AT = (15, 0)          # رسالة "البوت شغال" مرة كل يوم تداول بعد القفل
 HEARTBEAT = os.environ.get("NEWS_HEARTBEAT", "true").lower() == "true"
 BAD_AR = {"مباشر", "مباشر مصر", "البورصة"}
@@ -253,13 +259,15 @@ def assess_new(per_new, names):
     """{ticker: [(title, src, age)]} → {ticker: [(item, sent, why, how)]} للأخبار اللي تستاهل تتبعت."""
     import news as nw
     verdict, how = {}, "بالكلمات"
-    if os.environ.get("GEMINI_API_KEY") and per_new:
+    if os.environ.get("GEMINI_API_KEY") and per_new and not GEMINI.get("off"):
         try:
             verdict = nw.assess(per_new, names)
             how = "Gemini"
             GEMINI["last"] = "ok"
         except Exception as e:  # noqa: BLE001
             GEMINI["last"] = "fail"
+            if re.search(r"402|RESOURCE_EXHAUSTED|quota|credit|billing", str(e), re.I):
+                GEMINI["billing"] = True
             print(f"[news_watch] Gemini فشل، هستخدم الكلمات: {str(e)[:120]}")
             verdict = {}
     out = {}
@@ -300,9 +308,18 @@ def macro_tags(title):
 # تقييم التنبيهات اللي فاتت (عشان تعرف دقتها بجد)
 # ============================================================
 def score_log(log):
+    """بيقيّم كل تنبيه بعائد السهم فوق متوسط السوق في الجلسة اللي بعده (أو الجلستين لو الزوج lag 2)."""
     import egxdata
     bars = egxdata.load_bars()
     days = sorted(bars)
+
+    def one(day, t):
+        row = bars[day].get(t)
+        if not row or not row[5]:
+            return None
+        ch = sorted(v[3] / v[5] - 1 for v in bars[day].values() if v[5])
+        return row[3] / row[5] - 1, (ch[len(ch) // 2] if ch else 0.0)
+
     for a in log:
         if a.get("res") is not None or not a.get("t") or not a.get("dir"):
             continue
@@ -317,19 +334,47 @@ def score_log(log):
             if days and tgt < days[-1]:
                 a["res"] = "na"          # الجلسة دي مش متسجلة
             continue
-        row = bars[tgt].get(a["t"])
-        if not row or not row[5]:
+        sess = [tgt]
+        if int(a.get("lag") or 1) == 2:
+            later = [d for d in days if d > tgt]
+            if not later:
+                continue                 # لسه الجلسة التانية مجتش
+            sess.append(later[0])
+        rs = [one(d, a["t"]) for d in sess]
+        if any(x is None for x in rs):
             a["res"] = "na"
             continue
-        r = row[3] / row[5] - 1
-        ch = [v[3] / v[5] - 1 for v in bars[tgt].values() if v[5]]
-        ch.sort()
-        med = ch[len(ch) // 2] if ch else 0.0
+        r = math.prod(1 + x[0] for x in rs) - 1
+        med = math.prod(1 + x[1] for x in rs) - 1
         ex = r - med
         a["ret"] = round(r * 100, 2)
         a["excess"] = round(ex * 100, 2)
         a["res"] = "ok" if ex * a["dir"] > 0 else "no"
     return log
+
+
+def pair_record(log):
+    """{القايد>التابع: (اتقيّم, صح)} من التنبيهات الحقيقية اللي فاتت."""
+    rec = {}
+    for a in log:
+        if a.get("kind") != "leadlag" or a.get("res") not in ("ok", "no"):
+            continue
+        k = a.get("pair") or f"{str(a.get('why', '')).split(' ')[0]}>{a.get('t')}"
+        n, ok = rec.get(k, (0, 0))
+        rec[k] = (n + 1, ok + (a["res"] == "ok"))
+    return rec
+
+
+def honest_hit(p, prior=12):
+    """نسبة الاختبار بتبالغ لما العينة صغيرة (16 مرة بس مثلاً): بنقرّبها ناحية 50% بوزن 12 مرة وهمية.
+    على فترة محدش شافها الأزواج القوية جابت 56-65%، وده قريب من الناتج هنا."""
+    n = float(p.get("n_test") or 0)
+    return (p["hit_test"] * n + 50.0 * prior) / (n + prior)
+
+
+def muted(rec, k):
+    n, ok = rec.get(k, (0, 0))
+    return n >= LL_MUTE_N and ok / n < LL_MUTE_HIT
 
 
 def accuracy_line(log, kind):
@@ -349,6 +394,7 @@ def leadlag_lines(ll, snap, t_now, sent, log, sess_date, live=False):
     if not ll or not snap:
         return []
     done = set(sent.get(sess_date, []))
+    rec = pair_record(log)
     lines = []
     nxt = next_session(datetime.fromisoformat(sess_date).date())
     by_leader = {}
@@ -359,19 +405,22 @@ def leadlag_lines(ll, snap, t_now, sent, log, sess_date, live=False):
         if not s or s.get("date") != sess_date or s.get("chg") is None:
             continue
         chg = float(s["chg"])
-        thr = ps[0]["thr"]
-        if abs(chg) < thr:
+        thr = ps[0]["thr"] + (LL_LIVE_MARGIN if live else 0.0)
+        if abs(chg) < thr or (LL_DIRS == "up" and chg < 0):
             continue
         fl = []
         for p in ps:
             k = f"{leader}>{p['follower']}"
             if k in done:
                 continue
+            if muted(rec, k):
+                print(f"[leadlag] {k} متسكت: صح {rec[k][1]} من {rec[k][0]} في الحقيقي")
+                continue
             done.add(k)
             d = (1 if chg > 0 else -1) * (1 if p["dir"] == "same" else -1)
             fl.append((p, d))
             log.append({"kind": "leadlag", "at": t_now.isoformat(), "t": p["follower"], "dir": d,
-                        "why": f"{leader} {chg:+.1f}%", "res": None})
+                        "why": f"{leader} {chg:+.1f}%", "pair": k, "lag": int(p["lag"]), "res": None})
         if not fl:
             continue
         when_txt = "لحد دلوقتي (الجلسة لسه شغالة، الحركة ممكن تتغير قبل القفل)" if live else f"في جلسة {sess_date}"
@@ -379,8 +428,8 @@ def leadlag_lines(ll, snap, t_now, sent, log, sess_date, live=False):
         for p, d in fl:
             when = "الجلسة الجاية" if p["lag"] == 1 else "في الجلستين الجايين"
             lines.append(f"   ← {p['follower']} ممكن {'يطلع' if d > 0 else 'ينزل'} {'فوق' if d > 0 else 'تحت'} السوق {when} "
-                         f"({AR_DAY[nxt.weekday()]}): حصل كده {p['hit_test']:.0f}% من {p['n_test']} مرة في الاختبار "
-                         f"(متوسط {p['avg_test']:.1f}%)")
+                         f"({AR_DAY[nxt.weekday()]}): نسبة نجاح متوقعة حوالي {honest_hit(p):.0f}% "
+                         f"(حصل {p['hit_test']:.0f}% من {p['n_test']} مرة في الاختبار، متوسط {p['avg_test']:.1f}%)")
     sent[sess_date] = sorted(done)
     return lines
 
@@ -502,7 +551,11 @@ def main():
             seen.setdefault(key_of(it[0]), t_now.timestamp())
     day_stats(state, t_now, len(mk_new) + sum(len(v) for v in per_new.values()))
 
+    today = t_now.date().isoformat()
+    GEMINI["off"] = state.get("gemini_off") == today     # الرصيد خلصان: منضيعش وقت كل تشغيلة النهاردة
     picked, how = assess_new(per_new, names)
+    if GEMINI.get("billing"):
+        state["gemini_off"] = today
     if GEMINI["last"]:
         k = "gemini_" + GEMINI["last"]
         state["day"][k] = state["day"].get(k, 0) + 1
