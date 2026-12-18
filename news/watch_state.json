@@ -1,5 +1,5 @@
 {
- "cursor": 89,
+ "cursor": 103,
  "seen": {
   "البنكالتجاريالدوليمصرسيأيبيcomiالإدارةمباشر": 1797094027.034375,
   "زيادةأسعارالوقودتختبرقدرةالبورصةعلىاستعادةالاتجاهالصاعد": 1797094027.034375,
@@ -3302,16 +3302,17 @@
   "سعرصرفالدينارالكويتياليومالجمعة18ديسمبر2026فيالبنوكالمصرية": 1797591706.416453,
   "theegyptianexchangefinishesthursdayssessiononvariednote": 1797591706.416453,
   "centralbankofegyptkeepsinterestratesunchangedinfinalmeetingof2026": 1797591706.416453,
-  "egyptholdsinterestratesat20asinflationrisesfuelcostsclimb": 1797591706.416453
+  "egyptholdsinterestratesat20asinflationrisesfuelcostsclimb": 1797591706.416453,
+  "تباينمؤشراتالبورصةبمنتصفالتعاملاتوegx30يرتفع036": 1797592319.391109
  },
- "last_run": "2026-12-18T13:01:46.416453+02:00",
+ "last_run": "2026-12-18T13:11:59.391109+02:00",
  "how": "بالكلمات",
  "day": {
   "date": "2026-12-18",
-  "runs": 26,
+  "runs": 27,
   "checked": 208,
   "google": 17,
-  "bing": 9,
+  "bing": 10,
   "gemini_fail": 1
  },
  "hb_sent": "2026-12-17",
