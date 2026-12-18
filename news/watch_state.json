@@ -1,5 +1,5 @@
 {
- "cursor": 42,
+ "cursor": 56,
  "seen": {
   "البنكالتجاريالدوليمصرسيأيبيcomiالإدارةمباشر": 1797094027.034375,
   "زيادةأسعارالوقودتختبرقدرةالبورصةعلىاستعادةالاتجاهالصاعد": 1797094027.034375,
@@ -3562,14 +3562,14 @@
   "globalcentralbanksenter2027atdifferenthikespeeds": 1797618726.832856,
   "ecbraisesratesasenergyinflationthreatensrecovery": 1797618726.832856
  },
- "last_run": "2026-12-18T20:32:06.832856+02:00",
+ "last_run": "2026-12-18T21:04:24.795877+02:00",
  "how": "بالكلمات",
  "day": {
   "date": "2026-12-18",
-  "runs": 41,
+  "runs": 42,
   "checked": 466,
   "google": 22,
-  "bing": 19,
+  "bing": 20,
   "gemini_fail": 1
  },
  "hb_sent": "2026-12-17",
