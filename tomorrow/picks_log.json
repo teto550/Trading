@@ -2695,80 +2695,80 @@
    "data_date": "2026-12-20",
    "picks": [
     "JUFO",
-    "BINV",
     "BTFH",
-    "IFAP",
     "MOIN",
     "CERA",
-    "AMIA",
-    "MFPC",
+    "BINV",
     "EGCH",
-    "DSCW"
+    "IFAP",
+    "DSCW",
+    "ISMQ",
+    "KZPC"
    ],
    "labels": {
     "JUFO": "انتظر",
-    "BINV": "انتظر",
     "BTFH": "انتظر",
-    "IFAP": "انتظر",
     "MOIN": "انتظر",
     "CERA": "انتظر",
-    "AMIA": "انتظر",
-    "MFPC": "انتظر",
+    "BINV": "انتظر",
     "EGCH": "انتظر",
-    "DSCW": "انتظر"
+    "IFAP": "انتظر",
+    "DSCW": "انتظر",
+    "ISMQ": "انتظر",
+    "KZPC": "انتظر"
    },
    "news": {},
    "by_model": {
     "xgb": [
-     "BINV",
      "JUFO",
      "BTFH",
-     "MOIN",
-     "IFAP",
+     "ARAB",
+     "BINV",
      "DSCW",
-     "MPCO",
+     "MOIN",
+     "EGCH",
      "CERA",
-     "MFPC",
-     "AMIA"
+     "MPCO",
+     "IFAP"
     ],
     "lgbm": [
-     "JUFO",
-     "BINV",
      "MOIN",
-     "BTFH",
-     "MFPC",
-     "IFAP",
-     "AMIA",
+     "JUFO",
      "CERA",
+     "EGCH",
+     "BTFH",
+     "POUL",
      "KZPC",
-     "ATQA"
+     "ATQA",
+     "BINV",
+     "ISMQ"
     ],
     "cat": [
      "JUFO",
-     "CERA",
      "IFAP",
-     "BINV",
      "BTFH",
-     "AMIA",
-     "MOIN",
      "DSCW",
-     "EGCH",
-     "EHDR"
+     "BINV",
+     "CERA",
+     "MOED",
+     "MFPC",
+     "MOIN",
+     "EGCH"
     ],
     "ens": [
      "JUFO",
-     "BINV",
      "BTFH",
-     "IFAP",
      "MOIN",
      "CERA",
-     "AMIA",
-     "MFPC",
+     "BINV",
      "EGCH",
-     "DSCW"
+     "IFAP",
+     "DSCW",
+     "KZPC",
+     "ISMQ"
     ]
    },
-   "made": "2026-12-20 15:10"
+   "made": "2026-12-20 22:22"
   }
  ]
 }
