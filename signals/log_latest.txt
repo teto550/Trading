@@ -32,19 +32,18 @@ $WATP.CA: possibly delisted; no timezone found
 $SUCE.CA: possibly delisted; no timezone found
 $TORA.CA: possibly delisted; no timezone found
 $DCRC.CA: possibly delisted; no timezone found
-$GTWL.CA: possibly delisted; no timezone found
 $ALEX.CA: possibly delisted; no timezone found
 $TYCN.CA: possibly delisted; no timezone found
 $ARVA.CA: possibly delisted; no timezone found
 $HCFI.CA: possibly delisted; no timezone found
 $NARE.CA: possibly delisted; no timezone found
-[data] 200/263 سهم، اتجاب تاريخ لـ 167
+[data] 200/263 سهم، اتجاب تاريخ لـ 168
 $UTOP.CA: possibly delisted; no timezone found
 $APPC.CA: possibly delisted; no timezone found
 $UBEE.CA: possibly delisted; no timezone found
 $NAPR.CA: possibly delisted; no timezone found
 $DIFC.CA: possibly delisted; no timezone found
-[data] 225/263 سهم، اتجاب تاريخ لـ 187
+[data] 225/263 سهم، اتجاب تاريخ لـ 188
 $FCMD.CA: possibly delisted; no timezone found
 $VERT.CA: possibly delisted; no timezone found
 $ADRI.CA: possibly delisted; no timezone found
@@ -59,33 +58,33 @@ $GGRN.CA: possibly delisted; no timezone found
 $HBCO.CA: possibly delisted; no timezone found
 $CPME.CA: possibly delisted; no timezone found
 $TWSA.CA: possibly delisted; no timezone found
-[data] 250/263 سهم، اتجاب تاريخ لـ 198
+[data] 250/263 سهم، اتجاب تاريخ لـ 199
 $KORA.CA: possibly delisted; no timezone found
-[data] خلص الجلب: 210 سهم اتجاب من 263
+[data] خلص الجلب: 211 سهم اتجاب من 263
 /home/runner/work/Trading/Trading/backtest/swing_core.py:60: RuntimeWarning: invalid value encountered in log
   lh, ll, lc_ = np.log(H.values.astype(float)), np.log(L.values.astype(float)), np.log(Cv)
 🧭 البوت - جلسة الأحد 2026-12-20 (على قفلة 2026-12-17)
-ℹ️ اتضاف من TradingView 1 جلسة Yahoo لسه منزّلهاش (2026-12-17).
 
 🔮 أفضل الأسهم حسب قواعد البوت دلوقتي (مرشحة للشراء في الـ60 جلسة الجاية):
 1. COMI | 126.47 ← 📂 معانا في المحفظة
 2. SNFC | 12.36 ← 📂 معانا في المحفظة
-3. FAIT | 46.93
+3. FAIT | 47.41
 4. TMGH | 83.80
 5. FWRY | 17.90
 🛡 السوق هابط (الأسهم فوق متوسط 50 يوم: 16%)، فالبوت في الوضع الدفاعي: بيشتري أهدى 3% من الأسهم بس، وبحد أقصى 4 أسهم.
-📏 عشان يرجع للوضع العادي (8 أسهم): مؤشر السوق محتاج يطلع حوالي +14.7%.
+📏 عشان يرجع للوضع العادي (8 أسهم): مؤشر السوق محتاج يطلع حوالي +14.5%.
 
-✅ نتيجة توقعات آخر 20 جلسة: 12 من 23 سهم طلعوا | متوسطهم -0.2% والسوق -5.0%
+✅ نتيجة توقعات آخر 20 جلسة: 12 من 23 سهم طلعوا | متوسطهم -0.3% والسوق -4.8%
    ✅ CCRS +17.1% (من 2026-11-23)
    ✅ SNFC +10.3% (من 2026-11-24)
    ✅ AIFI +10.2% (من 2026-11-23)
    ✅ EBSC +9.9% (من 2026-11-22)
    ✅ SDTI +4.7% (من 2026-11-22)
    ✅ SAUD +3.8% (من 2026-11-22)
-   ✅ SPIN +3.1% (من 2026-11-22)
-   ✅ FAIT +2.4% (من 2026-11-24)
-   ❌ نزلوا: PHTV -0.3%، FWRY -0.6%، TMGH -2.6%، EMFD -2.9%، CIEB -3.1%، HRHO -5.0%، MFSC -6.5%، MEPA -7.7%
+   ✅ FAIT +3.4% (من 2026-11-24)
+   ✅ ACGC +0.7% (من 2026-12-14)
+   ➖ ثابتين: PHTV
+   ❌ نزلوا: FWRY -0.6%، TMGH -2.6%، EMFD -2.9%، CIEB -3.2%، HRHO -5.0%، MFSC -5.7%، MEPA -7.7%، OLFI -8.1%
 
 📂 المحفظة (3 سهم):
 - SNFC: 1,100 سهم | 11.34 ← 12.36 | +1,096 جنيه (+8.8%)
