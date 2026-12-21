@@ -252,5 +252,15 @@
   "px": 2.54,
   "by": "بالكلمات",
   "res": null
+ },
+ {
+  "kind": "news",
+  "at": "2026-12-21T11:50:25.304299+02:00",
+  "t": "SPMD",
+  "dir": -1,
+  "title": "Speed Medical's consolidated net losses widen 2.65% in 9 months",
+  "px": 0.31,
+  "by": "بالكلمات",
+  "res": null
  }
 ]
