@@ -113,3 +113,17 @@ def test_guard_restores_broken_json(tmp_path):
     subprocess.run([sys.executable, os.path.join(ROOT, "ci_state_guard.py")], cwd=repo, check=True)
     assert json.loads((repo / "a.json").read_text()) == {"ok": 1}
     assert json.loads((repo / "b.json").read_text()) == {"ok": 3}
+
+
+def test_holding_lines_clear():
+    acc = {"fee": 0.0015, "pos": {
+        "SNFC": {"shares": 1100, "entry_px": 11.3407, "cost": 12499.72, "last_px": 12.36, "peak_px": 12.4, "atr": 0.02},
+        "OLFI": {"shares": 604, "entry_px": 20.57, "cost": 12449.31, "last_px": 18.90, "peak_px": 20.57, "atr": 0.027}}}
+    txt = "\n".join(pa.holding_lines(acc))
+    assert "الشرقية الوطنية للأمن الغذائي (SNFC)" in txt and "عبور لاند" in txt, txt
+    assert "اشترينا بـ 11.34 ← دلوقتي 12.36" in txt
+    assert "✅ مكسب +1,096 جنيه | +8.8%" in txt and "🟩" in txt
+    assert "🔻 خسارة -1,034 جنيه | -8.3%" in txt and "🟥" in txt
+    assert txt.index("SNFC") < txt.index("OLFI")                    # الكسبان الأول
+    assert "إجمالي الأسهم: مكسب +63 جنيه" in txt and "كسبانين 1 وخسرانين 1" in txt
+    assert pa.company_name("ZZZZ") == "ZZZZ"

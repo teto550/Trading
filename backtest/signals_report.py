@@ -333,11 +333,11 @@ def build_message(D, p, meta, acc, done, now, note, picks=None, pred_res=None):
             ps = acc["pos"].get(o["name"])
             if ps:
                 pnl = ps["shares"] * ps["last_px"] * (1 - fee) - ps["cost"]
-                L_.append(f"🔴 بيع {ps['shares']:,} سهم {o['name']} ≈ {pa.money(ps['shares'] * ps['last_px'])} جنيه "
+                L_.append(f"🔴 بيع {ps['shares']:,} سهم {pa._nm(o['name'])} ≈ {pa.money(ps['shares'] * ps['last_px'])} جنيه "
                           f"({'+' if pnl >= 0 else '-'}{pa.money(abs(pnl))}) - {pa.REASON_AR.get(o['why'], o['why'])}")
         for o in buys:
             sh = int(o["budget"] // (o["ref_px"] * (1 + o.get("slip", 0)) * (1 + fee)))
-            L_.append(f"🟢 شراء ~{sh:,} سهم {o['name']} × {pa.px(o['ref_px'])} ≈ {pa.money(sh * o['ref_px'])} جنيه")
+            L_.append(f"🟢 شراء ~{sh:,} سهم {pa._nm(o['name'])} × {pa.px(o['ref_px'])} ≈ {pa.money(sh * o['ref_px'])} جنيه")
         L_.append("")
     # 3) اللي اتنفذ
     if done:
@@ -362,11 +362,8 @@ def build_message(D, p, meta, acc, done, now, note, picks=None, pred_res=None):
         L_.append("")
     # 5) المحفظة
     if acc["pos"]:
-        L_.append(f"📂 المحفظة ({len(acc['pos'])} سهم):")
-        for n, ps in sorted(acc["pos"].items(), key=lambda kv: -(kv[1]["last_px"] / kv[1]["entry_px"])):
-            pnl = ps["shares"] * ps["last_px"] - ps["cost"]
-            L_.append(f"- {n}: {ps['shares']:,} سهم | {pa.px(ps['entry_px'])} ← {pa.px(ps['last_px'])} | "
-                      f"{'+' if pnl >= 0 else '-'}{pa.money(abs(pnl))} جنيه ({pnl / ps['cost'] * 100:+.1f}%)")
+        L_ += pa.holding_lines(acc)
+        L_.append("")
     eqh = acc["equity"]
     mret = (eqh[-1][2] / eqh[0][2] - 1) * 100 if len(eqh) >= 2 else None
     eq = pa.equity(acc)

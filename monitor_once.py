@@ -650,15 +650,7 @@ def paper_portfolio_text():
     k = pa.live_params()[0]
     L = pa.summary_lines(acc, prices) + [""]
     if acc["pos"]:
-        L.append(f"📂 الأسهم ({len(acc['pos'])}):")
-        for n, ps in acc["pos"].items():
-            p = prices.get(n, ps["last_px"])
-            val = ps["shares"] * p
-            pnl = val - ps["cost"]
-            st = pa.stop_px(ps, k)
-            L.append(f"- {n}: {ps['shares']:,} سهم | شراء {pa.px(ps['entry_px'])} | دلوقتي {pa.px(p)} = {pa.money(val)} جنيه "
-                     f"({'+' if pnl >= 0 else '-'}{pa.money(abs(pnl))}، {pnl / ps['cost'] * 100:+.1f}%)"
-                     + (f" | الوقف {pa.px(st)}" if st else ""))
+        L += pa.holding_lines(acc, prices, k)
     else:
         L.append("📂 مفيش أسهم دلوقتي، الحساب كاش.")
     if acc["orders"]:

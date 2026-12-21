@@ -300,18 +300,27 @@ def trade_line(r, day=None):
     return pre + _trade_line(r)
 
 
+def _nm(t):
+    """«اسم الشركة (الكود)»"""
+    try:
+        nm = company_name(t)
+    except Exception:  # noqa: BLE001
+        nm = t
+    return t if not t or nm == t else f"{nm} ({t})"
+
+
 def _trade_line(r):
     if r["side"] == "note":
         return r["why"]
     if r["side"] == "buy":
-        return (f"🛒 اشتريت {r['shares']:,} سهم {r['name']} بسعر {px(r['price'])} = {money(r['amount'])} جنيه "
+        return (f"🛒 اشتريت {r['shares']:,} سهم {_nm(r['name'])} بسعر {px(r['price'])} = {money(r['amount'])} جنيه "
                 f"(+ عمولة {money(r['fee'])})")
     if r["side"] == "sell":
         icon = "💰" if r["pnl"] > 0 else "🔻"
-        return (f"{icon} بعت {r['shares']:,} سهم {r['name']} بسعر {px(r['price'])} = {money(r['amount'])} جنيه | "
+        return (f"{icon} بعت {r['shares']:,} سهم {_nm(r['name'])} بسعر {px(r['price'])} = {money(r['amount'])} جنيه | "
                 f"{'مكسب' if r['pnl'] > 0 else 'خسارة'} {money(abs(r['pnl']))} جنيه ({r['pnl_pct']:+.1f}%) "
                 f"بعد {r.get('days', 0)} جلسة | السبب: {REASON_AR.get(r['why'], r['why'])}")
-    return f"⏭ {r['name']}: اتلغى الأمر ({r['why']})"
+    return f"⏭ {_nm(r['name'])}: اتلغى الأمر ({r['why']})"
 
 
 def summary_lines(acc, prices=None, mkt_ret=None):
@@ -326,6 +335,73 @@ def summary_lines(acc, prices=None, mkt_ret=None):
     if closed:
         tot = sum(h["pnl"] for h in closed)
         L.append(f"   صفقات مقفولة {len(closed)}: كسبانة {len(wins)} | صافي المقفول {'+' if tot >= 0 else '-'}{money(abs(tot))} جنيه")
+    return L
+
+
+_NAMES = {}
+
+
+def company_name(t):
+    """اسم الشركة زي ما بيتكتب عادي: من data/company_names_ar.json، وإلا الاسم العربي من news/names.json لو سليم،
+    وإلا الإنجليزي من غير S.A.E وكلام الشركات، وإلا الكود نفسه."""
+    import re
+    if not _NAMES:
+        for f in ("data/company_names_ar.json", "news/names.json"):
+            try:
+                with open(os.path.join(ROOT, f), encoding="utf-8") as fh:
+                    _NAMES[f] = json.load(fh)
+            except (OSError, ValueError):
+                _NAMES[f] = {}
+    ar = _NAMES["data/company_names_ar.json"].get(t)
+    if ar and not t.startswith("_"):
+        return ar
+    rec = _NAMES["news/names.json"].get(t) or {}
+    a = (rec.get("ar") or "").replace("سعر سهم", "").replace("شركة ", "").replace("ش م م", "").strip()
+    if len(a) >= 5 and a != "مباشر":
+        return a
+    en = rec.get("en") or ""
+    en = re.sub(r"\(?S\.?\s?A\.?\s?E\.?\)?|\bSAE\b|\bJ\.S\.C\b|Company|\bCo\b\.?", "", en, flags=re.I)
+    en = re.sub(r"\s{2,}", " ", en).strip(" -,.()")
+    return en or t
+
+
+def _bar(pct):
+    """مربعات ملونة على قد النسبة (مربع لكل 2%، أقصى 5) عشان المكسب/الخسارة يبان من أول نظرة."""
+    n = min(5, max(1, int(abs(pct) // 2) + 1)) if abs(pct) >= 0.05 else 0
+    return ("🟩" if pct > 0 else "🟥") * n if n else "⬜"
+
+
+def holding_lines(acc, prices=None, stop_k=None):
+    """المحفظة سهم سهم بشكل واضح: اسم الشركة، اشترينا بكام، السعر دلوقتي، المكسب/الخسارة بالجنيه وبالنسبة.
+    بيرجّع list سطور، الأحسن الأول، وفي الآخر إجمالي الأسهم."""
+    prices = prices or {}
+    rows = []
+    for n, ps in acc["pos"].items():
+        p = float(prices.get(n) or ps["last_px"])
+        val = ps["shares"] * p
+        pnl = val - ps["cost"]
+        pct = pnl / ps["cost"] * 100 if ps["cost"] else 0.0
+        rows.append((pct, n, ps, p, pnl))
+    rows.sort(key=lambda r: -r[0])
+    k = len(rows)
+    cnt = "سهم واحد" if k == 1 else ("سهمين" if k == 2 else (f"{k} أسهم" if 3 <= k <= 10 else f"{k} سهم"))
+    L = [f"📂 المحفظة ({cnt}):"]
+    for pct, n, ps, p, pnl in rows:
+        up = pnl >= 0
+        L += ["",
+              f"{'🟢' if up else '🔴'} {company_name(n)} ({n})",
+              f"   اشترينا بـ {px(ps['entry_px'])} ← دلوقتي {px(p)} جنيه  ({ps['shares']:,} سهم)",
+              f"   {'✅ مكسب' if up else '🔻 خسارة'} {'+' if up else '-'}{money(abs(pnl))} جنيه | {pct:+.1f}%  {_bar(pct)}"]
+        st = stop_px(ps, stop_k) if stop_k else None
+        if st:
+            L.append(f"   🛑 هيبيع لو نزل تحت {px(st)}")
+    if rows:
+        cost = sum(r[2]["cost"] for r in rows)
+        tot = sum(r[4] for r in rows)
+        win = sum(1 for r in rows if r[4] >= 0)
+        L += ["", "━━━━━━━━━━━━",
+              f"{'💰' if tot >= 0 else '📉'} إجمالي الأسهم: {'مكسب +' if tot >= 0 else 'خسارة -'}{money(abs(tot))} جنيه "
+              f"({tot / cost * 100:+.1f}%) | كسبانين {win} وخسرانين {len(rows) - win}"]
     return L
 
 
