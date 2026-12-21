@@ -361,14 +361,14 @@ def build_message(D, p, meta, acc, done, now, note, picks=None, pred_res=None):
             L_.append("   ❌ نزلوا: " + "، ".join(f"{r['n']} {r['ret']:+.1f}%" for r in down[:8]))
         L_.append("")
     # 5) المحفظة
-    if acc["pos"]:
-        L_ += pa.holding_lines(acc)
-        L_.append("")
     eqh = acc["equity"]
     mret = (eqh[-1][2] / eqh[0][2] - 1) * 100 if len(eqh) >= 2 else None
     eq = pa.equity(acc)
-    L_.append(f"💼 الحساب: {pa.money(eq)} جنيه ({(eq / acc['capital'] - 1) * 100:+.2f}% من {pa.money(acc['capital'])}) | "
-              f"كاش {pa.money(acc['cash'])}" + (f" | السوق {mret:+.1f}%" if mret is not None else ""))
+    if acc["pos"]:
+        L_ += pa.holding_lines(acc, mkt_ret=mret)
+    else:
+        L_.append(f"💼 الحساب: {pa.money(eq)} جنيه ({(eq / acc['capital'] - 1) * 100:+.2f}% من {pa.money(acc['capital'])}) | "
+                  f"كاش {pa.money(acc['cash'])}" + (f" | السوق {mret:+.1f}%" if mret is not None else ""))
     if p.get("cash_rate"):
         L_.append(f"🏦 الكاش بياخد فايدة {p['cash_rate'] * 100:.0f}% سنويًا (زي صندوق نقدي) | اتجمع لحد دلوقتي "
                   f"{pa.money(acc.get('interest', 0))} جنيه")
