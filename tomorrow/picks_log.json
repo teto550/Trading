@@ -2776,79 +2776,79 @@
    "picks": [
     "AXPH",
     "EXPA",
-    "CANA",
     "EFIC",
-    "FAIT",
     "HELI",
-    "AMIA",
+    "CANA",
+    "ISMQ",
     "NINH",
-    "SNFC",
-    "TALM"
+    "FAIT",
+    "AMIA",
+    "SNFC"
    ],
    "labels": {
     "AXPH": "انتظر",
     "EXPA": "انتظر",
-    "CANA": "انتظر",
     "EFIC": "انتظر",
-    "FAIT": "انتظر",
     "HELI": "انتظر",
-    "AMIA": "انتظر",
+    "CANA": "انتظر",
+    "ISMQ": "انتظر",
     "NINH": "انتظر",
-    "SNFC": "احتفاظ",
-    "TALM": "انتظر"
+    "FAIT": "انتظر",
+    "AMIA": "انتظر",
+    "SNFC": "احتفاظ"
    },
    "news": {},
    "by_model": {
     "xgb": [
+     "AXPH",
      "SNFC",
      "FAIT",
-     "TALM",
-     "EXPA",
-     "AXPH",
      "ETEL",
-     "EFIC",
-     "CANA",
+     "EXPA",
      "HELI",
+     "CANA",
+     "MOIN",
+     "EFIC",
      "ISMQ"
     ],
     "lgbm": [
      "SNFC",
      "AXPH",
-     "CANA",
-     "EXPA",
+     "AIFI",
      "EFIC",
-     "MPCO",
-     "FAIT",
+     "SAUD",
      "HELI",
-     "POUL",
-     "SAUD"
+     "EXPA",
+     "ISMQ",
+     "NINH",
+     "CANA"
     ],
     "cat": [
+     "EXPA",
+     "AXPH",
+     "SNFC",
+     "TALM",
+     "EFIC",
+     "CANA",
+     "NINH",
+     "ISMQ",
+     "MFPC",
+     "HELI"
+    ],
+    "ens": [
      "AXPH",
      "SNFC",
      "EXPA",
      "EFIC",
-     "CANA",
-     "JUFO",
      "HELI",
+     "CANA",
+     "ISMQ",
      "NINH",
      "FAIT",
      "AMIA"
-    ],
-    "ens": [
-     "SNFC",
-     "AXPH",
-     "EXPA",
-     "CANA",
-     "EFIC",
-     "FAIT",
-     "HELI",
-     "AMIA",
-     "NINH",
-     "TALM"
     ]
    },
-   "made": "2026-12-21 17:36"
+   "made": "2026-12-22 01:19"
   }
  ]
 }

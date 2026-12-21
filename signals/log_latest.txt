@@ -32,18 +32,19 @@ $WATP.CA: possibly delisted; no timezone found
 $SUCE.CA: possibly delisted; no timezone found
 $TORA.CA: possibly delisted; no timezone found
 $DCRC.CA: possibly delisted; no timezone found
+$GTWL.CA: possibly delisted; no timezone found
 $ALEX.CA: possibly delisted; no timezone found
 $TYCN.CA: possibly delisted; no timezone found
 $ARVA.CA: possibly delisted; no timezone found
 $HCFI.CA: possibly delisted; no timezone found
 $NARE.CA: possibly delisted; no timezone found
-[data] 200/263 سهم، اتجاب تاريخ لـ 168
+[data] 200/263 سهم، اتجاب تاريخ لـ 167
 $UTOP.CA: possibly delisted; no timezone found
 $APPC.CA: possibly delisted; no timezone found
 $UBEE.CA: possibly delisted; no timezone found
 $NAPR.CA: possibly delisted; no timezone found
 $DIFC.CA: possibly delisted; no timezone found
-[data] 225/263 سهم، اتجاب تاريخ لـ 188
+[data] 225/263 سهم، اتجاب تاريخ لـ 187
 $FCMD.CA: possibly delisted; no timezone found
 $VERT.CA: possibly delisted; no timezone found
 $ADRI.CA: possibly delisted; no timezone found
@@ -58,9 +59,9 @@ $GGRN.CA: possibly delisted; no timezone found
 $HBCO.CA: possibly delisted; no timezone found
 $CPME.CA: possibly delisted; no timezone found
 $TWSA.CA: possibly delisted; no timezone found
-[data] 250/263 سهم، اتجاب تاريخ لـ 199
+[data] 250/263 سهم، اتجاب تاريخ لـ 198
 $KORA.CA: possibly delisted; no timezone found
-[data] خلص الجلب: 211 سهم اتجاب من 263
+[data] خلص الجلب: 210 سهم اتجاب من 263
 /home/runner/work/Trading/Trading/backtest/swing_core.py:60: RuntimeWarning: invalid value encountered in log
   lh, ll, lc_ = np.log(H.values.astype(float)), np.log(L.values.astype(float)), np.log(Cv)
 🧭 البوت - جلسة التلات 2026-12-22 (على قفلة 2026-12-21)
@@ -76,9 +77,9 @@ $KORA.CA: possibly delisted; no timezone found
 📏 عشان يرجع للوضع العادي (8 أسهم): مؤشر السوق محتاج يطلع حوالي +12.5%.
 
 🧾 اللي اتنفذ:
-🛒 اشتريت 521 سهم CIEB بسعر 23.39 = 12,186 جنيه (+ عمولة 24)
+🛒 اشتريت 521 سهم كريدي أجريكول مصر (CIEB) بسعر 23.39 = 12,186 جنيه (+ عمولة 24)
 
-✅ نتيجة توقعات آخر 20 جلسة: 9 من 21 سهم طلعوا | متوسطهم -0.0% والسوق -3.7%
+✅ نتيجة توقعات آخر 20 جلسة: 9 من 21 سهم طلعوا | متوسطهم -0.0% والسوق -3.8%
    ✅ CCRS +17.6% (من 2026-11-23)
    ✅ AIFI +14.3% (من 2026-11-23)
    ✅ SNFC +10.7% (من 2026-11-24)
@@ -89,12 +90,34 @@ $KORA.CA: possibly delisted; no timezone found
    ✅ SAUD +0.7% (من 2026-12-16)
    ❌ نزلوا: SDTI -0.2%، FWRY -0.4%، PHTV -0.4%، TMGH -1.2%، ACGC -2.1%، EMFD -2.5%، CIEB -2.6%، HRHO -5.0%
 
-📂 المحفظة (4 سهم):
-- SNFC: 1,100 سهم | 11.34 ← 12.41 | +1,151 جنيه (+9.2%)
-- COMI: 98 سهم | 126.07 ← 126.49 | +16 جنيه (+0.1%)
-- CIEB: 521 سهم | 23.39 ← 22.91 | -274 جنيه (-2.2%)
-- OLFI: 604 سهم | 20.57 ← 18.76 | -1,118 جنيه (-9.0%)
-💼 الحساب: 97,585 جنيه (-2.41% من 100,000) | كاش 48,271 | السوق -4.1%
+📂 المحفظة (4 أسهم):
+
+🟢 الشرقية الوطنية للأمن الغذائي (SNFC)
+   اشترينا بـ 11.34 ← دلوقتي 12.41 جنيه  (1,100 سهم)
+   ✅ مكسب +1,151 جنيه | +9.2%  🟩🟩🟩🟩🟩
+
+🟢 البنك التجاري الدولي (COMI)
+   اشترينا بـ 126.07 ← دلوقتي 126.49 جنيه  (98 سهم)
+   ✅ مكسب +16 جنيه | +0.1%  🟩
+
+🔴 كريدي أجريكول مصر (CIEB)
+   اشترينا بـ 23.39 ← دلوقتي 22.91 جنيه  (521 سهم)
+   🔻 خسارة -274 جنيه | -2.2%  🟥🟥
+
+🔴 عبور لاند للصناعات الغذائية (OLFI)
+   اشترينا بـ 20.57 ← دلوقتي 18.76 جنيه  (604 سهم)
+   🔻 خسارة -1,118 جنيه | -9.0%  🟥🟥🟥🟥🟥
+
+━━━━━━━━━━━━
+📊 الإجمالي:
+🔴 الفلوس اللي في الأسهم: دفعنا 49,539 ← قيمتها دلوقتي 49,314 جنيه
+   🔻 خسارة -225 جنيه | -0.5%  🟥
+   كسبانين 2 وخسرانين 2
+
+🔴 المحفظة كلها (أسهم + كاش 48,271): بدأت بـ 100,000 ← دلوقتي 97,585 جنيه
+   🔻 خسارة -2,415 جنيه | -2.4%  🟥🟥
+   منها صفقات اتقفلت قبل كده: خسارة -2,190 جنيه
+   📉 السوق في نفس الفترة -4.1% (إحنا أحسن من السوق)
 
 ⚠️ حساب تجريبي بفلوس وهمية، مش ضمان مكسب.
 [signals] رسالة قفلة 2026-12-21 اتبعتت قبل كده، مش هبعتها تاني
