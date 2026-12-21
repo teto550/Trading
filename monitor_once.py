@@ -648,10 +648,13 @@ def paper_portfolio_text():
     except Exception as e:
         print("[محفظة] أسعار لحظية فشلت:", e)
     k = pa.live_params()[0]
-    L = pa.summary_lines(acc, prices) + [""]
+    eqh = acc.get("equity") or []
+    mret = (eqh[-1][2] / eqh[0][2] - 1) * 100 if len(eqh) >= 2 else None
+    summ = pa.summary_lines(acc, prices, mret)
     if acc["pos"]:
-        L += pa.holding_lines(acc, prices, k)
+        L = pa.holding_lines(acc, prices, k, mret) + summ[2:]      # الإجمالي جوه المحفظة، وبعده الصفقات المقفولة
     else:
+        L = summ + [""]
         L.append("📂 مفيش أسهم دلوقتي، الحساب كاش.")
     if acc["orders"]:
         L += ["", "⏳ أوامر مستنية الافتتاح:"]

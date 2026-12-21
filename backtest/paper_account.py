@@ -371,7 +371,7 @@ def _bar(pct):
     return ("🟩" if pct > 0 else "🟥") * n if n else "⬜"
 
 
-def holding_lines(acc, prices=None, stop_k=None):
+def holding_lines(acc, prices=None, stop_k=None, mkt_ret=None):
     """المحفظة سهم سهم بشكل واضح: اسم الشركة، اشترينا بكام، السعر دلوقتي، المكسب/الخسارة بالجنيه وبالنسبة.
     بيرجّع list سطور، الأحسن الأول، وفي الآخر إجمالي الأسهم."""
     prices = prices or {}
@@ -395,13 +395,33 @@ def holding_lines(acc, prices=None, stop_k=None):
         st = stop_px(ps, stop_k) if stop_k else None
         if st:
             L.append(f"   🛑 هيبيع لو نزل تحت {px(st)}")
+    cost = sum(r[2]["cost"] for r in rows)
+    val = sum(r[2]["shares"] * r[3] for r in rows)
+    tot = val - cost
+    eq = acc["cash"] + val
+    cap = acc.get("capital") or eq
+    all_pnl = eq - cap
+    win = sum(1 for r in rows if r[4] >= 0)
+
+    def res(x, base):
+        pct = x / base * 100 if base else 0.0
+        return (f"   {'✅ مكسب +' if x >= 0 else '🔻 خسارة -'}{money(abs(x))} جنيه | {pct:+.1f}%  {_bar(pct)}")
+
+    L += ["", "━━━━━━━━━━━━", "📊 الإجمالي:"]
     if rows:
-        cost = sum(r[2]["cost"] for r in rows)
-        tot = sum(r[4] for r in rows)
-        win = sum(1 for r in rows if r[4] >= 0)
-        L += ["", "━━━━━━━━━━━━",
-              f"{'💰' if tot >= 0 else '📉'} إجمالي الأسهم: {'مكسب +' if tot >= 0 else 'خسارة -'}{money(abs(tot))} جنيه "
-              f"({tot / cost * 100:+.1f}%) | كسبانين {win} وخسرانين {len(rows) - win}"]
+        L += [f"{'🟢' if tot >= 0 else '🔴'} الفلوس اللي في الأسهم: دفعنا {money(cost)} ← قيمتها دلوقتي {money(val)} جنيه",
+              res(tot, cost),
+              f"   كسبانين {win} وخسرانين {len(rows) - win}"]
+    L += ["",
+          f"{'🟢' if all_pnl >= 0 else '🔴'} المحفظة كلها (أسهم + كاش {money(acc['cash'])}): "
+          f"بدأت بـ {money(cap)} ← دلوقتي {money(eq)} جنيه",
+          res(all_pnl, cap)]
+    done_pnl = all_pnl - tot                     # اللي اتحقق فعلًا من صفقات اتباعت (بالعمولات)
+    if rows and abs(done_pnl) >= 1:
+        L.append(f"   منها صفقات اتقفلت قبل كده: {'مكسب +' if done_pnl >= 0 else 'خسارة -'}{money(abs(done_pnl))} جنيه")
+    if mkt_ret is not None:
+        L.append(f"   {'📈' if mkt_ret >= 0 else '📉'} السوق في نفس الفترة {mkt_ret:+.1f}%"
+                 + (" (إحنا أحسن من السوق)" if all_pnl / cap * 100 > mkt_ret else " (السوق أحسن مننا)"))
     return L
 
 
