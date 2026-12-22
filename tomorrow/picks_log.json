@@ -2854,81 +2854,81 @@
    "target": "2026-12-23",
    "data_date": "2026-12-22",
    "picks": [
-    "SPMD",
-    "CANA",
-    "NINH",
-    "EGAS",
     "BTFH",
-    "EFIC",
+    "ETEL",
+    "EGAS",
+    "OFH",
+    "NINH",
+    "CANA",
+    "SPMD",
     "ADIB",
     "ATQA",
-    "MFPC",
-    "SCEM"
+    "HELI"
    ],
    "labels": {
-    "SPMD": "انتظر",
-    "CANA": "انتظر",
-    "NINH": "انتظر",
-    "EGAS": "انتظر",
     "BTFH": "انتظر",
-    "EFIC": "انتظر",
+    "ETEL": "انتظر",
+    "EGAS": "انتظر",
+    "OFH": "انتظر",
+    "NINH": "انتظر",
+    "CANA": "انتظر",
+    "SPMD": "انتظر",
     "ADIB": "انتظر",
     "ATQA": "انتظر",
-    "MFPC": "انتظر",
-    "SCEM": "انتظر"
+    "HELI": "انتظر"
    },
    "news": {},
    "by_model": {
     "xgb": [
-     "ETEL",
-     "SPMD",
-     "NINH",
      "CANA",
      "BTFH",
-     "SAUD",
+     "ETEL",
+     "OFH",
+     "NINH",
+     "ATQA",
      "EGAS",
-     "EEII",
-     "EFIC",
-     "BINV"
+     "SCEM",
+     "SPMD",
+     "ADIB"
     ],
     "lgbm": [
-     "CANA",
-     "SPMD",
-     "EGAS",
-     "NINH",
-     "POUL",
+     "OFH",
      "BTFH",
+     "EGAS",
      "HELI",
-     "SCEM",
-     "ATQA",
+     "BINV",
+     "NINH",
+     "SPMD",
+     "ACGC",
+     "ETEL",
      "MFPC"
     ],
     "cat": [
+     "ETEL",
+     "CANA",
+     "BTFH",
+     "EGAS",
      "SPMD",
      "NINH",
-     "CANA",
-     "ADIB",
-     "EGAS",
+     "SCEM",
      "MFPC",
      "EFIC",
-     "BTFH",
-     "CIEB",
-     "SCEM"
+     "ADIB"
     ],
     "ens": [
-     "SPMD",
-     "CANA",
-     "NINH",
-     "EGAS",
      "BTFH",
-     "EFIC",
+     "ETEL",
+     "EGAS",
+     "OFH",
+     "NINH",
+     "CANA",
+     "SPMD",
      "ADIB",
      "ATQA",
-     "MFPC",
-     "SCEM"
+     "HELI"
     ]
    },
-   "made": "2026-12-22 15:11"
+   "made": "2026-12-22 16:14"
   }
  ]
 }
