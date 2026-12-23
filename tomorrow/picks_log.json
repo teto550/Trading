@@ -2938,11 +2938,11 @@
     "EGAS",
     "MFPC",
     "OLFI",
-    "DSCW",
     "WKOL",
+    "EFIC",
+    "ETEL",
     "MCQE",
     "PHAR",
-    "EFIC",
     "SKPC"
    ],
    "labels": {
@@ -2950,11 +2950,11 @@
     "EGAS": "انتظر",
     "MFPC": "انتظر",
     "OLFI": "احتفاظ",
-    "DSCW": "انتظر",
     "WKOL": "انتظر",
+    "EFIC": "انتظر",
+    "ETEL": "انتظر",
     "MCQE": "انتظر",
     "PHAR": "انتظر",
-    "EFIC": "انتظر",
     "SKPC": "انتظر"
    },
    "news": {},
@@ -2962,53 +2962,53 @@
     "xgb": [
      "EGAL",
      "EGAS",
-     "PHAR",
-     "ETEL",
-     "MFPC",
      "OLFI",
-     "SCEM",
-     "SWDY",
-     "EFIH",
-     "WKOL"
+     "ETEL",
+     "SKPC",
+     "WKOL",
+     "MFPC",
+     "EFIC",
+     "EALR",
+     "MCQE"
     ],
     "lgbm": [
      "EGAL",
+     "ETEL",
+     "EFIC",
      "EGAS",
      "MFPC",
-     "DSCW",
-     "OLFI",
-     "EFIC",
-     "EFIH",
+     "JUFO",
      "PHAR",
-     "ETEL",
-     "ETRS"
+     "WKOL",
+     "OLFI",
+     "GDWA"
     ],
     "cat": [
-     "EGAS",
      "EGAL",
+     "EGAS",
      "MFPC",
      "PHAR",
+     "SCEM",
+     "WKOL",
      "OLFI",
      "SKPC",
-     "EFIC",
-     "WKOL",
-     "SCEM",
-     "DSCW"
+     "ZMID",
+     "MCQE"
     ],
     "ens": [
      "EGAL",
      "EGAS",
      "MFPC",
-     "PHAR",
      "OLFI",
-     "DSCW",
-     "EFIC",
      "WKOL",
+     "EFIC",
+     "PHAR",
      "SKPC",
+     "ETEL",
      "MCQE"
     ]
    },
-   "made": "2026-12-23 15:11"
+   "made": "2026-12-23 15:58"
   }
  ]
 }
