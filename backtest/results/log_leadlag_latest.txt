@@ -32,19 +32,18 @@ $WATP.CA: possibly delisted; no timezone found
 $SUCE.CA: possibly delisted; no timezone found
 $TORA.CA: possibly delisted; no timezone found
 $DCRC.CA: possibly delisted; no timezone found
-$GTWL.CA: possibly delisted; no timezone found
 $ALEX.CA: possibly delisted; no timezone found
 $TYCN.CA: possibly delisted; no timezone found
 $ARVA.CA: possibly delisted; no timezone found
 $HCFI.CA: possibly delisted; no timezone found
 $NARE.CA: possibly delisted; no timezone found
-[data] 200/263 سهم، اتجاب تاريخ لـ 167
+[data] 200/263 سهم، اتجاب تاريخ لـ 168
 $UTOP.CA: possibly delisted; no timezone found
 $APPC.CA: possibly delisted; no timezone found
 $UBEE.CA: possibly delisted; no timezone found
 $NAPR.CA: possibly delisted; no timezone found
 $DIFC.CA: possibly delisted; no timezone found
-[data] 225/263 سهم، اتجاب تاريخ لـ 187
+[data] 225/263 سهم، اتجاب تاريخ لـ 188
 $FCMD.CA: possibly delisted; no timezone found
 $VERT.CA: possibly delisted; no timezone found
 $ADRI.CA: possibly delisted; no timezone found
@@ -59,14 +58,14 @@ $GGRN.CA: possibly delisted; no timezone found
 $HBCO.CA: possibly delisted; no timezone found
 $CPME.CA: possibly delisted; no timezone found
 $TWSA.CA: possibly delisted; no timezone found
-[data] 250/263 سهم، اتجاب تاريخ لـ 198
+[data] 250/263 سهم، اتجاب تاريخ لـ 199
 $KORA.CA: possibly delisted; no timezone found
-[data] خلص الجلب: 210 سهم اتجاب من 263
-ℹ️ اتضاف من TradingView 1 جلسة Yahoo لسه منزّلهاش (2026-12-17).
-# Lead-lag (الأسهم المرتبطة) - 2026-12-18 00:57
+[data] خلص الجلب: 211 سهم اتجاب من 263
+ℹ️ اتضاف من TradingView 1 جلسة Yahoo لسه منزّلهاش (2026-12-24).
+# Lead-lag (الأسهم المرتبطة) - 2026-12-25 01:39
 
-- بيانات لحد 2026-12-17، تدريب 2019-01-01 → 2025-01-01، اختبار بعدها
-- أزواج عدّت التدريب والاختبار: 36 | بالصدفة (placebo، تواريخ متزحلقة): [12, 11, 5]
+- بيانات لحد 2026-12-24، تدريب 2019-01-01 → 2025-01-01، اختبار بعدها
+- أزواج عدّت التدريب والاختبار: 36 | بالصدفة (placebo، تواريخ متزحلقة): [10, 10, 7]
 - المعتمد (صح في الاختبار ≥ 101.0%): **0** زوج، المتوقع إنه صدفة منهم حوالي —
 - سيناريوهات اقتصاد كلي (الدولار/برنت/الدهب): **0** | بالصدفة: [0, 0, 0] | صدفة متوقعة —
 
