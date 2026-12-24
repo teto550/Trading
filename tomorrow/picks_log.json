@@ -3015,80 +3015,80 @@
    "data_date": "2026-12-24",
    "picks": [
     "EGAL",
-    "SCEM",
     "AXPH",
+    "SCEM",
     "ADIB",
     "OLFI",
-    "NINH",
-    "MCQE",
+    "CPCI",
+    "EMFD",
     "BTFH",
-    "SWDY",
-    "EMFD"
+    "MCQE",
+    "SWDY"
    ],
    "labels": {
     "EGAL": "انتظر",
-    "SCEM": "انتظر",
     "AXPH": "انتظر",
+    "SCEM": "انتظر",
     "ADIB": "انتظر",
     "OLFI": "احتفاظ",
-    "NINH": "انتظر",
-    "MCQE": "انتظر",
+    "CPCI": "انتظر",
+    "EMFD": "انتظر",
     "BTFH": "انتظر",
-    "SWDY": "انتظر",
-    "EMFD": "انتظر"
+    "MCQE": "انتظر",
+    "SWDY": "انتظر"
    },
    "news": {},
    "by_model": {
     "xgb": [
      "EGAL",
-     "AXPH",
      "BTFH",
-     "SCEM",
      "MCQE",
-     "SWDY",
+     "AXPH",
      "ADIB",
-     "EAST",
-     "FWRY",
-     "EMFD"
+     "SCEM",
+     "SWDY",
+     "OLFI",
+     "PHAR",
+     "EAST"
     ],
     "lgbm": [
-     "SCEM",
      "EGAL",
      "BTFH",
      "MCQE",
-     "OLFI",
      "CPCI",
+     "NINH",
+     "SCEM",
+     "FAIT",
+     "OLFI",
      "AXPH",
-     "ADIB",
-     "SWDY",
-     "CERA"
+     "EMFD"
     ],
     "cat": [
      "EGAL",
      "AXPH",
+     "BTFH",
      "SCEM",
      "MCQE",
      "ADIB",
-     "PHAR",
      "OLFI",
-     "BTFH",
-     "EMFD",
-     "NINH"
+     "SWDY",
+     "CPCI",
+     "EMFD"
     ],
     "ens": [
      "EGAL",
-     "SCEM",
-     "AXPH",
-     "MCQE",
      "BTFH",
+     "MCQE",
+     "AXPH",
+     "SCEM",
      "ADIB",
-     "SWDY",
      "OLFI",
-     "EMFD",
-     "NINH"
+     "CPCI",
+     "SWDY",
+     "EMFD"
     ]
    },
-   "made": "2026-12-24 16:02"
+   "made": "2026-12-24 23:41"
   }
  ]
 }
