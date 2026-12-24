@@ -1,13 +1,6 @@
 {
- "cursor": 42,
+ "cursor": 56,
  "seen": {
-  "سعرسهمالصناعاتالكيماويةالمصريةكيماegchاليوم": 1797487150.271921,
-  "سعرالريالالسعودياليومالخميس17ديسمبر2026فيالبنوكالمصرية": 1797487150.271921,
-  "سعرالدولاراليومالخميسفيالبنوكالمركزييحسمالفائدة": 1797487150.271921,
-  "سعرالدولاراليومالخميسفيالبنوكالمصرية5418جنيهأعلىسعرللشراء": 1797487150.271921,
-  "chilescentralbankraisesbenchmarkinterestrateto47510outletscompared": 1797487150.271921,
-  "dojreportfindsfivebanksrestrictedservicesovercustomerspoliticalandreli": 1797487150.271921,
-  "fraclearsthreemoreprojectsforitsregulatorysandboxtakingthetotalto14": 1797487150.271921,
   "البورصةالمصريةتحتاجإلىأكثرمنمجردبنوكمارأيكمفيالتوتالأزرق": 1797489108.470369,
   "العربيةللصناعاتالمعدنيةوالاستثماراتالصناعيةamiiبياناتالشركةمباشر": 1797489108.470369,
   "368انخفاضافيأرباحالعربيةللأسمنتخلال3أشهر": 1797489108.470369,
@@ -3436,15 +3429,17 @@
   "يقتربمن54جنيهاتعرفعلىسعرالدولاراليومالخميس24ديسمبر": 1798090522.882721,
   "origingrouptoassembleszghindustrialrobotslocallyfrom2027": 1798090522.882721,
   "azerbaijansofficialcurrencyexchangeratesreleasedfordecember24": 1798090522.882721,
-  "biggestproblemisntchinaitsthefedtrumpescalatesclashwithcentralbankover": 1798090522.882721
+  "biggestproblemisntchinaitsthefedtrumpescalatesclashwithcentralbankover": 1798090522.882721,
+  "سعرالدولارأمامالجنيهاليومالخميستحديثجديدفيالبنوك": 1798092448.272774,
+  "japanserviceproducerpricesrise37innovembernewsandstatistics": 1798092448.272774
  },
- "last_run": "2026-12-24T07:35:22.882721+02:00",
+ "last_run": "2026-12-24T08:07:28.272774+02:00",
  "how": "بالكلمات",
  "day": {
   "date": "2026-12-24",
-  "runs": 16,
-  "checked": 63,
-  "google": 11,
+  "runs": 17,
+  "checked": 65,
+  "google": 12,
   "bing": 5,
   "gemini_fail": 1
  },
