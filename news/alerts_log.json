@@ -332,5 +332,15 @@
   "res": "ok",
   "ret": -0.95,
   "excess": -1.03
+ },
+ {
+  "kind": "news",
+  "at": "2026-12-24T11:48:52.264297+02:00",
+  "t": "MICH",
+  "dir": 1,
+  "title": "Egypt's MICH signs a EGP 235 million upgrade contract, including a hydrochloric acid unit.",
+  "px": 41.03,
+  "by": "بالكلمات",
+  "res": null
  }
 ]
