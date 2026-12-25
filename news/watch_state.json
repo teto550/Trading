@@ -1,10 +1,6 @@
 {
- "cursor": 60,
+ "cursor": 74,
  "seen": {
-  "سعرأكبردولارفيالبنوكالآن": 1797557186.850281,
-  "philippinesenateconvictsvicepresidentduterte": 1797557186.850281,
-  "suezcanalrevenuesprojectedtoreach64bnin2026amidshippingrecovery": 1797557186.850281,
-  "ecbliftsratesaspersistentenergyshockfuelsinflationconcerns": 1797557186.850281,
   "سعرسهمالبنكالمصريلتنميةالصادراتexpaاليوم": 1797559117.706308,
   "السويدياليكتريكتنفيتوقيعهااتفاقياتبترولية": 1797559117.706308,
   "mexicocentralbankholdsrateat625suggestsrateswillremainsteady": 1797559117.706308,
@@ -3204,13 +3200,13 @@
   "سعرالدولاراليومأمامالجنيهآخرتحديثبالبنوك": 1798161245.157594,
   "تحديثلحظيسعرالدولاراليومالجمعة25ديسمبر2026أمامالجنيهبالبنوكالمصرية": 1798161245.157594
  },
- "last_run": "2026-12-25T03:14:05.157594+02:00",
+ "last_run": "2026-12-25T03:44:08.035155+02:00",
  "how": "بالكلمات",
  "day": {
   "date": "2026-12-25",
-  "runs": 7,
+  "runs": 8,
   "checked": 35,
-  "google": 4,
+  "google": 5,
   "bing": 3,
   "gemini_fail": 1
  },
