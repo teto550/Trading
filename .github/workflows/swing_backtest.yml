@@ -30,7 +30,8 @@ jobs:
           set -o pipefail
           EXTRA=""
           if [ "${{ github.event.inputs.rebuild }}" = "true" ]; then EXTRA="--rebuild"; fi
-          python -u backtest/swing.py $EXTRA 2>&1 | tee backtest/results/log_swing_latest.txt
+          if [ "${GITHUB_REF_NAME}" = "main" ]; then python -u backtest/swing.py $EXTRA 2>&1 | tee backtest/results/log_swing_latest.txt
+          else python -u backtest/hypo.py 2>&1 | tee backtest/results/log_hypo_latest.txt; fi
       - name: Commit results
         if: always()
         run: |

@@ -19,7 +19,7 @@ LIMIT_GAP = 0.09    # افتتاح فوق قفلة امبارح بـ9%+ = غال
 DEFAULT = dict(q_in=0.95, q_out=0.50, max_pos=8, trail_k=3.0, max_hold=40, min_hold=5,
                regime=100, trend50=True, exit_on_regime=False, cost=0.002, size="eq", real_cost=False, volman=False)
 
-REASON_AR = {"stop": "ضرب الوقف المتحرك", "stop_live": "انعكاس لحظي: كسر الوقف المتحرك خلال الجلسة", "rank": "ترتيبه في الموديل نزل", "time": "خلص مدة الاحتفاظ",
+REASON_AR = {"cap": "خسر 12% من سعر الشراء", "stop": "ضرب الوقف المتحرك", "stop_live": "انعكاس لحظي: كسر الوقف المتحرك خلال الجلسة", "rank": "ترتيبه في الموديل نزل", "time": "خلص مدة الاحتفاظ",
              "regime": "السوق قلب لاتجاه هابط", "end": "نهاية الفترة"}
 
 
@@ -94,6 +94,8 @@ def decide(D, p, t, pos, pending_exit):
         why = None
         if p["trail_k"] and ps["rel"] < ps["peak"] * (1 - p["trail_k"] * ps["atr"]):
             why = "stop"
+        elif p.get("loss_cap") and ps["rel"] < 1 - p["loss_cap"]:
+            why = "cap"
         elif ps["days"] >= p["max_hold"]:
             why = "time"
         elif ps["days"] >= p["min_hold"] and np.isfinite(S[t, i]) and S[t, i] < p["q_out"]:
@@ -108,6 +110,13 @@ def decide(D, p, t, pos, pending_exit):
         # وضع دفاعي (أسهم بس، من غير كاش): والسوق هابط بنشتري أهدى الأسهم بس وبعدد مراكز أقل
         q_in, cap, reg = max(q_in, p.get("def_q", 0.97)), int(p.get("def_pos", 4)), True
     if reg:
+        # حد أقصى للقطاع وحد أقصى لفرق السعر (اختياريين: من غيرهم القواعد زي ما هي بالظبط)
+        sec, sec_cap, hs_cap = D.get("sec"), int(p.get("sec_cap") or 0), float(p.get("hs_cap") or 0)
+        cnt = {}
+        if sec_cap and sec is not None:
+            for i in pos:
+                if i not in exits and i not in pending_exit:
+                    cnt[sec[i]] = cnt.get(sec[i], 0) + 1
         free = cap - (len(pos) - len(exits) - len([i for i in pending_exit if i in pos]))
         if free > 0:
             for i in D["order"][t]:
@@ -115,6 +124,12 @@ def decide(D, p, t, pos, pending_exit):
                     break
                 if i in pos or (p["trend50"] and not D["sma50"][t, i]):
                     continue
+                if hs_cap and D["hs"][t, i] > hs_cap:
+                    continue
+                if cnt is not None and sec_cap and sec is not None and sec[i] != "?":
+                    if cnt.get(sec[i], 0) >= sec_cap:
+                        continue
+                    cnt[sec[i]] = cnt.get(sec[i], 0) + 1
                 entries.append(int(i))
                 if len(entries) >= free:
                     break
@@ -140,6 +155,8 @@ def exec_open(D, p, t, bk):
             continue
         if not np.isfinite(D["O"][t, i]):
             continue                                       # السهم موقوف: نحاول بكره
+        if p.get("lock_dn") and D["gap"][t, i] <= -p["lock_dn"]:
+            continue                                       # اختبار قاسي: فتح مقفول نازل ومفيش مشتري، نحاول بكره
         ps = pos.pop(i)
         g = 1 + (D["rc"][t, i] if p.get("exec_close") else D["co"][t, i])   # exec_close: تنفيذ بقفلة اليوم (اختبار تأخير)
         ps["val"] *= g
@@ -159,7 +176,11 @@ def exec_open(D, p, t, bk):
             continue
         atr_i = float(D["atr"][t - 1, i])
         want = slot
-        if p.get("size", "eq") != "eq":
+        if p.get("size") == "inv":
+            # عكس تذبذب السهم: السهم الأهدى ياخد أكتر، وبحد أقصى 20% من الحساب
+            ma = float(np.nanmedian(D["atr"][t - 1][D["ok_in"][t - 1]])) if D["ok_in"][t - 1].any() else atr_i
+            want = min(slot * float(np.clip(ma / atr_i, 0.5, 1.6)), eq_now * 0.20)
+        elif p.get("size", "eq") != "eq":
             # حجم حسب المخاطرة: لو ضرب الوقف نخسر نسبة ثابتة من الحساب (السهم المتذبذب ياخد مبلغ أقل)
             want = min(eq_now * float(p["size"]) / ((p["trail_k"] or 2.5) * atr_i), eq_now * 0.30)
         if p.get("volman"):

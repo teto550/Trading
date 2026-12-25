@@ -511,9 +511,20 @@ def main():
             import egxdata
             bars = egxdata.load_bars()
         acc, done, exits, entries = run_account(D, p, bars)
+        shadow = None
+        try:                                             # حساب الظل: لو وقع ميأثرش على البوت الأساسي
+            import shadow as shd
+            shadow = shd.update(run_account, D, p, bars, acc, record=not a.no_record)
+            print("\n".join(shd.lines(shadow)))
+        except Exception:  # noqa: BLE001
+            print("[shadow] وقع:\n" + traceback.format_exc())
         picks = top_predictions(D, p=p)
         pred_res = update_predictions(D, picks, not a.no_record)
         text, target = build_message(D, p, meta, acc, done, now, note, picks, pred_res)
+        if shadow and D["dates"][-1].weekday() == 3:     # مرة في الأسبوع (قفلة الخميس)
+            text += "\n\n" + "\n".join(shd.lines(shadow))
+        if shadow is None:
+            text += "\n\n⚠️ حساب التجربة (بيع 12%) وقع النهاردة، والحساب الأساسي شغال عادي."
         if not a.no_record:
             pa.save(acc)
             write_forecast(D, p, acc, exits, entries, target, picks)

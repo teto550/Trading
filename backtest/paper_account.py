@@ -26,7 +26,7 @@ FILE = os.environ.get("PAPER_ACCOUNT_FILE") or os.path.join(ROOT, "signals", "ac
 CAPITAL = float(os.environ.get("PAPER_CAPITAL", "100000"))
 TZ = ZoneInfo("Africa/Cairo")
 LIMIT_GAP = 0.09
-REASON_AR = {"stop": "ضرب الوقف المتحرك", "stop_live": "انعكاس لحظي: كسر الوقف المتحرك",
+REASON_AR = {"cap": "خسر 12% من سعر الشراء", "stop": "ضرب الوقف المتحرك", "stop_live": "انعكاس لحظي: كسر الوقف المتحرك",
              "rank": "ترتيبه في الموديل نزل", "time": "خلص مدة الاحتفاظ", "regime": "السوق قلب لاتجاه هابط"}
 
 
