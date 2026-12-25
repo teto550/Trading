@@ -49,6 +49,22 @@ def boot(d, n=2000, block=20, seed=7):
     return float((m <= 0).mean())
 
 
+_G = None
+
+
+def _draw(k):
+    D, live, first, T, HY, (d0, d1) = _G
+    any_d = next(iter(D.values()))
+    keep = np.random.default_rng(1000 + k).random(len(any_d["names"])) >= 0.10
+    cut = {n: dict(d, order=[o[keep[o]] for o in d["order"]]) for n, d in D.items()}
+    row = []
+    for kk, ch in [("lv", {})] + [v[0] for v in HY.values()]:
+        eq, ex, tr = sc.simulate(cut[kk], {**sc.DEFAULT, **live, **ch}, first, T)
+        x, y = sc.metrics(cut[kk], eq, ex, tr, d0, d1), sc.metrics(cut[kk], eq, ex, tr, d1, END)
+        row.append((x["sharpe"], x["mdd"], y["sharpe"]))
+    return row
+
+
 def investable(D, a, b, cost):
     """مؤشر ممكن يتنفذ: شراء كل الأسهم السايلة بالتساوي، وإعادة توزين كل شهر بتكلفة حقيقية."""
     dts = D["dates"]
@@ -151,6 +167,22 @@ def main():
         i = investable(D["lv"], x, y, live["cost"])
         m = base[w]
         out.append(f"| {n} | {m['cagr']:+.1f}% / Sharpe {m['sharpe']:.2f} / {m['mdd']:.0f}% | {i['cagr']:+.1f}% / Sharpe {i['sharpe']:.2f} / {i['mdd']:.0f}% | {m['mkt_cagr']:+.1f}% / {m['mkt_mdd']:.0f}% |")
+    # المرحلة التانية (اتكتبت بعد الأولى وقبل تشغيلها): 100 مرة، كل مرة بنشيل 10% عشوائي من الأسهم.
+    # تعدّي لو: أحسن من الأساس (Sharpe) في 80%+ من المرات على 2012-2021، ومتوسط الفرق 0.10+، وعلى 2022+ مش أسوأ من -0.05.
+    global _G
+    _G = (D, live, first, T, HY, (d0, d1))
+    import multiprocessing as mp
+    with mp.get_context("fork").Pool() as pool:
+        R = np.array(pool.map(_draw, range(100)))          # (100, فرضيات+1, [تطوير، هبوط، اختبار])
+    out += ["", "## ثبات النتيجة: 100 مرة بشيل 10% من الأسهم عشوائي", "",
+            f"- الأساس نفسه: Sharpe تطوير من {np.percentile(R[:, 0, 0], 5):.2f} لـ {np.percentile(R[:, 0, 0], 95):.2f}، و2022+ من {np.percentile(R[:, 0, 2], 5):.2f} لـ {np.percentile(R[:, 0, 2], 95):.2f}", "",
+            "| الفرضية | أحسن من الأساس (تطوير) | وسيط الفرق | وسيط فرق الهبوط | أحسن (2022+) | وسيط الفرق 2022+ | النتيجة |", "|" + "---|" * 7]
+    for j, n in enumerate(HY, 1):
+        d = R[:, j] - R[:, 0]
+        w, md, wt, mt_ = (d[:, 0] > 0).mean(), np.median(d[:, 0]), (d[:, 2] > 0).mean(), np.median(d[:, 2])
+        ok2 = w >= .8 and md >= .10 and mt_ >= -.05
+        res[n]["robust"] = dict(win_dev=w, med_dev=md, win_test=wt, med_test=mt_, ok=bool(ok2))
+        out.append(f"| {n} | {w:.0%} | {md:+.2f} | {np.median(d[:, 1]):+.1f} | {wt:.0%} | {mt_:+.2f} | {'✅' if ok2 else '❌'} |")
     st = [t["ret"] for t in base["tr"] if t["why"] == "stop"]
     out += ["", f"- الوقف في الأساس: {len(st)} مرة، الوسيط {np.median(st) * 100:+.1f}%، أسوأ {np.min(st) * 100:+.1f}%، أسوأ من -15%: {sum(z < -.15 for z in st)}" if st else ""]
     ex_ = pd.Series([t["ret"] for t in base["tr"] if C.index[t["et"]] >= d1])
