@@ -1,0 +1,104 @@
+[data] 25/263 سهم، اتجاب تاريخ لـ 25
+$VLMR.CA: possibly delisted; no timezone found
+$VLMRA.CA: possibly delisted; no timezone found
+$ACTF.CA: possibly delisted; no timezone found
+$AIDC.CA: possibly delisted; no timezone found
+$AIHC.CA: possibly delisted; no timezone found
+$BONY.CA: possibly delisted; no timezone found
+[data] 50/263 سهم، اتجاب تاريخ لـ 44
+$GOUR.CA: possibly delisted; no timezone found
+$GPIM.CA: possibly delisted; no timezone found
+[data] 75/263 سهم، اتجاب تاريخ لـ 67
+$TAQA.CA: possibly delisted; no timezone found
+$VALU.CA: possibly delisted; no timezone found
+[data] 100/263 سهم، اتجاب تاريخ لـ 90
+$GTHE.CA: possibly delisted; no timezone found
+$SNFI.CA: possibly delisted; no timezone found
+$IRAX.CA: possibly delisted; no timezone found
+$CRST.CA: possibly delisted; no timezone found
+[data] 125/263 سهم، اتجاب تاريخ لـ 111
+$NCGC.CA: possibly delisted; no timezone found
+$NBKE.CA: possibly delisted; no timezone found
+$QNBE.CA: possibly delisted; no timezone found
+[data] 150/263 سهم، اتجاب تاريخ لـ 133
+$PACH.CA: possibly delisted; no timezone found
+$UASG.CA: possibly delisted; no timezone found
+$EITP.CA: possibly delisted; no timezone found
+$SMPP.CA: possibly delisted; no timezone found
+[data] 175/263 سهم، اتجاب تاريخ لـ 154
+$ACRO.CA: possibly delisted; no timezone found
+$ESRS.CA: possibly delisted; no timezone found
+$WATP.CA: possibly delisted; no timezone found
+$SUCE.CA: possibly delisted; no timezone found
+$TORA.CA: possibly delisted; no timezone found
+$DCRC.CA: possibly delisted; no timezone found
+$GTWL.CA: possibly delisted; no timezone found
+$ALEX.CA: possibly delisted; no timezone found
+$TYCN.CA: possibly delisted; no timezone found
+$ARVA.CA: possibly delisted; no timezone found
+$HCFI.CA: possibly delisted; no timezone found
+$NARE.CA: possibly delisted; no timezone found
+[data] 200/263 سهم، اتجاب تاريخ لـ 167
+$UTOP.CA: possibly delisted; no timezone found
+$APPC.CA: possibly delisted; no timezone found
+$UBEE.CA: possibly delisted; no timezone found
+$NAPR.CA: possibly delisted; no timezone found
+$DIFC.CA: possibly delisted; no timezone found
+[data] 225/263 سهم، اتجاب تاريخ لـ 187
+$FCMD.CA: possibly delisted; no timezone found
+$VERT.CA: possibly delisted; no timezone found
+$ADRI.CA: possibly delisted; no timezone found
+$KRDI.CA: possibly delisted; no timezone found
+$UPMS.CA: possibly delisted; no timezone found
+$TANM.CA: possibly delisted; no timezone found
+$ACAP.CA: possibly delisted; no timezone found
+$DGTZ.CA: possibly delisted; no timezone found
+$PHGC.CA: possibly delisted; no timezone found
+$GTEX.CA: possibly delisted; no timezone found
+$GGRN.CA: possibly delisted; no timezone found
+$HBCO.CA: possibly delisted; no timezone found
+$CPME.CA: possibly delisted; no timezone found
+$TWSA.CA: possibly delisted; no timezone found
+[data] 250/263 سهم، اتجاب تاريخ لـ 198
+$KORA.CA: possibly delisted; no timezone found
+[data] خلص الجلب: 210 سهم اتجاب من 263
+/home/runner/work/Trading/Trading/backtest/swing_core.py:60: RuntimeWarning: invalid value encountered in log
+  lh, ll, lc_ = np.log(H.values.astype(float)), np.log(L.values.astype(float)), np.log(Cv)
+/home/runner/work/Trading/Trading/backtest/swing_core.py:60: RuntimeWarning: invalid value encountered in log
+  lh, ll, lc_ = np.log(H.values.astype(float)), np.log(L.values.astype(float)), np.log(Cv)
+/home/runner/work/Trading/Trading/backtest/swing_core.py:60: RuntimeWarning: invalid value encountered in log
+  lh, ll, lc_ = np.log(H.values.astype(float)), np.log(L.values.astype(float)), np.log(Cv)
+/home/runner/work/Trading/Trading/backtest/swing_core.py:60: RuntimeWarning: invalid value encountered in log
+  lh, ll, lc_ = np.log(H.values.astype(float)), np.log(L.values.astype(float)), np.log(Cv)
+# اختبار فرضيات مكتوبة قبل النتيجة - 2026-12-25
+
+- 209 سهم، بيانات لحد 2026-12-24، تكلفة حقيقية. الأساس = الإعداد الحي.
+- الشروط مكتوبة في أول backtest/hypo.py
+
+| الفرضية | Sharpe تطوير | النص الأول | النص التاني | عائد | أقصى هبوط | صفقات | احتمال الصدفة | Sharpe 2022+ | عائد 2022+ | هبوط 2022+ | النتيجة |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| **الأساس (الحي)** | 1.21 | 1.30 | 1.10 | +15.7% | -21.3% | 252 |  | 2.92 | +67.2% | -18.2% |  |
+| زخم 12-1 مع التذبذب المنخفض | 0.80 | 0.40 | 1.21 | +11.6% | -28.8% | 267 | 78% | 1.83 | +43.0% | -24.1% | ❌ التحسن أقل من 0.10، مش ثابتة في النصين، الهبوط أسوأ، الجيران مش أحسن |
+| ↳ جار m35  | 0.86 | 0.84 | 0.89 | +11.4% | -25.1% | 261 |  | 2.24 | +50.7% | -23.7% |  |
+| ↳ جار m65  | 0.69 | 0.38 | 1.00 | +10.4% | -28.4% | 266 |  | 2.20 | +56.0% | -23.1% |  |
+| منع نص فرق السعر فوق 1% | 1.22 | 1.30 | 1.13 | +15.9% | -21.3% | 252 | 34% | 2.92 | +67.2% | -18.2% | ❌ التحسن أقل من 0.10، مش ثابتة في النصين، الجيران مش أحسن |
+| ↳ جار  {'hs_cap': 0.005} | 1.22 | 1.17 | 1.28 | +15.7% | -22.4% | 239 |  | 2.27 | +52.0% | -23.7% |  |
+| ↳ جار  {'hs_cap': 0.015} | 1.21 | 1.30 | 1.10 | +15.7% | -21.3% | 252 |  | 2.92 | +67.2% | -18.2% |  |
+| حد أقصى 2 من نفس القطاع | 1.10 | 1.12 | 1.08 | +13.2% | -21.2% | 232 | 93% | 2.41 | +52.6% | -23.0% | ❌ التحسن أقل من 0.10، مش ثابتة في النصين، الجيران مش أحسن |
+| ↳ جار  {'sec_cap': 1} | 1.17 | 1.03 | 1.31 | +11.8% | -16.6% | 197 |  | 2.43 | +50.4% | -21.5% |  |
+| ↳ جار  {'sec_cap': 3} | 1.20 | 1.18 | 1.23 | +15.6% | -21.3% | 248 |  | 2.32 | +50.9% | -21.8% |  |
+| حجم عكس تذبذب السهم | 1.19 | 1.21 | 1.19 | +17.1% | -26.3% | 212 | 27% | 2.79 | +72.8% | -24.3% | ❌ التحسن أقل من 0.10، مش ثابتة في النصين، الهبوط أسوأ |
+| سقف خسارة 12% من الدخول | 1.35 | 1.37 | 1.34 | +17.5% | -20.9% | 252 | 7% | 2.84 | +66.6% | -18.4% | ✅ عدّت |
+| ↳ جار  {'loss_cap': 0.1} | 1.23 | 1.25 | 1.22 | +15.4% | -21.2% | 258 |  | 2.53 | +55.6% | -18.3% |  |
+| ↳ جار  {'loss_cap': 0.15} | 1.22 | 1.31 | 1.12 | +15.7% | -22.6% | 252 |  | 2.79 | +63.9% | -21.2% |  |
+| كاش والسوق هابط | 1.25 | 1.27 | 1.23 | +16.1% | -21.3% | 230 | 36% | 2.91 | +66.0% | -16.9% | ❌ التحسن أقل من 0.10، مش ثابتة في النصين |
+
+## مؤشر ممكن يتنفذ فعلًا (كل الأسهم بالتساوي، توزين شهري، بتكلفة)
+
+| الفترة | البوت | المؤشر بتكلفة | المؤشر من غير تكلفة |
+|---|---|---|---|
+| 2012-2021 | +15.7% / Sharpe 1.21 / -21% | +8.7% / Sharpe 0.45 / -61% | +12.2% / -60% |
+| 2022+ | +67.2% / Sharpe 2.92 / -18% | +38.7% / Sharpe 1.50 / -34% | +43.7% / -31% |
+
+- الوقف في الأساس: 228 مرة، الوسيط -8.6%، أسوأ -29.7%، أسوأ من -15%: 45
+- 2022+: أحسن 5 صفقات عملوا 24% من مجموع المكسب
