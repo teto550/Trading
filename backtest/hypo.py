@@ -183,6 +183,15 @@ def main():
         ok2 = w >= .8 and md >= .10 and mt_ >= -.05
         res[n]["robust"] = dict(win_dev=w, med_dev=md, win_test=wt, med_test=mt_, ok=bool(ok2))
         out.append(f"| {n} | {w:.0%} | {md:+.2f} | {np.median(d[:, 1]):+.1f} | {wt:.0%} | {mt_:+.2f} | {'✅' if ok2 else '❌'} |")
+    out += ["", "## اختبار تنفيذ قاسي (نفس القواعد، تنفيذ أسوأ)", "", "| السيناريو | القاعدة | عائد 2012-2021 | Sharpe | هبوط | عائد 2022+ | Sharpe | هبوط |", "|" + "---|" * 8]
+    HARD = {"العادي": {}, "البيع يتأجل لو فتح نازل 9%+": {"lock_dn": .09}, "انزلاق زيادة 0.5%": {"cost": live["cost"] + .005},
+            "انزلاق زيادة 1%": {"cost": live["cost"] + .01}, "تنفيذ متأخر لآخر الجلسة": {"exec_close": True},
+            "كله مع بعض (1%)": {"lock_dn": .09, "cost": live["cost"] + .01, "exec_close": True}}
+    for n, ch in HARD.items():
+        for lab, cap in (("الأساسي", {}), ("+ بيع 12%", {"loss_cap": .12})):
+            z = go("lv", {**ch, **cap})
+            u, v = z["dev"], z["test"]
+            out.append(f"| {n} | {lab} | {u['cagr']:+.1f}% | {u['sharpe']:.2f} | {u['mdd']:.1f}% | {v['cagr']:+.1f}% | {v['sharpe']:.2f} | {v['mdd']:.1f}% |")
     st = [t["ret"] for t in base["tr"] if t["why"] == "stop"]
     out += ["", f"- الوقف في الأساس: {len(st)} مرة، الوسيط {np.median(st) * 100:+.1f}%، أسوأ {np.min(st) * 100:+.1f}%، أسوأ من -15%: {sum(z < -.15 for z in st)}" if st else ""]
     ex_ = pd.Series([t["ret"] for t in base["tr"] if C.index[t["et"]] >= d1])

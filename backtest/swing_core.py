@@ -19,7 +19,7 @@ LIMIT_GAP = 0.09    # افتتاح فوق قفلة امبارح بـ9%+ = غال
 DEFAULT = dict(q_in=0.95, q_out=0.50, max_pos=8, trail_k=3.0, max_hold=40, min_hold=5,
                regime=100, trend50=True, exit_on_regime=False, cost=0.002, size="eq", real_cost=False, volman=False)
 
-REASON_AR = {"stop": "ضرب الوقف المتحرك", "stop_live": "انعكاس لحظي: كسر الوقف المتحرك خلال الجلسة", "rank": "ترتيبه في الموديل نزل", "time": "خلص مدة الاحتفاظ",
+REASON_AR = {"cap": "خسر 12% من سعر الشراء", "stop": "ضرب الوقف المتحرك", "stop_live": "انعكاس لحظي: كسر الوقف المتحرك خلال الجلسة", "rank": "ترتيبه في الموديل نزل", "time": "خلص مدة الاحتفاظ",
              "regime": "السوق قلب لاتجاه هابط", "end": "نهاية الفترة"}
 
 
@@ -95,7 +95,7 @@ def decide(D, p, t, pos, pending_exit):
         if p["trail_k"] and ps["rel"] < ps["peak"] * (1 - p["trail_k"] * ps["atr"]):
             why = "stop"
         elif p.get("loss_cap") and ps["rel"] < 1 - p["loss_cap"]:
-            why = "stop"
+            why = "cap"
         elif ps["days"] >= p["max_hold"]:
             why = "time"
         elif ps["days"] >= p["min_hold"] and np.isfinite(S[t, i]) and S[t, i] < p["q_out"]:
@@ -155,6 +155,8 @@ def exec_open(D, p, t, bk):
             continue
         if not np.isfinite(D["O"][t, i]):
             continue                                       # السهم موقوف: نحاول بكره
+        if p.get("lock_dn") and D["gap"][t, i] <= -p["lock_dn"]:
+            continue                                       # اختبار قاسي: فتح مقفول نازل ومفيش مشتري، نحاول بكره
         ps = pos.pop(i)
         g = 1 + (D["rc"][t, i] if p.get("exec_close") else D["co"][t, i])   # exec_close: تنفيذ بقفلة اليوم (اختبار تأخير)
         ps["val"] *= g
