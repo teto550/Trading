@@ -523,6 +523,8 @@ def main():
         text, target = build_message(D, p, meta, acc, done, now, note, picks, pred_res)
         if shadow and D["dates"][-1].weekday() == 3:     # مرة في الأسبوع (قفلة الخميس)
             text += "\n\n" + "\n".join(shd.lines(shadow))
+        if shadow is None:
+            text += "\n\n⚠️ حساب التجربة (بيع 12%) وقع النهاردة، والحساب الأساسي شغال عادي."
         if not a.no_record:
             pa.save(acc)
             write_forecast(D, p, acc, exits, entries, target, picks)
