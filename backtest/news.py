@@ -50,12 +50,29 @@ def status_note():
 # ============================================================
 # أسماء الشركات (كاش في news/names.json)
 # ============================================================
+AR_FILE = os.path.join(os.path.dirname(NEWS_DIR), "data", "company_names_ar.json")
+
+
+def clean_ar(name):
+    """الاسم العربي من غير كلام الصفحات. «مباشر» ده اسم الموقع مش الشركة: كان متسجل لـ31 سهم
+    فأي خبر من موقع مباشر (حتى السوق السعودي) كان بيتحسب عليهم كلهم."""
+    a = re.sub(r"\(.*?\)|سعر سهم|ش\.?\s?م\.?\s?م\.?", " ", name or "")
+    a = re.sub(r"\s+", " ", a).strip(" .-")
+    a = re.sub(r"^(سهم|أسهم|شركة)\s+", "", a)
+    return None if len(a) < 3 or a in ("مباشر", "معلومات مباشر") else a
+
+
 def _load_names():
-    try:
-        with open(NAMES_FILE, "r", encoding="utf-8") as fh:
-            return json.load(fh)
-    except (OSError, ValueError):
-        return {}
+    def rd(f):
+        try:
+            with open(f, "r", encoding="utf-8") as fh:
+                return json.load(fh)
+        except (OSError, ValueError):
+            return {}
+    names, good = rd(NAMES_FILE), rd(AR_FILE)
+    for t, rec in names.items():
+        rec["ar"] = clean_ar(rec.get("ar")) or clean_ar(good.get(t))
+    return names
 
 
 def _save_names(d):
@@ -101,7 +118,7 @@ def _mubasher_ar(ticker):
         if not m:
             return None
         t = re.split(r"\s*[\(\|\-–—]\s*", m.group(1).strip())[0].strip()
-        t = re.sub(r"^(سهم|أسهم|شركة)\s+", "", t)
+        t = clean_ar(t) or ""
         if re.search(r"[\u0600-\u06FF]", t) and 2 <= len(t) <= 40:
             return t
     except Exception as e:  # noqa: BLE001
@@ -205,8 +222,10 @@ def relevant(title, ticker, nm):
         return False                                   # أخبار رياضة (أندية بتشارك اسم الشركة)
     if re.search(rf"(?<![A-Za-z]){re.escape(ticker.upper())}(?![A-Za-z])", title):   # الكود بحروف كبيرة بس (عشان "Middle East" متتحسبش EAST)
         return True
-    if nm.get("ar") and nm["ar"] in title:
-        return True
+    ar = clean_ar(nm.get("ar"))
+    if ar and re.search(rf"(?<!\w)[وبلف]?{re.escape(ar)}(?!\w)", title):
+        if " " in ar or re.search(r"سهم|شركة|أرباح|خسائر|البورصة|«" + re.escape(ar) + "»", title):
+            return True                                # الاسم الكلمة الواحدة (زي «فوري») لازم معاه إشارة لشركة
     w = _clean_en(nm.get("en"))
     if len(w) >= 2:
         return " ".join(w[:2]).lower() in tl
