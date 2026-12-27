@@ -14,10 +14,11 @@ signals/account.json:
   history:[{date, time, side, name, shares, price, amount, fee, pnl, pnl_pct, why}]
   equity: [[تاريخ, قيمة الحساب, مؤشر السوق]]
 """
+import calendar
 import json
 import math
 import os
-from datetime import datetime
+from datetime import date, datetime
 from zoneinfo import ZoneInfo
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -371,8 +372,52 @@ def _bar(pct):
     return ("🟩" if pct > 0 else "🟥") * n if n else "⬜"
 
 
-def holding_lines(acc, prices=None, stop_k=None, mkt_ret=None):
-    """المحفظة سهم سهم بشكل واضح: اسم الشركة، اشترينا بكام، السعر دلوقتي، المكسب/الخسارة بالجنيه وبالنسبة.
+_AR_DAY = ["الاتنين", "التلات", "الأربع", "الخميس", "الجمعة", "السبت", "الأحد"]
+_AR_MONTH = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
+
+
+def _count(n, one, two, few, many):
+    """العدد بالعربي: يوم، يومين، 3 أيام، 28 يوم."""
+    return one if n == 1 else two if n == 2 else f"{n} {few}" if 3 <= n <= 10 else f"{n} {many}"
+
+
+def held_text(d0, d1):
+    """المدة بين تاريخين بكلام سهل: "28 يوم"، "شهر و5 أيام"، "سنة وشهرين"."""
+    n = (d1 - d0).days
+    if n <= 0:
+        return "النهاردة"
+    m = (d1.year - d0.year) * 12 + d1.month - d0.month - (d1.day < d0.day)
+    if m < 1:
+        return _count(n, "يوم واحد", "يومين", "أيام", "يوم")
+    y, mm = divmod(m, 12)
+    yy, m0 = divmod(d0.year * 12 + d0.month - 1 + m, 12)       # آخر "عيد شهري" للشراء، والباقي أيام
+    last = date(yy, m0 + 1, min(d0.day, calendar.monthrange(yy, m0 + 1)[1]))
+    parts = [_count(y, "سنة", "سنتين", "سنين", "سنة")] if y else []
+    if mm:
+        parts.append(_count(mm, "شهر", "شهرين", "شهور", "شهر"))
+    if (d1 - last).days and not y:
+        parts.append(_count((d1 - last).days, "يوم", "يومين", "أيام", "يوم"))
+    return " و".join(parts)
+
+
+def bought_line(ps, today=None):
+    """سطر تاريخ الشراء والمدة، أو None لو التاريخ مش متسجل."""
+    try:
+        d0 = date.fromisoformat(str(ps.get("entry_date"))[:10])
+    except ValueError:
+        return None
+    today = today or datetime.now(TZ).date()
+    day = f"{_AR_DAY[d0.weekday()]} {d0.day} {_AR_MONTH[d0.month - 1]} {d0.year}"
+    held = held_text(d0, today)
+    if held == "النهاردة":
+        return f"   📅 اشتريناه النهاردة ({day})"
+    s = int(ps.get("days") or 0)
+    return (f"   📅 اشتريناه يوم {day}\n   ⏳ عدّى عليه {held}"
+            + (f" ({_count(s, 'جلسة واحدة', 'جلستين', 'جلسات', 'جلسة')} تداول)" if s else ""))
+
+
+def holding_lines(acc, prices=None, stop_k=None, mkt_ret=None, today=None):
+    """المحفظة سهم سهم بشكل واضح: اسم الشركة، اشترينا بكام، السعر دلوقتي، المكسب/الخسارة بالجنيه وبالنسبة، وتاريخ الشراء والمدة.
     بيرجّع list سطور، الأحسن الأول، وفي الآخر إجمالي الأسهم."""
     prices = prices or {}
     rows = []
@@ -392,6 +437,9 @@ def holding_lines(acc, prices=None, stop_k=None, mkt_ret=None):
               f"{'🟢' if up else '🔴'} {company_name(n)} ({n})",
               f"   اشترينا بـ {px(ps['entry_px'])} ← دلوقتي {px(p)} جنيه  ({ps['shares']:,} سهم)",
               f"   {'✅ مكسب' if up else '🔻 خسارة'} {'+' if up else '-'}{money(abs(pnl))} جنيه | {pct:+.1f}%  {_bar(pct)}"]
+        b = bought_line(ps, today)
+        if b:
+            L.append(b)
         st = stop_px(ps, stop_k) if stop_k else None
         if st:
             L.append(f"   🛑 هيبيع لو نزل تحت {px(st)}")
