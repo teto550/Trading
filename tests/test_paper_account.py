@@ -119,7 +119,7 @@ def test_holding_lines_clear():
     acc = {"fee": 0.0015, "capital": 100000.0, "cash": 75000.0, "pos": {
         "SNFC": {"shares": 1100, "entry_px": 11.3407, "cost": 12499.72, "last_px": 12.36, "peak_px": 12.4, "atr": 0.02},
         "OLFI": {"shares": 604, "entry_px": 20.57, "cost": 12449.31, "last_px": 18.90, "peak_px": 20.57, "atr": 0.027}}}
-    txt = "\n".join(pa.holding_lines(acc, mkt_ret=-4.1))
+    txt = "\n".join(pa.holding_lines(acc, mkt_ret=-4.1, idx_ret=3.0))
     assert "الشرقية الوطنية للأمن الغذائي (SNFC)" in txt and "عبور لاند" in txt, txt
     assert "اشترينا بـ 11.34 ← دلوقتي 12.36" in txt
     assert "✅ مكسب +1,096 جنيه | +8.8%" in txt and "🟩" in txt
@@ -128,7 +128,9 @@ def test_holding_lines_clear():
     assert "الفلوس اللي في الأسهم: دفعنا 24,949 ← قيمتها دلوقتي 25,012 جنيه" in txt, txt
     assert "✅ مكسب +63 جنيه | +0.3%" in txt and "كسبانين 1 وخسرانين 1" in txt
     assert "المحفظة كلها (أسهم + كاش 75,000): بدأت بـ 100,000 ← دلوقتي 100,012 جنيه" in txt
-    assert "السوق في نفس الفترة -4.1% (إحنا أحسن من السوق)" in txt
+    assert "متوسط كل الأسهم في نفس الفترة -4.1% (إحنا أحسن)" in txt
+    assert "مؤشر EGX30 في نفس الفترة +3.0% (هو أحسن مننا)" in txt
+    assert "مؤشر EGX30: مش متاح دلوقتي" in "\n".join(pa.holding_lines(acc, mkt_ret=-4.1))
     assert pa.company_name("ZZZZ") == "ZZZZ"
 
 

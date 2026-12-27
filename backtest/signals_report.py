@@ -363,12 +363,15 @@ def build_message(D, p, meta, acc, done, now, note, picks=None, pred_res=None):
     # 5) المحفظة
     eqh = acc["equity"]
     mret = (eqh[-1][2] / eqh[0][2] - 1) * 100 if len(eqh) >= 2 else None
+    import egxdata
+    iret = egxdata.index_return(eqh[0][0], str(data_date)) if eqh else None
     eq = pa.equity(acc)
     if acc["pos"]:
-        L_ += pa.holding_lines(acc, mkt_ret=mret)
+        L_ += pa.holding_lines(acc, mkt_ret=mret, idx_ret=iret)
     else:
         L_.append(f"💼 الحساب: {pa.money(eq)} جنيه ({(eq / acc['capital'] - 1) * 100:+.2f}% من {pa.money(acc['capital'])}) | "
-                  f"كاش {pa.money(acc['cash'])}" + (f" | السوق {mret:+.1f}%" if mret is not None else ""))
+                  f"كاش {pa.money(acc['cash'])}" + (f" | متوسط كل الأسهم {mret:+.1f}%" if mret is not None else ""))
+        L_.append(pa.market_line("مؤشر EGX30", iret, (eq / acc["capital"] - 1) * 100))
     if p.get("cash_rate"):
         L_.append(f"🏦 الكاش بياخد فايدة {p['cash_rate'] * 100:.0f}% سنويًا (زي صندوق نقدي) | اتجمع لحد دلوقتي "
                   f"{pa.money(acc.get('interest', 0))} جنيه")
@@ -492,6 +495,10 @@ def main():
                 keep = C.index.date != now.date()
                 C, H, L, V, O = (x[keep] for x in (C, H, L, V, O))
             C, H, L, V, O, note = egxdata.extend_panel(C, H, L, V, O, now)
+            try:
+                egxdata.record_index(now)
+            except Exception as e:  # noqa: BLE001
+                print(f"[signals] EGX30 فشل: {str(e)[:150]}")   # الرسالة هتقول "مش متاح" بدل ما توقع
             _f, _m, _n, _noc, lock, liquid, _fl = bt.build_features(C, H, L, V, O, a.min_turnover)
         p, meta = load_params()
         kind = (meta or {}).get("scores") or ("sec" if (meta or {}).get("sector") else "ml")

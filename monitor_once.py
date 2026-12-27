@@ -650,11 +650,23 @@ def paper_portfolio_text():
     k = pa.live_params()[0]
     eqh = acc.get("equity") or []
     mret = (eqh[-1][2] / eqh[0][2] - 1) * 100 if len(eqh) >= 2 else None
+    iret = None
+    try:
+        import egxdata
+        live = None
+        try:
+            live = egxdata.index_snapshot()[1] if prices else None      # أسعار الأسهم لحظية → المؤشر لحظي زيها
+        except Exception as e:
+            print("[محفظة] EGX30 فشل:", e)
+        if eqh and (live or not prices):
+            iret = egxdata.index_return(eqh[0][0], acc.get("last_date"), live)
+    except Exception as e:
+        print("[محفظة] مقارنة EGX30 فشلت:", e)
     summ = pa.summary_lines(acc, prices, mret)
     if acc["pos"]:
-        L = pa.holding_lines(acc, prices, k, mret) + summ[2:]      # الإجمالي جوه المحفظة، وبعده الصفقات المقفولة
+        L = pa.holding_lines(acc, prices, k, mret, idx_ret=iret) + summ[2:]      # الإجمالي جوه المحفظة، وبعده الصفقات المقفولة
     else:
-        L = summ + [""]
+        L = summ + [pa.market_line("مؤشر EGX30", iret, (pa.equity(acc, prices) / acc["capital"] - 1) * 100), ""]
         L.append("📂 مفيش أسهم دلوقتي، الحساب كاش.")
     if acc["orders"]:
         L += ["", "⏳ أوامر مستنية الافتتاح:"]

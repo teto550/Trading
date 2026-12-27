@@ -332,7 +332,7 @@ def summary_lines(acc, prices=None, mkt_ret=None):
     wins = [h for h in closed if h["pnl"] > 0]
     L = [f"💼 الحساب التجريبي (بدأ {acc['start']} بـ {money(acc['capital'])} جنيه):",
          f"   القيمة دلوقتي {money(eq)} جنيه ({pnl / acc['capital'] * 100:+.2f}%) | كاش {money(acc['cash'])} | "
-         f"في الأسهم {money(inv)}" + (f" | السوق في نفس الفترة {mkt_ret:+.2f}%" if mkt_ret is not None else "")]
+         f"في الأسهم {money(inv)}" + (f" | متوسط كل الأسهم في نفس الفترة {mkt_ret:+.2f}%" if mkt_ret is not None else "")]
     if closed:
         tot = sum(h["pnl"] for h in closed)
         L.append(f"   صفقات مقفولة {len(closed)}: كسبانة {len(wins)} | صافي المقفول {'+' if tot >= 0 else '-'}{money(abs(tot))} جنيه")
@@ -416,7 +416,15 @@ def bought_line(ps, today=None):
             + (f" ({_count(s, 'جلسة واحدة', 'جلستين', 'جلسات', 'جلسة')} تداول)" if s else ""))
 
 
-def holding_lines(acc, prices=None, stop_k=None, mkt_ret=None, today=None):
+def market_line(name, ret, ours):
+    """سطر مقارنة المحفظة بمؤشر. ret=None يعني الرقم مش متاح، وبنقول كده بدل ما نخفي المقارنة."""
+    if ret is None:
+        return f"   ⚪ {name}: مش متاح دلوقتي"
+    return (f"   {'📈' if ret >= 0 else '📉'} {name} في نفس الفترة {ret:+.1f}% "
+            + ("(إحنا أحسن)" if ours > ret else "(هو أحسن مننا)"))
+
+
+def holding_lines(acc, prices=None, stop_k=None, mkt_ret=None, today=None, idx_ret=None):
     """المحفظة سهم سهم بشكل واضح: اسم الشركة، اشترينا بكام، السعر دلوقتي، المكسب/الخسارة بالجنيه وبالنسبة، وتاريخ الشراء والمدة.
     بيرجّع list سطور، الأحسن الأول، وفي الآخر إجمالي الأسهم."""
     prices = prices or {}
@@ -467,9 +475,9 @@ def holding_lines(acc, prices=None, stop_k=None, mkt_ret=None, today=None):
     done_pnl = all_pnl - tot                     # اللي اتحقق فعلًا من صفقات اتباعت (بالعمولات)
     if rows and abs(done_pnl) >= 1:
         L.append(f"   منها صفقات اتقفلت قبل كده: {'مكسب +' if done_pnl >= 0 else 'خسارة -'}{money(abs(done_pnl))} جنيه")
+    L.append(market_line("مؤشر EGX30", idx_ret, all_pnl / cap * 100))
     if mkt_ret is not None:
-        L.append(f"   {'📈' if mkt_ret >= 0 else '📉'} السوق في نفس الفترة {mkt_ret:+.1f}%"
-                 + (" (إحنا أحسن من السوق)" if all_pnl / cap * 100 > mkt_ret else " (السوق أحسن مننا)"))
+        L.append(market_line("متوسط كل الأسهم", mkt_ret, all_pnl / cap * 100))
     return L
 
 
