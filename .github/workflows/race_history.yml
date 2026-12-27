@@ -1,9 +1,6 @@
 name: Race History
 on:
   workflow_dispatch:
-  push:
-    branches: ["claude/project-thread-el2ujv"]
-    paths: ["backtest/race.py", ".github/workflows/race_history.yml"]
 concurrency:
   group: race-history
   cancel-in-progress: true

@@ -525,6 +525,15 @@ def main():
             print("\n".join(shd.lines(shadow)))
         except Exception:  # noqa: BLE001
             print("[shadow] وقع:\n" + traceback.format_exc())
+        race_line = ""
+        if a.source == "yfinance":
+            try:                                         # السباق ضد محافظ عشوائية: قياس بس، ومبيأثرش على أي قرار
+                import race
+                race_line = race.line(race.update(C, H, L, V, O, liquid, lock, record=not a.no_record))
+                print(race_line)
+            except Exception:  # noqa: BLE001
+                race_line = "⚠️ السباق ضد المحافظ العشوائية ما اتحدّثش النهاردة، والحساب الأساسي شغال عادي."
+                print("[race] وقع:\n" + traceback.format_exc())
         picks = top_predictions(D, p=p)
         pred_res = update_predictions(D, picks, not a.no_record)
         text, target = build_message(D, p, meta, acc, done, now, note, picks, pred_res)
@@ -532,6 +541,8 @@ def main():
             text += "\n\n" + "\n".join(shd.lines(shadow))
         if shadow is None:
             text += "\n\n⚠️ حساب التجربة (بيع 12%) وقع النهاردة، والحساب الأساسي شغال عادي."
+        if race_line:
+            text += "\n\n" + race_line
         if not a.no_record:
             pa.save(acc)
             write_forecast(D, p, acc, exits, entries, target, picks)

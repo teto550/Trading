@@ -308,8 +308,6 @@ def light(n, gap_bot, gaps, cps, calib):
 
 def daily(a):
     import egxdata
-    cfg, hist = load("config.json"), load("history.json")
-    p = {**sc.DEFAULT, **cfg["params"]}
     now = datetime.now(TZ)
     C, H, L, V, O, liquid, lock = sw.load_data(a)
     if a.source == "yfinance":
@@ -319,7 +317,16 @@ def daily(a):
         C, H, L, V, O, note = egxdata.extend_panel(C, H, L, V, O, now)
         print(note or "")
         _f, _m, _n, _noc, lock, liquid, _fl = bt.build_features(C, H, L, V, O, a.min_turnover)
-    start = Y(a.start or cfg["start"])
+    print(line(update(C, H, L, V, O, liquid, lock, start=a.start)))
+
+
+def update(C, H, L, V, O, liquid, lock, start=None, record=True):
+    """بيحسب السباق من أول يوم لحد آخر جلسة، ويكتب race/live.json والصفحة. signals_report بينادي عليها كل يوم."""
+    import egxdata
+    cfg, hist = load("config.json"), load("history.json")
+    p = {**sc.DEFAULT, **cfg["params"]}
+    now = datetime.now(TZ)
+    start = Y(start or cfg["start"])
     if start not in C.index:
         raise bt.BacktestError(f"جلسة بداية السباق {start.date()} مش في البيانات (آخر جلسة {C.index[-1].date()})")
     D = build(C, H, L, V, O, liquid, lock)
@@ -347,9 +354,10 @@ def daily(a):
     held = [dict(name=str(names[t["i"]]).replace(".CA", ""), since=str(dts[t["et"]].date()), ret=round(t["ret"] * 100, 2)) for t in trades if t.get("open")]
     out = dict(updated=f"{now:%Y-%m-%d %H:%M}", sessions=T - 1, state=state, checkpoint=cp, n_random=len(R), beta=beta,
                closed=sum(not t.get("open") for t in trades), held=held, rows=rows)
-    dump("live.json", out)
-    write_page(cfg, hist, out)
-    print(line(out, cfg))
+    if record:
+        dump("live.json", out)
+        write_page(cfg, hist, out)
+    return out
 
 
 STATE_AR = {"wait": "لسه بدري", "early": "لسه مش محسوم", "green": "ماشي كويس", "red": "علامة وقوف"}
