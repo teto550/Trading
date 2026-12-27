@@ -3094,81 +3094,81 @@
    "target": "2026-12-28",
    "data_date": "2026-12-27",
    "picks": [
-    "EGAS",
     "BTFH",
+    "EGAS",
     "EFIH",
+    "EALR",
     "SWDY",
+    "ETRS",
     "ALCN",
     "PHAR",
-    "EGAL",
-    "ETRS",
-    "ADIB",
-    "MTIE"
+    "WKOL",
+    "EGAL"
    ],
    "labels": {
-    "EGAS": "انتظر",
     "BTFH": "انتظر",
+    "EGAS": "انتظر",
     "EFIH": "انتظر",
+    "EALR": "انتظر",
     "SWDY": "انتظر",
+    "ETRS": "انتظر",
     "ALCN": "انتظر",
     "PHAR": "انتظر",
-    "EGAL": "انتظر",
-    "ETRS": "انتظر",
-    "ADIB": "انتظر",
-    "MTIE": "انتظر"
+    "WKOL": "انتظر",
+    "EGAL": "انتظر"
    },
    "news": {},
    "by_model": {
     "xgb": [
-     "EFIH",
-     "EGAS",
      "BTFH",
+     "EGAS",
+     "EALR",
+     "ALCN",
+     "EFIH",
+     "SWDY",
      "ETRS",
      "PHAR",
      "ADIB",
-     "ALCN",
-     "SWDY",
-     "EGAL",
-     "MTIE"
+     "CSAG"
     ],
     "lgbm": [
-     "EFIH",
-     "EGAS",
      "AJWA",
+     "EFIH",
+     "EALR",
      "BTFH",
+     "EGAS",
      "EGAL",
-     "SWDY",
      "ETRS",
+     "SWDY",
      "ALCN",
-     "MTIE",
-     "MBSC"
+     "PHAR"
     ],
     "cat": [
      "EGAS",
-     "SWDY",
      "BTFH",
-     "PHAR",
-     "ALCN",
-     "ADIB",
-     "AXPH",
      "FWRY",
-     "EGAL",
-     "TMGH"
+     "ADIB",
+     "WKOL",
+     "SWDY",
+     "EFIH",
+     "PHAR",
+     "ETRS",
+     "EALR"
     ],
     "ens": [
-     "EGAS",
      "BTFH",
+     "EGAS",
      "EFIH",
+     "EALR",
      "SWDY",
+     "ETRS",
      "ALCN",
      "PHAR",
-     "EGAL",
-     "ETRS",
-     "ADIB",
-     "MTIE"
+     "WKOL",
+     "EGAL"
     ]
    },
-   "made": "2026-12-27 15:29"
+   "made": "2026-12-27 23:09"
   }
  ]
 }

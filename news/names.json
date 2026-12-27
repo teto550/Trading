@@ -16,11 +16,11 @@
   "en": "Arabia Cotton Ginning Company"
  },
  "ADCI": {
-  "ar": "مباشر",
+  "ar": "العربية للأدوية",
   "en": "The Arab Drug Company"
  },
  "ADIB": {
-  "ar": "سعر سهم مصرف أبو ظبي الإسلامي",
+  "ar": "مصرف أبو ظبي الإسلامي",
   "en": "Abu Dhabi Islamic Bank - Egypt - S.A.E"
  },
  "ADPC": {
@@ -28,15 +28,15 @@
   "en": "The Arab Dairy Products Co."
  },
  "AFDI": {
-  "ar": null,
+  "ar": "الأهلي للتنمية والاستثمار",
   "en": "Al Ahly for Development & Investment"
  },
  "AFMC": {
-  "ar": null,
+  "ar": "مطاحن الإسكندرية",
   "en": "Alexandria Flour Mills"
  },
  "AIFI": {
-  "ar": "مباشر",
+  "ar": null,
   "en": "Atlas for Investment & Food Industries SAE"
  },
  "AJWA": {
@@ -52,7 +52,7 @@
   "en": "Arab Aluminum Company (S.A.E)"
  },
  "AMER": {
-  "ar": null,
+  "ar": "عامر جروب",
   "en": "Amer Group Holding Company S.A.E."
  },
  "AMES": {
@@ -60,7 +60,7 @@
   "en": "Alexandria New Medical Center"
  },
  "AMIA": {
-  "ar": "سعر سهم الملتقى العربي للاستثمارات",
+  "ar": "الملتقى العربي للاستثمارات",
   "en": "Arab Moltaqa Investments Company"
  },
  "AMOC": {
@@ -80,7 +80,7 @@
   "en": "Arab Developers Holding"
  },
  "ARCC": {
-  "ar": null,
+  "ar": "العربية للأسمنت",
   "en": "Arabian Cement Company S.A.E."
  },
  "AREH": {
@@ -88,7 +88,7 @@
   "en": "Real Estate Egyptian Consortium S.A.E"
  },
  "ASCM": {
-  "ar": null,
+  "ar": "أسيك للتعدين",
   "en": "ASEC Company for Mining ASCOM, S.A.E"
  },
  "ASPI": {
@@ -100,11 +100,11 @@
   "en": "Al Tawfeek Leasing Company"
  },
  "ATQA": {
-  "ar": "سعر سهم مصر الوطنية للصلب ش م م",
+  "ar": "مصر الوطنية للصلب",
   "en": "Misr National Steel - Ataqa"
  },
  "AXPH": {
-  "ar": "مباشر",
+  "ar": "الإسكندرية للأدوية",
   "en": "Alexandria Co. For Pharmaceuticals & Chemical Industries"
  },
  "BIDI": {
@@ -116,15 +116,15 @@
   "en": "El-Barbary Investment Group"
  },
  "BINV": {
-  "ar": "مباشر",
+  "ar": "بي إنفستمنتس القابضة",
   "en": "B Investments Holding S.A.E."
  },
  "BIOC": {
-  "ar": null,
+  "ar": "جلاكسو سميثكلاين",
   "en": "GlaxoSmithKline S.A.E"
  },
  "BTFH": {
-  "ar": "سعر سهم بلتون القابضة",
+  "ar": "بلتون القابضة",
   "en": "Beltone Holding S.A.E"
  },
  "CAED": {
@@ -132,15 +132,15 @@
   "en": "Cairo Educational Services SAE"
  },
  "CANA": {
-  "ar": "سعر سهم بنك قناة السويس",
+  "ar": "بنك قناة السويس",
   "en": "Suez Canal Bank (S.A.E)"
  },
  "CCAP": {
-  "ar": null,
+  "ar": "القلعة للاستشارات المالية",
   "en": "QALA For Financial Investments"
  },
  "CCRS": {
-  "ar": "مباشر",
+  "ar": "الخليجية الكندية للاستثمار العقاري",
   "en": "Gulf Canadian Company for Arab Real Estate Investment"
  },
  "CEFM": {
@@ -148,7 +148,7 @@
   "en": "Middle Egypt Flour Mills"
  },
  "CERA": {
-  "ar": "مباشر",
+  "ar": "العربية للخزف",
   "en": "The Arab Ceramic Co."
  },
  "CFGH": {
@@ -156,7 +156,7 @@
   "en": "Concrete Fashion Group For Commercial and Industrial investments S.A.E"
  },
  "CICH": {
-  "ar": null,
+  "ar": "سي آي كابيتال القابضة",
   "en": "CI Capital Holding For Financial Investments (S.A.E)"
  },
  "CIEB": {
@@ -164,15 +164,15 @@
   "en": "Credit Agricole - Egypt Bank (S.A.E.)"
  },
  "CIRA": {
-  "ar": "مباشر",
+  "ar": "القاهرة للاستثمار والتنمية العقارية",
   "en": "Cairo For Investment And Real Estate Developments-CIRA Education"
  },
  "CLHO": {
-  "ar": null,
+  "ar": "مستشفى كليوباترا",
   "en": "Cleopatra Hospitals Group S.A.E."
  },
  "CNFN": {
-  "ar": null,
+  "ar": "كونتكت المالية القابضة",
   "en": "Contact Financial Holding S.A.E."
  },
  "COMI": {
@@ -196,11 +196,11 @@
   "en": "Canal Shipping Agencies Company"
  },
  "DAPH": {
-  "ar": null,
+  "ar": "التعمير والاستشارات الهندسية",
   "en": "Development & Engineering Consultants"
  },
  "DCCC": {
-  "ar": null,
+  "ar": "دمياط لتداول الحاويات",
   "en": "Damietta Container & Cargo Handling Co."
  },
  "DEIN": {
@@ -208,11 +208,11 @@
   "en": "Delta Insurance Company"
  },
  "DOMT": {
-  "ar": null,
+  "ar": "العربية للصناعات الغذائية",
   "en": "Arabian Food Industries Company (DOMTY) - S.A.E"
  },
  "DSCW": {
-  "ar": "مباشر",
+  "ar": "دايس للملابس الجاهزة",
   "en": "Dice For Ready-Made Garments (SAE)"
  },
  "DTPP": {
@@ -220,11 +220,11 @@
   "en": "Delta Co. For Printing & Packaging S.A.E"
  },
  "EALR": {
-  "ar": "مباشر",
+  "ar": "العربية لاستصلاح الأراضي",
   "en": "Arab Company For Land Reclamation"
  },
  "EASB": {
-  "ar": "مباشر",
+  "ar": null,
   "en": "Egyptian Arabian Company (Themar) for securities Brokerage EAC"
  },
  "EAST": {
@@ -248,19 +248,19 @@
   "en": "Arab Engineering Industries"
  },
  "EFIC": {
-  "ar": "المالية والصناعية المصرية ش م م",
+  "ar": "المالية والصناعية المصرية",
   "en": "Egyptian Financial and Industrial SAE"
  },
  "EFID": {
-  "ar": "ايديتا للصناعات الغذائية ش م م",
+  "ar": "ايديتا للصناعات الغذائية",
   "en": "Edita Food Industries Company (S.A.E)"
  },
  "EFIH": {
-  "ar": "مباشر",
+  "ar": "إي فاينانس",
   "en": "e-finance for Digital and Financial Investments S.A.E."
  },
  "EGAL": {
-  "ar": "مباشر",
+  "ar": "مصر للألومنيوم",
   "en": "Egypt Aluminum"
  },
  "EGAS": {
@@ -284,11 +284,11 @@
   "en": "The Egyptian Satellite Company Nilesat"
  },
  "EGTS": {
-  "ar": null,
+  "ar": "المصرية للمنتجعات السياحية",
   "en": "Egyptian Resorts Company (S.A.E)"
  },
  "EHDR": {
-  "ar": "المصريين للاسكان والتنمية والتعمير ش م م",
+  "ar": "المصريين للاسكان والتنمية والتعمير",
   "en": "Egyptians for Housing & Development Co."
  },
  "ELEC": {
@@ -296,7 +296,7 @@
   "en": "Electro Cable Egypt"
  },
  "ELKA": {
-  "ar": null,
+  "ar": "القاهرة للإسكان والتعمير",
   "en": "Cairo for Housing and Development Company (S.A.E)"
  },
  "ELNA": {
@@ -316,7 +316,7 @@
   "en": "Emaar Misr for Development Company (S.A.E.)"
  },
  "ENGC": {
-  "ar": null,
+  "ar": "الصناعات الهندسية المعمارية",
   "en": "Industrial Engineering Company for Construction and Development (ICON) (S.A.E.)"
  },
  "EOSB": {
@@ -332,7 +332,7 @@
   "en": "El Ahram Co. For Printing And Packaging SAE"
  },
  "ETEL": {
-  "ar": "مباشر",
+  "ar": "المصرية للاتصالات",
   "en": "Telecom Egypt Company"
  },
  "ETRS": {
@@ -340,7 +340,7 @@
   "en": "Egyptian Transport & Commercial Services Co. -EGYTRANS NOSCO"
  },
  "EXPA": {
-  "ar": "مباشر",
+  "ar": "البنك المصري لتنمية الصادرات",
   "en": "Export Development Bank of Egypt (S.A.E.)"
  },
  "FAIT": {
@@ -348,7 +348,7 @@
   "en": "Faisal Islamic Bank of Egypt"
  },
  "FAITA": {
-  "ar": null,
+  "ar": "بنك فيصل الإسلامي",
   "en": "Faisal Islamic Bank of Egypt"
  },
  "FERC": {
@@ -368,11 +368,11 @@
   "en": "Fitness Prime"
  },
  "FWRY": {
-  "ar": "مباشر",
+  "ar": "فوري",
   "en": "Fawry for Banking Technology and Electronic Payments S.A.E."
  },
  "GBCO": {
-  "ar": "مباشر",
+  "ar": "جي بي كوربوريشن",
   "en": "GB Corp"
  },
  "GDWA": {
@@ -380,7 +380,7 @@
   "en": "Gadwa for Industrial Development"
  },
  "GGCC": {
-  "ar": "مباشر",
+  "ar": null,
   "en": "Giza General - Contracting and Real Estate Investment S.A.E"
  },
  "GIHD": {
@@ -408,11 +408,11 @@
   "en": "Golden Textiles & Clothes Wool"
  },
  "HDBK": {
-  "ar": null,
+  "ar": "بنك التعمير والإسكان",
   "en": "Housing and Development Bank- Egypt (S.A.E)"
  },
  "HELI": {
-  "ar": "مباشر",
+  "ar": "مصر الجديدة للإسكان والتعمير",
   "en": "Heliopolis Co. for Housing & Development"
  },
  "HRHO": {
@@ -440,7 +440,7 @@
   "en": "Ismailia Development and Real Estate Co"
  },
  "IFAP": {
-  "ar": "سعر سهم الدولية للمحاصيل الزراعية",
+  "ar": "الدولية للمحاصيل الزراعية",
   "en": "International Company for Agricultural Crops"
  },
  "INEG": {
@@ -452,7 +452,7 @@
   "en": "Ismailia National Co. for Food Industries"
  },
  "IRON": {
-  "ar": null,
+  "ar": "الحديد والصلب المصرية",
   "en": "Egyptian Iron and Steel Company"
  },
  "ISMA": {
@@ -460,7 +460,7 @@
   "en": "Ismailia / Misr Poultry Company S.A.E"
  },
  "ISMQ": {
-  "ar": "سعر سهم الحديد والصلب للمناجم والمحاجر",
+  "ar": "الحديد والصلب للمناجم والمحاجر",
   "en": "Iron & Steel for Mines & Quarries"
  },
  "ISPH": {
@@ -468,11 +468,11 @@
   "en": "Ibnsina Pharma"
  },
  "JUFO": {
-  "ar": "سعر سهم جهينة للصناعات الغذائية ش م م",
+  "ar": "جهينة للصناعات الغذائية",
   "en": "Juhayna Food Industries S.A.E."
  },
  "KABO": {
-  "ar": null,
+  "ar": "النصر للملابس والمنسوجات",
   "en": "El-Nasr Clothing & Textiles Co. (KABO)"
  },
  "KWIN": {
@@ -480,11 +480,11 @@
   "en": "El Kahera El Watania Investment"
  },
  "KZPC": {
-  "ar": "سعر سهم كفر الزيات للمبيدات والكيماويات",
+  "ar": "كفر الزيات للمبيدات والكيماويات",
   "en": "Kafr El Zayat For Pesticides & Chemicals Co.(S.A.E)"
  },
  "LCSW": {
-  "ar": null,
+  "ar": "ليسيكو مصر",
   "en": "Lecico Egypt (S.A.E.)"
  },
  "LUTS": {
@@ -496,7 +496,7 @@
   "en": "Marseille Almasreia Alkhalegeya For Holding Investment SAE"
  },
  "MASR": {
-  "ar": "مباشر",
+  "ar": "مدينة مصر للإسكان والتعمير",
   "en": "Madinet Masr For Housing and Development"
  },
  "MBEG": {
@@ -504,15 +504,15 @@
   "en": "M.B Engineering"
  },
  "MBSC": {
-  "ar": "مباشر",
+  "ar": "مصر بني سويف للأسمنت",
   "en": "Misr Beni Suef Cement Co. S.A.E"
  },
  "MCQE": {
-  "ar": "سعر سهم مصر للأسمنت",
+  "ar": "مصر للأسمنت",
   "en": "Misr Cement (Qena) Company (S.A.E)"
  },
  "MCRO": {
-  "ar": null,
+  "ar": "ماكرو جروب للأدوية",
   "en": "Macro Group Pharmaceuticals (Macro Capital) S.A.E"
  },
  "MEGM": {
@@ -520,11 +520,11 @@
   "en": "Middle East Glass Manufacturing Company S.A.E."
  },
  "MENA": {
-  "ar": "مباشر",
+  "ar": null,
   "en": "Mena for Touristic & Real Estate Investment"
  },
  "MEPA": {
-  "ar": "العبوات الطبية ش م م",
+  "ar": "العبوات الطبية",
   "en": "Medical Packaging Company"
  },
  "MFPC": {
@@ -532,15 +532,15 @@
   "en": "Misr Fertilizer Production Company"
  },
  "MFSC": {
-  "ar": null,
+  "ar": "مصر للأسواق الحرة",
   "en": "Egypt Free Shops Co."
  },
  "MHOT": {
-  "ar": null,
+  "ar": "مصر للفنادق",
   "en": "Misr Hotels Company"
  },
  "MICH": {
-  "ar": null,
+  "ar": "مصر للصناعات الكيماوية",
   "en": "Misr Chemical Industries Co."
  },
  "MILS": {
@@ -548,7 +548,7 @@
   "en": "North Cairo Flour Mills"
  },
  "MIPH": {
-  "ar": null,
+  "ar": "مينافارم للأدوية",
   "en": "MINAPHARM Pharmaceuticals"
  },
  "MISR": {
@@ -564,15 +564,15 @@
   "en": "Marsa Marsa Alam For Tourism Development SAE"
  },
  "MOED": {
-  "ar": "المصرية لنظم التعليم الحديثة ش م م",
+  "ar": "المصرية لنظم التعليم الحديثة",
   "en": "The Egyptian Modern Education Systems, S.A.E."
  },
  "MOIL": {
-  "ar": null,
+  "ar": "ماريديف للخدمات البترولية",
   "en": "Maridive and Oil Services S.A.E."
  },
  "MOIN": {
-  "ar": "سعر سهم المهندس للتأمين",
+  "ar": "المهندس للتأمين",
   "en": "Mohandes Insurance Company"
  },
  "MOSC": {
@@ -584,19 +584,19 @@
   "en": "Memphis Pharmaceuticals & Chemical Industries"
  },
  "MPCO": {
-  "ar": null,
+  "ar": "المنصورة للدواجن",
   "en": "Mansoura Poultry co.S.A.E"
  },
  "MPRC": {
-  "ar": "مباشر",
+  "ar": "مدينة الإنتاج الإعلامي",
   "en": "Egyptian Media Production City"
  },
  "MTIE": {
-  "ar": "مباشر",
+  "ar": "إم إم جروب للصناعة والتجارة",
   "en": "MM Group for Industry and International Trade S.A.E."
  },
  "NAHO": {
-  "ar": null,
+  "ar": "نعيم القابضة",
   "en": "Naeem Holding Company For Investments (S.A.E - Free Zone)"
  },
  "NCCW": {
@@ -612,15 +612,15 @@
   "en": "Northern Upper Egypt For Development & Agricultural Production Co."
  },
  "NHPS": {
-  "ar": "سعر سهم الوطنية للاسكان للنقابات المهنية",
+  "ar": "الوطنية للاسكان للنقابات المهنية",
   "en": "National Company for Housing Professional Syndicates SAE"
  },
  "NINH": {
-  "ar": "مباشر",
+  "ar": null,
   "en": "Nozha International Hospital"
  },
  "NIPH": {
-  "ar": null,
+  "ar": "النيل للأدوية",
   "en": "Nile Pharmaceuticals and Chemical Industries Company"
  },
  "OBRI": {
@@ -628,7 +628,7 @@
   "en": "El-Ebour Co. for Real Estate Investment S.A.E."
  },
  "OCDI": {
-  "ar": null,
+  "ar": "سوديك",
   "en": "Sixth of October for Development and Investment Company \"SODIC\" (S.A.E.)"
  },
  "OCPH": {
@@ -640,43 +640,43 @@
   "en": "ODIN Investments (S.A.E)"
  },
  "OFH": {
-  "ar": "سعر سهم أو بي المالية القابضة ش.م.م",
+  "ar": "أو بي المالية القابضة",
   "en": "O B Financial Holding S.A.E"
  },
  "OIH": {
-  "ar": null,
+  "ar": "أوراسكوم للاستثمار القابضة",
   "en": "Orascom Investment Holding S.A.E."
  },
  "OLFI": {
-  "ar": "مباشر",
+  "ar": "عبور لاند للصناعات الغذائية",
   "en": "Obour Land for Food Industries S.A.E."
  },
  "ORAS": {
-  "ar": null,
+  "ar": "أوراسكوم كونستراكشون",
   "en": "Orascom Construction PLC"
  },
  "ORHD": {
-  "ar": null,
+  "ar": "أوراسكوم للتنمية مصر",
   "en": "Orascom Development Egypt S.A.E."
  },
  "ORWE": {
-  "ar": "مباشر",
+  "ar": "السجاد الشرقي",
   "en": "Oriental Weavers Carpets Company (S.A.E)"
  },
  "PHAR": {
-  "ar": "سعر سهم ايبيكو",
+  "ar": "ايبيكو",
   "en": "Egyptian International Pharmaceutical Industries Company"
  },
  "PHDC": {
-  "ar": null,
+  "ar": "بالم هيلز للتعمير",
   "en": "Palm Hills Developments S.A.E."
  },
  "PHTV": {
-  "ar": null,
+  "ar": "بيراميزا للفنادق",
   "en": "Pyramisa Hotels & Resorts"
  },
  "POUL": {
-  "ar": "مباشر",
+  "ar": "القاهرة للدواجن",
   "en": "Cairo Poultry Company S.A.E."
  },
  "PRCL": {
@@ -684,7 +684,7 @@
   "en": "The General Company for Ceramic and Porcelain Products"
  },
  "PRDC": {
-  "ar": null,
+  "ar": "بايونيرز بروبرتيز",
   "en": "Pioneers Properties For Urban Development - PRE Group"
  },
  "PRMH": {
@@ -692,7 +692,7 @@
   "en": "Prime Holding S.A.E"
  },
  "RACC": {
-  "ar": null,
+  "ar": "راية لخدمات مراكز الاتصالات",
   "en": "Raya Customer Experience"
  },
  "RAKT": {
@@ -700,7 +700,7 @@
   "en": "Rakta Paper Manufacturing Company"
  },
  "RAYA": {
-  "ar": null,
+  "ar": "راية القابضة",
   "en": "Raya Holding Company for Financial Investments (S.A.E)"
  },
  "RKAZ": {
@@ -708,7 +708,7 @@
   "en": "REKAZ Financial Holding"
  },
  "RMDA": {
-  "ar": null,
+  "ar": "راميدا للأدوية",
   "en": "Tenth of Ramadan for Pharmaceutical Industries and Diagnostic Reagents (Rameda) (S.A.E)"
  },
  "ROTO": {
@@ -728,15 +728,15 @@
   "en": "Rubex International for Plastic and Acrylic Manufacturing"
  },
  "SAIB": {
-  "ar": null,
+  "ar": "بنك الشركة المصرفية العربية الدولية",
   "en": "Société Arabe Internationale de Banque S.A.E"
  },
  "SAUD": {
-  "ar": "مباشر",
+  "ar": "بنك البركة مصر",
   "en": "alBaraka Bank Egypt S.A.E."
  },
  "SCEM": {
-  "ar": "مباشر",
+  "ar": "سيناء للأسمنت",
   "en": "Sinai Cement Co. (S.A.E)"
  },
  "SCFM": {
@@ -780,27 +780,27 @@
   "en": "Alexandria Spinning & Weaving Co."
  },
  "SPMD": {
-  "ar": "سعر سهم شركة سبيد ميديكال",
+  "ar": "سبيد ميديكال",
   "en": "Speed Medical Co"
  },
  "SUGR": {
-  "ar": "مباشر",
+  "ar": "الدلتا للسكر",
   "en": "Delta Sugar Company"
  },
  "SVCE": {
-  "ar": null,
+  "ar": "جنوب الوادي للأسمنت",
   "en": "South Valley Cement Company"
  },
  "SWDY": {
-  "ar": "السويدي اليكتريك ش م م",
+  "ar": "السويدي اليكتريك",
   "en": "El Sewedy Electric Company"
  },
  "TALM": {
-  "ar": "سعر سهم تعليم لخدمات الإدارة",
+  "ar": "تعليم لخدمات الإدارة",
   "en": "Taaleem Management Services Company S.A.E."
  },
  "TMGH": {
-  "ar": "مباشر",
+  "ar": "طلعت مصطفى القابضة",
   "en": "Talaat Moustafa Group Holding"
  },
  "TRTO": {
