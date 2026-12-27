@@ -1,0 +1,29 @@
+{
+ "_شرح": "إعداد السباق متثبت من 27/12/2026. تغيير أي رقم هنا = سباق جديد من الأول.",
+ "start": "2026-12-27",
+ "scores": "lowvol",
+ "n_random": 500,
+ "checkpoints": [
+  20,
+  40,
+  60,
+  120
+ ],
+ "params": {
+  "q_in": 0.9,
+  "q_out": 0.3,
+  "max_pos": 8,
+  "trail_k": 5.0,
+  "max_hold": 60,
+  "min_hold": 5,
+  "regime": 100,
+  "trend50": true,
+  "exit_on_regime": false,
+  "cost": 0.0015,
+  "size": "eq",
+  "real_cost": true,
+  "def_mode": true,
+  "def_q": 0.97,
+  "def_pos": 4
+ }
+}
