@@ -130,3 +130,24 @@ def test_holding_lines_clear():
     assert "المحفظة كلها (أسهم + كاش 75,000): بدأت بـ 100,000 ← دلوقتي 100,012 جنيه" in txt
     assert "السوق في نفس الفترة -4.1% (إحنا أحسن من السوق)" in txt
     assert pa.company_name("ZZZZ") == "ZZZZ"
+
+
+def test_bought_date_and_duration():
+    import datetime as dt
+    D = dt.date
+    assert pa.held_text(D(2026, 12, 27), D(2026, 12, 27)) == "النهاردة"
+    assert pa.held_text(D(2026, 12, 26), D(2026, 12, 27)) == "يوم واحد"
+    assert pa.held_text(D(2026, 12, 21), D(2026, 12, 27)) == "6 أيام"
+    assert pa.held_text(D(2026, 11, 29), D(2026, 12, 27)) == "28 يوم"
+    assert pa.held_text(D(2026, 11, 29), D(2026, 12, 29)) == "شهر"
+    assert pa.held_text(D(2026, 11, 29), D(2027, 1, 3)) == "شهر و5 أيام"
+    assert pa.held_text(D(2027, 1, 31), D(2027, 3, 1)) == "شهر ويوم"
+    assert pa.held_text(D(2026, 1, 5), D(2027, 3, 9)) == "سنة وشهرين"
+    acc = {"fee": 0.002, "capital": 1000.0, "cash": 0.0, "pos": {
+        "SNFC": {"shares": 10, "entry_px": 10, "cost": 100, "last_px": 11, "peak_px": 11, "atr": 0.02,
+                 "entry_date": "2026-11-29", "days": 20}}}
+    txt = "\n".join(pa.holding_lines(acc, today=D(2026, 12, 27)))
+    assert "📅 اشتريناه يوم الأحد 29 نوفمبر 2026" in txt, txt
+    assert "⏳ عدّى عليه 28 يوم (20 جلسة تداول)" in txt, txt
+    acc["pos"]["SNFC"].update(entry_date="2026-12-27", days=0)
+    assert "📅 اشتريناه النهاردة (الأحد 27 ديسمبر 2026)" in "\n".join(pa.holding_lines(acc, today=D(2026, 12, 27)))
