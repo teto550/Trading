@@ -20,6 +20,7 @@ import requests
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BARS_FILE = os.path.join(HERE, "data", "tv_bars.json")
+INDEX_FILE = os.path.join(HERE, "data", "egx30.json")     # {تاريخ: قفلة EGX30}
 URL = "https://scanner.tradingview.com/egypt/scan"
 COLS = ["name", "open", "high", "low", "close", "volume", "close[1]", "time", "change", "Value.Traded", "description"]
 TZ = ZoneInfo("Africa/Cairo")
@@ -71,6 +72,52 @@ def price(ticker):
 def session_closed(now=None):
     now = now or datetime.now(TZ)
     return now.weekday() not in (6, 0, 1, 2, 3) or (now.hour, now.minute) >= (15, 0) or now.hour < 10
+
+
+# ============================================================
+# مؤشر EGX30 (للمقارنة بالمحفظة)
+# ============================================================
+def index_snapshot():
+    """(تاريخ آخر جلسة, قيمة EGX30) من TradingView."""
+    r = requests.post(URL, json={"symbols": {"tickers": ["EGX:EGX30"]}, "columns": ["close", "time"]},
+                      headers={"User-Agent": "Mozilla/5.0"}, timeout=20)
+    r.raise_for_status()
+    rows = r.json().get("data") or []
+    if not rows:
+        raise ValueError("TradingView مرجّعش EGX30")
+    close, ts = rows[0]["d"]
+    if not close or close <= 0 or not ts:
+        raise ValueError("قيمة EGX30 ناقصة")
+    return datetime.fromtimestamp(ts, timezone.utc).astimezone(TZ).strftime("%Y-%m-%d"), float(close)
+
+
+def load_index():
+    try:
+        with open(INDEX_FILE, encoding="utf-8") as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return {}
+
+
+def record_index(now=None):
+    """بيحفظ قفلة EGX30 لآخر جلسة مقفولة. بيرجّع تاريخها أو None لو الجلسة لسه شغالة."""
+    now = now or datetime.now(TZ)
+    day, close = index_snapshot()
+    if day == now.strftime("%Y-%m-%d") and not session_closed(now):
+        return None
+    hist = load_index()
+    hist[day] = round(close, 2)
+    with open(INDEX_FILE, "w", encoding="utf-8") as fh:
+        json.dump(dict(sorted(hist.items())), fh, indent=1)
+    return day
+
+
+def index_return(start, end, live=None):
+    """تغير EGX30 بالنسبة المئوية من قفلة start لقفلة end (أو للقيمة اللحظية live). None لو أي طرف ناقص:
+    منقارنش بيوم تاني عشان الرقم ميبقاش مضلل."""
+    hist = load_index()
+    a, b = hist.get(start), live or hist.get(end)
+    return (b / a - 1) * 100 if a and b else None
 
 
 # ============================================================
