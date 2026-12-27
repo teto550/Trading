@@ -1,0 +1,22 @@
+{
+ "updated": "2026-12-27 21:14",
+ "sessions": 0,
+ "state": "wait",
+ "checkpoint": null,
+ "n_random": 500,
+ "beta": -0.20913766095958017,
+ "closed": 0,
+ "held": [],
+ "rows": [
+  {
+   "d": "2026-12-27",
+   "bot": 0.0,
+   "med": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "beat": 50.0,
+   "gap": 0.0,
+   "egx30": 0.0
+  }
+ ]
+}

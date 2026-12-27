@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سباق بوت البورصة</title>
+<meta name="claude:search" content="Arabic dashboard that races an Egyptian stock market paper-trading bot against 500 random portfolios that follow the same rules. Shows the daily line chart, the checkpoints, and a historical exam by period and market.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111418,#f1f3f6);--mut:light-dark(#59616c,#a3acb8);--line:light-dark(#dfe3e8,#2b323c);--blue:light-dark(#0a5cff,#5b93ff);--band:light-dark(#d9dde3,#2d3540);--soft:light-dark(#f3f5f8,#171c24)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Cairo,Tahoma,sans-serif;overflow-x:clip}
+main{max-width:1000px;margin:auto;padding:32px 18px 56px}
+h1{font-size:clamp(28px,6vw,46px);line-height:1.25;margin:0 0 8px;font-weight:800;text-wrap:balance}
+h2{font-size:24px;line-height:1.35;margin:48px 0 6px;font-weight:800}
+p{margin:0 0 12px;max-width:68ch}.mut{color:var(--mut);font-size:14px}
+.nums{display:flex;flex-wrap:wrap;gap:12px 40px;margin:20px 0}
+.nums b{display:block;font-size:34px;line-height:1.2;font-weight:800}.nums span{color:var(--mut);font-size:14px}
+bdi{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+#chart{position:relative;direction:ltr}#chart svg{display:block;width:100%;height:320px;touch-action:pan-y}
+#tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--bg);padding:6px 10px;border-radius:6px;font-size:13px;direction:rtl;white-space:nowrap}
+.empty{direction:rtl;background:var(--soft);padding:36px 20px;text-align:center}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;margin-top:6px}.key i{display:inline-block;width:18px;height:4px;margin-inline-end:6px;vertical-align:middle}
+.row{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 52px;gap:12px;align-items:center;margin:10px 0}
+.bar{position:relative;height:16px;background:var(--band)}.bar i{position:absolute;inset-block:0;inset-inline-start:0;background:var(--blue);border-start-end-radius:4px;border-end-end-radius:4px}
+.bar u{position:absolute;inset-block:-4px;inset-inline-start:50%;width:2px;background:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:start;padding:9px 6px;border-bottom:1px solid var(--line)}th{font-weight:600;color:var(--mut);font-size:13px}
+.scroll{overflow-x:auto}details{margin-top:14px}summary{cursor:pointer;min-height:44px;padding-top:8px}
+@media(max-width:600px){table{font-size:13px}.row{grid-template-columns:minmax(0,104px) minmax(0,1fr) 46px;font-size:14px}}
+</style></head><body><main>
+<h1 id="title"></h1><p id="sub"></p><div class="nums" id="nums"></div>
+<div id="chart"></div>
+<div class="key"><span><i style="background:var(--blue)"></i>البوت</span><span><i style="background:var(--mut)"></i>المحفظة العشوائية في النص</span><span><i style="background:var(--band);height:12px"></i>80% من المحافظ العشوائية</span></div>
+<details><summary>جدول كل الجلسات</summary><div class="scroll"><table id="days"></table></div></details>
+<p class="mut" id="held"></p>
+
+<h2>المحطات</h2>
+<p>الحكم بيتاخد عند المحطات دي بس. لو بصينا كل يوم هنلاقي نتايج حلوة ووحشة بالصدفة.</p>
+<div class="scroll"><table id="cps"></table></div>
+<p class="mut">الأرقام من <bdi id="st"></bdi> بداية تاريخية للبوت في البورصة المصرية قبل 2022، قصاد 100 محفظة عشوائية. الأحمر معناه أسوأ من 95% من بدايات البوت القديمة، والأخضر أحسن من 90% من العشوائي، بعد شيل تأثير طلوع ونزول السوق.</p>
+
+<h2 id="et"></h2>
+<p>البوت غلب كام في المية من المحافظ العشوائية اللي بتمشي بنفس القواعد والعمولة. الخط هو النص، يعني حظ.</p>
+<div id="exam"></div>
+<details open><summary>العائد السنوي بالأرقام</summary><div class="scroll"><table id="et2"></table></div></details>
+<p class="mut" id="note"></p>
+</main>
+<script>{
+const {cfg,hist,live}=/*DATA*/null,$=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const pc=(x,d=1)=>x==null?'مش متاح':`<bdi>${x>0?'+':''}${(+x).toFixed(d)}%</bdi>`,n=live.sessions,r=live.rows.at(-1),next=cfg.checkpoints.find(c=>c>n);
+const word={wait:n?`البوت سابق ${r.beat.toFixed(0)}% من المحافظ العشوائية، ولسه بدري على الحكم`:'السباق بدأ، وأول تنفيذ في الجلسة الجاية',early:'لسه مش محسوم',green:'البوت ماشي أحسن من الحظ',red:'علامة وقوف: البوت أضعف من تاريخه'};
+$('title').textContent=word[live.state];
+$('sub').innerHTML=`محفظة جديدة بدأت من الصفر يوم <bdi>${esc(cfg.start)}</bdi> قصاد ${live.n_random} محفظة بتختار أسهمها عشوائي بنفس القواعد والعمولة. آخر جلسة <bdi>${esc(r.d)}</bdi>.`;
+$('nums').innerHTML=[[pc(r.bot),'البوت'],[pc(r.med),'العشوائي في النص'],[pc(r.egx30),'مؤشر EGX30'],[`<bdi>${n}</bdi>`,next?`جلسة، والمحطة الجاية عند ${next}`:'جلسة، والمحطات خلصت']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+$('days').innerHTML='<tr><th>اليوم<th>البوت<th>العشوائي<th>EGX30<th>أحسن من</tr>'+live.rows.toReversed().map(x=>`<tr><td><bdi>${esc(x.d)}</bdi><td>${pc(x.bot)}<td>${pc(x.med)}<td>${pc(x.egx30)}<td><bdi>${x.beat.toFixed(0)}%</bdi></tr>`).join('');
+$('held').innerHTML=live.held.length?'الأسهم في محفظة السباق دلوقتي: '+live.held.map(h=>`<bdi>${esc(h.name)}</bdi> (${pc(h.ret)})`).join('، '):'محفظة السباق لسه مفيهاش أسهم.';
+$('cps').innerHTML='<tr><th>بعد<th>الحد الأحمر<th>بوت كويس بيطلع أخضر<th>حظ بيطلع أخضر</tr>'+cfg.checkpoints.map(c=>{const k=hist.calib[c];return`<tr><td>${c} جلسة${c<=n?' (عدّت)':''}<td>${pc(k.red)}<td><bdi>${k.bot_green.toFixed(0)}%</bdi><td>حوالي <bdi>10%</bdi></tr>`}).join('');
+$('st').textContent=hist.calib[cfg.checkpoints[0]].starts;
+const E=hist.egypt,ex=[['مصر قبل 2012',E.before],['مصر 2012-2021 *',E.dev],['مصر من 2022 *',E.test],...Object.values(hist.markets).map(m=>[m.name=='الإمارات'?'الإمارات (دبي)':m.name,m.all])].filter(x=>x[1]);
+$('et').textContent={pass:'الامتحان التاريخي: عدّى',half:'الامتحان التاريخي: نص دليل',fail:'الامتحان التاريخي: سقط'}[hist.verdict];
+$('exam').innerHTML=ex.map(([a,x])=>`<div class="row"><span>${esc(a)}</span><div class="bar"><i style="width:${x.beat}%"></i><u></u></div><bdi>${x.beat.toFixed(0)}%</bdi></div>`).join('');
+$('et2').innerHTML='<tr><th>الاختبار<th>البوت<th>العشوائي<th>متوسط السوق<th>أقصى هبوط للبوت</tr>'+ex.map(([a,x])=>`<tr><td>${esc(a)}<td>${pc(x.bot)}<td>${pc(x.rnd)}<td>${pc(x.mkt)}<td>${pc(x.mdd,0)}</tr>`).join('');
+$('note').innerHTML=`* الإعدادات اتختارت والنتايج اتشافت على السنين دي، فمش دليل. شرط مصر قبل 2012: ${hist.a_ok?'اتحقق':'ما اتحققش'}. شرط الأسواق التانية: ${hist.b_ok?'اتحقق':'ما اتحققش'} (غلب النص في ${hist.wins} من ${Object.values(hist.markets).filter(m=>m.all).length}، واحتمال الصدفة ${(hist.combined_p*100).toFixed(1)}% والمطلوب أقل من 5%). متوسط السوق محسوب من غير عمولة. الشركات المشطوبة مش في البيانات.`;
+const box=$('chart');
+if(n<2)box.innerHTML='<div class="empty">الرسم هيبدأ يظهر بعد أول جلستين.</div>';
+else{const draw=()=>{const W=box.clientWidth,H=320,L=46,R=14,T=14,B=28,D=live.rows,v=D.flatMap(d=>[d.bot,d.lo,d.hi]),a=Math.min(0,...v),b=Math.max(0,...v),q=(b-a)*.08||1,lo=a-q,hi=b+q,X=i=>L+i*(W-L-R)/(D.length-1),Yy=y=>T+(hi-y)*(H-T-B)/(hi-lo),path=k=>D.map((d,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Yy(d[k]).toFixed(1)).join('');
+const raw=(hi-lo)/4,m=10**Math.floor(Math.log10(raw)),st=[1,2,5,10].map(z=>z*m).find(z=>z>=raw),tk=[];for(let y=Math.ceil(lo/st)*st;y<=hi;y+=st)tk.push(y);
+box.innerHTML=`<svg role="img" aria-label="عائد البوت قصاد المحافظ العشوائية"><g>${tk.map(y=>`<line x1="${L}" x2="${W-R}" y1="${Yy(y)}" y2="${Yy(y)}" stroke="var(--line)"/><text x="${L-8}" y="${Yy(y)+4}" text-anchor="end" font-size="13" fill="var(--mut)">${+y.toFixed(2)}%</text>`).join('')}</g><path d="${path('hi')}${D.map((d,i)=>D.length-1-i).map(i=>'L'+X(i).toFixed(1)+' '+Yy(D[i].lo).toFixed(1)).join('')}Z" fill="var(--band)" opacity=".75"/><path d="${path('med')}" fill="none" stroke="var(--mut)" stroke-width="2"/><path d="${path('bot')}" fill="none" stroke="var(--blue)" stroke-width="2.5"/><text x="${L}" y="${H-6}" font-size="13" fill="var(--mut)">${esc(D[0].d)}</text><text x="${W-R}" y="${H-6}" text-anchor="end" font-size="13" fill="var(--mut)">${esc(r.d)}</text><line id="cx" y1="${T}" y2="${H-B}" stroke="var(--ink)" visibility="hidden"/></svg><div id="tip" hidden></div>`;
+const s=box.querySelector('svg'),t=$('tip'),c=$('cx');s.onpointermove=e=>{const i=Math.max(0,Math.min(D.length-1,Math.round((e.clientX-s.getBoundingClientRect().left-L)/(W-L-R)*(D.length-1)))),d=D[i];c.setAttribute('x1',X(i));c.setAttribute('x2',X(i));c.setAttribute('visibility','visible');t.hidden=false;t.innerHTML=`<bdi>${esc(d.d)}</bdi><br>البوت ${pc(d.bot)}<br>العشوائي ${pc(d.med)}`;t.style.left=Math.min(W-t.offsetWidth,Math.max(0,X(i)+(X(i)>W/2?-t.offsetWidth-10:10)))+'px'};s.onpointerleave=()=>{t.hidden=true;c.setAttribute('visibility','hidden')}};
+const ro=new ResizeObserver(draw);ro.observe(document.querySelector('main'))}
+}</script></body></html>

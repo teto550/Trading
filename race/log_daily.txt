@@ -1,0 +1,5 @@
+[data] بستخدم الكاش: /home/runner/work/Trading/Trading/backtest/data/prices.pkl
+ℹ️ اتضاف من TradingView 1 جلسة Yahoo لسه منزّلهاش (2026-12-27).
+/home/runner/work/Trading/Trading/backtest/swing_core.py:60: RuntimeWarning: invalid value encountered in log
+  lh, ll, lc_ = np.log(H.values.astype(float)), np.log(L.values.astype(float)), np.log(Cv)
+🏁 السباق (من 2026-12-27، 0 جلسة): البوت +0.0% والعشوائي +0.0%، أحسن من 50% من 500 محفظة عشوائية. الحالة: لسه بدري، المحطة الجاية بعد 20 جلسة.
