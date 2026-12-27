@@ -32,18 +32,19 @@ $WATP.CA: possibly delisted; no timezone found
 $SUCE.CA: possibly delisted; no timezone found
 $TORA.CA: possibly delisted; no timezone found
 $DCRC.CA: possibly delisted; no timezone found
+$GTWL.CA: possibly delisted; no timezone found
 $ALEX.CA: possibly delisted; no timezone found
 $TYCN.CA: possibly delisted; no timezone found
 $ARVA.CA: possibly delisted; no timezone found
 $HCFI.CA: possibly delisted; no timezone found
 $NARE.CA: possibly delisted; no timezone found
-[data] 200/263 سهم، اتجاب تاريخ لـ 168
+[data] 200/263 سهم، اتجاب تاريخ لـ 167
 $UTOP.CA: possibly delisted; no timezone found
 $APPC.CA: possibly delisted; no timezone found
 $UBEE.CA: possibly delisted; no timezone found
 $NAPR.CA: possibly delisted; no timezone found
 $DIFC.CA: possibly delisted; no timezone found
-[data] 225/263 سهم، اتجاب تاريخ لـ 188
+[data] 225/263 سهم، اتجاب تاريخ لـ 187
 $FCMD.CA: possibly delisted; no timezone found
 $VERT.CA: possibly delisted; no timezone found
 $ADRI.CA: possibly delisted; no timezone found
@@ -58,9 +59,9 @@ $GGRN.CA: possibly delisted; no timezone found
 $HBCO.CA: possibly delisted; no timezone found
 $CPME.CA: possibly delisted; no timezone found
 $TWSA.CA: possibly delisted; no timezone found
-[data] 250/263 سهم، اتجاب تاريخ لـ 199
+[data] 250/263 سهم، اتجاب تاريخ لـ 198
 $KORA.CA: possibly delisted; no timezone found
-[data] خلص الجلب: 211 سهم اتجاب من 263
+[data] خلص الجلب: 210 سهم اتجاب من 263
 /home/runner/work/Trading/Trading/backtest/swing_core.py:60: RuntimeWarning: invalid value encountered in log
   lh, ll, lc_ = np.log(H.values.astype(float)), np.log(L.values.astype(float)), np.log(Cv)
 🧪 تجربة بيع أي سهم يخسر 12% (من 2026-12-24):
@@ -76,7 +77,7 @@ $KORA.CA: possibly delisted; no timezone found
 4. FAIT | 47.94
 5. ACGC | 13.52
 🛡 السوق هابط (الأسهم فوق متوسط 50 يوم: 30%)، فالبوت في الوضع الدفاعي: بيشتري أهدى 3% من الأسهم بس، وبحد أقصى 4 أسهم.
-📏 عشان يرجع للوضع العادي (8 أسهم): مؤشر السوق محتاج يطلع حوالي +10.1%.
+📏 عشان يرجع للوضع العادي (8 أسهم): مؤشر السوق محتاج يطلع حوالي +10.0%.
 
 ✅ نتيجة توقعات آخر 20 جلسة: 5 من 16 سهم طلعوا | متوسطهم -0.7% والسوق -2.4%
    ✅ SNFC +20.4% (من 2026-11-29)
@@ -116,3 +117,4 @@ $KORA.CA: possibly delisted; no timezone found
    📉 السوق في نفس الفترة -2.5% (إحنا أحسن من السوق)
 
 ⚠️ حساب تجريبي بفلوس وهمية، مش ضمان مكسب.
+[signals] رسالة قفلة 2026-12-27 اتبعتت قبل كده، مش هبعتها تاني
