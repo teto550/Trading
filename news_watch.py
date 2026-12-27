@@ -11,8 +11,9 @@
      (أرباح/خسائر/توزيعات/صفقة/عقد/غرامة/قضية...) مش مجرد "السهم ارتفع".
   4) بعد قفل الجلسة: لو سهم "قايد" اتحرك جامد، بيقولك على الأسهم اللي تاريخيًا بتتحرك وراه الجلسة الجاية
      (من signals/leadlag.json)، ونفس الكلام لو الدولار/البترول/الدهب اتحركوا جامد (السيناريوهات).
-  5) كل تنبيه بيتسجل (news/alerts_log.json) وبيتقيّم بعد الجلسة اللي بعده: الاتجاه صح ولا غلط، فالرسالة
-     بتقولك دقة التنبيهات اللي فاتت بالأرقام.
+  5) كل تنبيه بيتسجل (news/alerts_log.json) وبيتقيّم بعد الجلسة اللي بعده.
+  6) بعد القفل (~3 العصر): رسالة 📋 نتيجة أخبار النهارده: قلنا هيطلع/هينزل، وطلع/نزل فعلًا (حركة السهم نفسه)،
+     وتحتها عدّاد من أول يوم. نفس الخبر في كذا عنوان بيتحسب مرة واحدة.
 
 ⚠️ التنبيه احتمال مش ضمان. مفيش بيع ولا شرا هنا، تنبيهات بس.
 NEWS_DRY_RUN=true → بيطبع الرسالة بدل ما يبعتها.
@@ -47,7 +48,9 @@ SESSION_END = (14, 50)          # بعد القفل + تأخير TradingView 15 
 LL_DIRS = os.environ.get("LEADLAG_DIRECTIONS", "both")    # up | both
 LL_MUTE_N, LL_MUTE_HIT = 3, 0.34    # زوج اتقيّم 3 مرات+ وصح أقل من الثلث في الحقيقي → بيتسكت
 LL_LIVE_MARGIN = 1.0                # أثناء الجلسة: القايد لازم يعدّي حده بنقطة زيادة (الحركة ممكن تهدى قبل القفل)
-HEARTBEAT_AT = (15, 0)          # رسالة "البوت شغال" مرة كل يوم تداول بعد القفل
+HEARTBEAT_AT = (15, 0)          # رسالة نتيجة أخبار اليوم 📋 مرة كل يوم تداول بعد القفل
+RESULT_GIVEUP = (18, 0)         # لو الأسعار مجتش لحد دلوقتي بنقول كده بدل ما نسكت
+FLAT = 0.5                      # السهم اتحرك أقل من كده (%) = "فضل مكانه"
 HEARTBEAT = os.environ.get("NEWS_HEARTBEAT", "true").lower() == "true"
 BAD_AR = {"مباشر", "مباشر مصر", "البورصة"}
 
@@ -377,12 +380,64 @@ def muted(rec, k):
     return n >= LL_MUTE_N and ok / n < LL_MUTE_HIT
 
 
+def settle_news(log, bars):
+    """بيسجّل على كل خبر سهم: جلسته (day) وحركة السهم نفسه فيها % (move)، مش مقارنة بالسوق.
+    الجلسة = أول جلسة فعلية بعد الخبر (أو نفس اليوم لو الخبر قبل 10 الصبح)، فإجازات البورصة محسوبة."""
+    days = sorted(bars)
+    for a in log:
+        if a.get("kind") != "news" or not a.get("t") or not a.get("dir") or a.get("day"):
+            continue
+        at = datetime.fromisoformat(a["at"])
+        base = at.date() if (at.hour, at.minute) < (10, 0) else at.date() + timedelta(days=1)
+        day = next((d for d in days if d >= base.isoformat()), None)
+        if not day:
+            continue                     # جلسته لسه مجتش
+        row = bars[day].get(a["t"])
+        a["day"] = day
+        a["move"] = round((row[3] / row[5] - 1) * 100, 2) if row and row[3] and row[5] else None   # None = ماتداولش
+    return log
+
+
+def news_results(log):
+    """نتيجة كل خبر مرة واحدة: نفس السهم ونفس الاتجاه في نفس الجلسة = خبر واحد مهما كان عدد العناوين."""
+    out = {}
+    for a in log:
+        if a.get("kind") == "news" and a.get("day"):
+            mv = a.get("move")
+            st = "none" if mv is None else "flat" if abs(mv) < FLAT else "ok" if mv * a["dir"] > 0 else "no"
+            out.setdefault((a["day"], a["t"], a["dir"]), {"day": a["day"], "t": a["t"], "dir": a["dir"], "move": mv, "st": st})
+    return list(out.values())
+
+
+def count_text(rows, icons=False):
+    n = {k: sum(1 for x in rows if x["st"] == k) for k in ("ok", "no", "flat")}
+    parts = [("✅ " if icons else "") + f"{n['ok']} صح" if n["ok"] or icons else "",
+             ("❌ " if icons else "") + f"{n['no']} غلط" if n["no"] or icons else "",
+             ("➖ " if icons else "") + f"{n['flat']} {'ماتحركش' if n['flat'] == 1 else 'ماتحركوش'}" if n["flat"] or icons else ""]
+    return "، ".join(p for p in parts if p)
+
+
+def result_line(x):
+    import paper_account as pa
+    nm, said = pa.company_name(x["t"]), "هيطلع" if x["dir"] > 0 else "هينزل"
+    if x["st"] == "none":
+        return f"⏸ {nm}: قلنا {said}، وماتداولش النهارده"
+    if x["st"] == "flat":
+        return f"➖ {nm}: قلنا {said}، وفضل مكانه"
+    did = "طلع" if x["move"] > 0 else "نزل"
+    return f"{'✅' if x['st'] == 'ok' else '❌'} {nm}: قلنا {said}، و{did} {abs(x['move']):.1f}%"
+
+
 def accuracy_line(log, kind):
+    if kind == "news":
+        done = [x for x in news_results(log) if x["st"] != "none"]
+        return (f"📊 أخبار الأسهم اللي فاتت ({len(done)} خبر): {count_text(done)}." if done
+                else "📊 لسه مفيش أخبار نتيجتها ظهرت.")
     done = [a for a in log if a.get("kind") == kind and a.get("res") in ("ok", "no")]
     if len(done) < 5:
-        return f"📊 لسه بنقيس دقة تنبيهات {'الأخبار' if kind == 'news' else 'الأسهم المرتبطة'} (اتقيّم {len(done)} لحد دلوقتي)."
+        return f"📊 لسه بنقيس دقة تنبيهات الأسهم المرتبطة (اتقيّم {len(done)} لحد دلوقتي)."
     ok = sum(1 for a in done if a["res"] == "ok")
-    return (f"📊 تنبيهات {'الأخبار' if kind == 'news' else 'الأسهم المرتبطة'} اللي فاتت: الاتجاه (فوق/تحت السوق) "
+    return (f"📊 تنبيهات الأسهم المرتبطة اللي فاتت: الاتجاه (فوق/تحت السوق) "
             f"صح {ok} من {len(done)} ({100 * ok / len(done):.0f}%).")
 
 
@@ -493,28 +548,41 @@ def day_stats(state, t_now, checked, run=True):
     return d
 
 
-def heartbeat_text(state, log, t_now):
-    """رسالة يومية بعد القفل: البوت اشتغل، كام خبر اتفحص، وكام تنبيه اتبعت. None لو مش وقتها."""
+def bars_with_today(bars, snap, t_now):
+    """أرشيف الجلسات + جلسة النهارده من TradingView بعد القفل (الأرشيف نفسه بيتسجل بعدها بشوية)."""
+    today = t_now.date().isoformat()
+    dates = [v.get("date") for v in (snap or {}).values() if v.get("date")]
+    if today in bars or not dates or max(set(dates), key=dates.count) != today or (t_now.hour, t_now.minute) < SESSION_END:
+        return bars
+    return {**bars, today: {t: [v.get("open"), v.get("high"), v.get("low"), v.get("close"), v.get("volume"), v.get("prev")]
+                            for t, v in snap.items() if v.get("date") == today}}
+
+
+def results_text(state, log, bars, snap, t_now):
+    """رسالة آخر اليوم 📋: كل خبر قلنا عليه إيه وحصل إيه + العدّاد. None لو مش وقتها أو البورصة إجازة."""
     if not HEARTBEAT or t_now.weekday() not in TRADING_DAYS or (t_now.hour, t_now.minute) < HEARTBEAT_AT:
         return None
     today = t_now.date().isoformat()
     if state.get("hb_sent") == today:
         return None
-    d = state.get("day") or {}
-    if d.get("date") != today:
-        return None
-    news_n = sum(1 for a in log if a.get("kind") == "news" and str(a.get("at", ""))[:10] == today)
-    ll_n = sum(1 for a in log if a.get("kind") == "leadlag" and str(a.get("at", ""))[:10] == today)
-    lines = [f"✅ البوت شغال - تقرير {AR_DAY[t_now.weekday()]} {t_now:%d-%m}",
-             f"• الأخبار اتفحصت {d['runs']} مرة النهارده، و{d['checked']} عنوان جديد اتراجع.",
-             f"• تنبيهات اتبعتت: أخبار {news_n}، أسهم مرتبطة {ll_n}."]
-    if not news_n and not ll_n:
-        lines.append("• مفيش خبر ولا حركة النهارده عدّت الفلتر، فمبعتش تنبيهات.")
-    if d.get("bing"):
-        lines.append(f"• Google News رفض {d['bing']} مرة، واتكمّل من Bing.")
-    if d.get("gemini_fail") and not d.get("gemini_ok"):
-        lines.append("• Gemini مش شغال (الرصيد خلصان)، فالفرز بالكلمات بس.")
-    lines.append("لو الرسالة دي مجتش في يوم تداول، يبقى فيه حاجة واقفة.")
+    label = f"{AR_DAY[t_now.weekday()]} {t_now.day}-{t_now.month}"
+    if today not in bars:
+        if snap or (t_now.hour, t_now.minute) < RESULT_GIVEUP:
+            return None                  # إجازة، أو الأسعار لسه مجتش: التشغيلة الجاية هتجرب تاني
+        return f"📋 {label}: معرفتش أجيب أسعار القفل النهارده، فنتيجة الأخبار هتتحسب لما الأسعار ترجع."
+    res = news_results(log)
+    rows = [x for x in res if x["day"] == today]
+    if not rows:
+        return f"📋 {label}: مفيش أخبار أسهم نتيجتها النهارده. البوت شغال عادي."
+    order = {"ok": 0, "no": 1, "flat": 2, "none": 3}
+    rows.sort(key=lambda x: (order[x["st"]], -abs(x["move"] or 0)))
+    lines = [f"📋 نتيجة أخبار النهارده ({label})", ""] + [result_line(x) for x in rows]
+    done = [x for x in res if x["st"] != "none"]
+    if count_text(rows):
+        lines += ["", f"النهارده: {count_text(rows)}"]
+    if done:
+        first = datetime.fromisoformat(min(a["at"] for a in log if a.get("kind") == "news" and a.get("day")))
+        lines += [f"من {first.day}-{first.month} لحد النهارده: {len(done)} خبر", count_text(done, icons=True)]
     return "\n".join(lines)
 
 
@@ -559,9 +627,9 @@ def main():
     if GEMINI["last"]:
         k = "gemini_" + GEMINI["last"]
         state["day"][k] = state["day"].get(k, 0) + 1
+    import egxdata
     snap = {}
     try:
-        import egxdata
         snap = egxdata.tv_snapshot()
     except Exception as e:  # noqa: BLE001
         print(f"[news_watch] TradingView: {str(e)[:120]}")
@@ -628,7 +696,8 @@ def main():
     if slines:
         sections.append("\n".join(slines[:8]))
 
-    log = score_log(log)[-600:]
+    bars = bars_with_today(egxdata.load_bars(), snap, t_now)
+    log = settle_news(score_log(log), bars)[-600:]
     for k in sorted(sent):
         if k != "_macro" and k < (t_now - timedelta(days=12)).date().isoformat():
             sent.pop(k)
@@ -643,7 +712,7 @@ def main():
         print("[news_watch] مفيش جديد يستاهل يتبعت")
     for n in notes:
         print("[news_watch]", n)
-    hb = None if first_run else heartbeat_text(state, log, t_now)
+    hb = None if first_run else results_text(state, log, bars, snap, t_now)
     if hb:
         send(hb)
         state["hb_sent"] = t_now.date().isoformat()

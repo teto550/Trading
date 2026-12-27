@@ -109,41 +109,69 @@ def test_rate_limit():
     assert m == [] and per == {} and notes
 
 
-def test_heartbeat():
+def test_daily_results():
     SENT.clear()
     FEED.clear()
     tmp = tempfile.mkdtemp()
-    setup(tmp, datetime(2026, 12, 13, 10, 0, tzinfo=TZ))      # الأحد: يوم تداول
+    sun = lambda h, m: datetime(2026, 12, 13, h, m, tzinfo=TZ)  # noqa: E731  الأحد: يوم تداول
+    setup(tmp, sun(10, 0))
     w.PROVIDER["name"] = "google"
     w._bing = lambda q, lang, now: []
     w.macro_moves = lambda: {}
-    w.main()                                                   # أول تشغيلة (تسجيل)
-    hb = lambda: [m for m in SENT if m.startswith("✅ البوت شغال")]  # noqa: E731
-    assert not hb(), SENT
-    FEED["البورصة المصرية"] = [("البورصة المصرية تنهي تعاملاتها على ارتفاع", "مصراوي", 0.05)]
-    w.now = lambda: datetime(2026, 12, 13, 11, 0, tzinfo=TZ)
+    egxdata.load_bars = lambda: {"2026-12-10": {"SWDY": [80, 80, 80, 80, 1, 80]}}
+    news = lambda t, d, at: {"kind": "news", "at": at, "t": t, "dir": d, "title": "x", "res": None}  # noqa: E731
+    json.dump([news("SWDY", 1, "2026-12-10T12:00:00+02:00"), news("SWDY", 1, "2026-12-11T09:00:00+02:00"),   # نفس الخبر مرتين
+               news("COMI", 1, "2026-12-12T20:00:00+02:00"), news("CIEB", -1, "2026-12-13T05:00:00+02:00"),
+               news("ABUK", 1, "2026-12-13T06:00:00+02:00"),                                                # ماتداولش
+               news("CIEB", 1, "2026-12-13T12:00:00+02:00")], open(w.LOG, "w"))                             # نتيجته بكرة
+    json.dump({"seen": {}}, open(w.STATE, "w"))
+    day = "2026-12-13"
+    snap = {"SWDY": {"close": 82, "prev": 80, "date": day}, "COMI": {"close": 126, "prev": 130, "date": day},
+            "CIEB": {"close": 20.05, "prev": 20, "date": day}}
+    egxdata.tv_snapshot = lambda *a, **k: snap
+    hb = lambda: [m for m in SENT if m.startswith("📋")]  # noqa: E731
+    w.now = lambda: sun(14, 20)
     w.main()
-    assert not hb(), "قبل القفل مفيش رسالة يومية"
-    w.now = lambda: datetime(2026, 12, 13, 15, 10, tzinfo=TZ)
+    assert not hb(), "قبل القفل مفيش رسالة"
+    w.now = lambda: sun(15, 10)
     w.main()
     assert len(hb()) == 1, SENT
     msg = hb()[0]
-    assert "3 مرة" in msg and "1 عنوان" in msg and "أسهم مرتبطة 1" in msg, msg
-    w.now = lambda: datetime(2026, 12, 13, 15, 40, tzinfo=TZ)
+    lines = msg.split("\n")
+    assert sum("قلنا" in x for x in lines) == 4, msg
+    assert any(x.startswith("✅") and "قلنا هيطلع، وطلع 2.5%" in x for x in lines), msg
+    assert any(x.startswith("❌") and "قلنا هيطلع، ونزل 3.1%" in x for x in lines), msg
+    assert any(x.startswith("➖") and "قلنا هينزل، وفضل مكانه" in x for x in lines), msg
+    assert "ماتداولش" in msg and "النهارده: 1 صح، 1 غلط، 1 ماتحركش" in msg and "3 خبر" in msg and "من 10-12" in msg, msg
+    w.now = lambda: sun(15, 40)
     w.main()
-    assert len(hb()) == 1, "الرسالة اليومية تتبعت مرة واحدة بس"
+    assert len(hb()) == 1, "مرة واحدة في اليوم"
+    print(msg)
+    # يوم إجازة (الأسعار بتاعة الأحد): مفيش رسالة، والخبر المعلّق بيستنى أول جلسة فعلية
     SENT.clear()
-    w.now = lambda: datetime(2026, 12, 18, 15, 10, tzinfo=TZ)  # الجمعة: مفيش تداول
+    egxdata.load_bars = lambda: {day: {t: [1, 1, 1, v["close"], 1, v["prev"]] for t, v in snap.items()}}
+    w.now = lambda: datetime(2026, 12, 14, 15, 10, tzinfo=TZ)
     w.main()
     assert not hb(), SENT
-    print(msg)
+    egxdata.tv_snapshot = lambda *a, **k: {"CIEB": {"close": 21, "prev": 20.05, "date": "2026-12-15"}}
+    w.now = lambda: datetime(2026, 12, 15, 15, 10, tzinfo=TZ)
+    w.main()
+    assert len(hb()) == 1 and "وطلع 4.7%" in hb()[0], SENT
+    egxdata.tv_snapshot = lambda *a, **k: {"CIEB": {"close": 21, "prev": 21, "date": "2026-12-16"}}
+    w.now = lambda: datetime(2026, 12, 16, 15, 10, tzinfo=TZ)
+    w.main()
+    assert hb()[-1].count("\n") == 0 and "مفيش أخبار" in hb()[-1], SENT
+    w.now = lambda: datetime(2026, 12, 18, 15, 10, tzinfo=TZ)   # الجمعة
+    n = len(hb())
+    w.main()
+    assert len(hb()) == n
 
 
 if __name__ == "__main__":
     test_flow()
     test_session_hours_no_leadlag()
     test_rate_limit()
-    test_heartbeat()
+    test_daily_results()
     print("news_watch tests OK")
 
 
