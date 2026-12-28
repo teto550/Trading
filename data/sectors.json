@@ -74,11 +74,6 @@
 "industry": "Agricultural Commodities/Milling",
 "desc": "Atlas for Investment & Food Industries SAE"
 },
-"AIH": {
-"sector": "Finance",
-"industry": "Financial Conglomerates",
-"desc": "Arabia Investments Holding SAE"
-},
 "AJWA": {
 "sector": "Consumer Non-Durables",
 "industry": "Food: Specialty/Candy",
@@ -1493,5 +1488,10 @@
 "sector": "Finance",
 "industry": "Real Estate Development",
 "desc": "Zahraa Maadi Investment & Development"
+},
+"AIHC": {
+"sector": "Finance",
+"industry": "Financial Conglomerates",
+"desc": "Arabia Investments Holding SAE"
 }
 }
