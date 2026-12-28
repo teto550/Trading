@@ -525,8 +525,15 @@ def main():
             print("\n".join(shd.lines(shadow)))
         except Exception:  # noqa: BLE001
             print("[shadow] وقع:\n" + traceback.format_exc())
-        race_line = ""
+        race_line = lab_line = ""
         if a.source == "yfinance":
+            try:                                         # النسخة التجريبية (هادي ورخيص): قياس بس. قبل السباق عشان صفحته تاخد أرقامها
+                import lab
+                lab_line = lab.line(lab.update(C, H, L, V, O, liquid, lock, record=not a.no_record))
+                print(lab_line)
+            except Exception:  # noqa: BLE001
+                lab_line = "⚠️ النسخة التجريبية ما اتحدّثتش النهاردة، والحساب الأساسي شغال عادي."
+                print("[lab] وقع:\n" + traceback.format_exc())
             try:                                         # السباق ضد محافظ عشوائية: قياس بس، ومبيأثرش على أي قرار
                 import race
                 race_line = race.line(race.update(C, H, L, V, O, liquid, lock, record=not a.no_record))
@@ -543,6 +550,8 @@ def main():
             text += "\n\n⚠️ حساب التجربة (بيع 12%) وقع النهاردة، والحساب الأساسي شغال عادي."
         if race_line:
             text += "\n\n" + race_line
+        if lab_line:
+            text += "\n\n" + lab_line
         if not a.no_record:
             pa.save(acc)
             write_forecast(D, p, acc, exits, entries, target, picks)
