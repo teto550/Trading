@@ -378,7 +378,7 @@ def line(live=None, cfg=None):
 def write_page(cfg, hist, live):
     with open(os.path.join(HERE, "race_page.html"), encoding="utf-8") as fh:
         t = fh.read()
-    data = json.dumps(dict(cfg=cfg, hist=hist, live=live), ensure_ascii=False, default=float).replace("<", "\\u003c")
+    data = json.dumps(dict(cfg=cfg, hist=hist, live=live, lab=load("lab.json")), ensure_ascii=False, default=float).replace("<", "\\u003c")
     with open(os.path.join(RACE, "index.html"), "w", encoding="utf-8") as fh:
         fh.write(t.replace("/*DATA*/null", data))
 

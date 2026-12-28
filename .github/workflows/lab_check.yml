@@ -1,0 +1,21 @@
+name: Lab Check
+on:
+  push:
+    branches: [claude/project-thread-ma2of8]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        cmd: [daily, calib]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: pip install -q -r backtest/requirements.txt
+      - run: python -u backtest/lab.py ${{ matrix.cmd }}
