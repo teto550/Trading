@@ -1,15 +1,8 @@
 """
-أخبار الأسهم المرشحة: بيجيب آخر عناوين كل سهم (Google News، عربي وإنجليزي) وبيطلّع لكل سهم:
-  - أثر الأخبار: إيجابي / سلبي / محايد / مفيش (Gemini بيقرأ العناوين بس، من غير معلومات من برا)
-  - أهم عنوان + مصدره وعمره
-  - هل الأخبار بتأيد تصنيف شراء/بيع ولا بتعارضه
+أخبار الأسهم: بيجيب آخر عناوين كل سهم (Google News، عربي وإنجليزي) وبيطلّع لكل سهم أثر الأخبار
+(إيجابي / سلبي / محايد / مفيش، Gemini بيقرأ العناوين بس من غير معلومات من برا) + أهم عنوان ومصدره وعمره.
 
-⚠️ الأخبار هنا بتأكيد/تحذير بس: مبتغيّرش التصنيف ولا الترتيب، لأن مفيش باكتست للأخبار.
-بنسجّل لكل ترشيح هل الأخبار أيدت التصنيف ولا عارضته، وبعد كام جلسة رسالة النتيجة بتقولك لو الأخبار فعلاً
-بتفرق (لما أيدت: التصنيف صح كام مرة، ولما عارضت: صح كام مرة).
-
-لو Gemini مش متاح (مفتاح ناقص أو فشل): بنعرض العناوين من غير تقييم، ومفيش تأييد/معارضة.
-لو الأخبار كلها فشلت: التقرير بيكمّل من غيرها.
+لو Gemini مش متاح (مفتاح ناقص أو فشل): التقييم بالكلمات المفتاحية.
 """
 
 import json
@@ -32,19 +25,6 @@ UA = {"User-Agent": "Mozilla/5.0 (compatible; egx-news-bot)"}
 ICON = {"إيجابي": "🟢", "سلبي": "🔴", "محايد": "⚪", "مفيش": "▫️"}
 BUY, SELL = "شراء", "بيع"
 STATUS = {"gemini": "unused", "ar_names": 0}     # unused | ok | no_key | failed
-
-
-def status_note():
-    """سطر للرسالة لو تقييم الأخبار (إيجابي/سلبي) مش شغال، عشان الناس متفتكرش إن "مفيش تقييم" = "الأخبار محايدة"."""
-    g = STATUS["gemini"]
-    if g == "no_key":
-        return "📰 مفتاح GEMINI_API_KEY مش متحدد في GitHub، فالتقييم بالكلمات المفتاحية (علامة «بالكلمات»)."
-    if g == "no_credit":
-        return ("📰 رصيد Gemini خلصان (RESOURCE_EXHAUSTED)، فالتقييم النهاردة بالكلمات المفتاحية (أبسط وأقل دقة "
-                "من الذكاء الاصطناعي، علامة «بالكلمات» جنب كل تقييم). شحن الرصيد من AI Studio بيرجّع التقييم الذكي.")
-    if g == "failed":
-        return "📰 تقييم Gemini فشل النهاردة، فالتقييم بالكلمات المفتاحية (علامة «بالكلمات»)."
-    return ""
 
 
 # ============================================================
@@ -363,70 +343,6 @@ def news_for(tickers, now=None):
             info["head"] = None
         out[t] = info
     return out
-
-
-# ============================================================
-# العرض والتأييد/المعارضة
-# ============================================================
-def agreement(label, sent):
-    """'agree' لو الأخبار في نفس اتجاه التصنيف، 'disagree' لو عكسه، 'neutral' غير كده، None لو مفيش تقييم."""
-    if not label or label not in (BUY, SELL) or sent is None:
-        return None
-    if sent in ("محايد", "مفيش"):
-        return "neutral"
-    if (label == BUY and sent == "إيجابي") or (label == SELL and sent == "سلبي"):
-        return "agree"
-    return "disagree"
-
-
-def _age(a):
-    return "النهاردة" if a < 1 else ("من يوم" if a < 2 else f"من {a:.0f} أيام")
-
-
-def news_lines(info, label):
-    """سطور الرسالة لسهم واحد (مسافة بادئة 3). info ممكن تبقى None لو الأخبار كلها فشلت."""
-    if info is None:
-        return []
-    if info["n"] == 0 or info["sent"] == "مفيش":
-        return [f"   📰 مفيش أخبار عن السهم في آخر {WINDOW_DAYS} أيام"]
-    head = info["head"]
-    htxt = f"«{head[0][:90]}» ({head[1] or 'مصدر؟'}، {_age(head[2])})" if head else ""
-    if info["sent"] is None:
-        return [f"   📰 {htxt} (من غير تقييم)"]
-    ag = agreement(label, info["sent"])
-    verdict = {"agree": "✅ الخبر بيأكد التحليل", "disagree": "⚠️ الخبر عكس التحليل",
-               "neutral": "➖ الخبر محايد"}.get(ag, "")
-    l1 = (f"   📰 {verdict + ' | ' if verdict else ''}{ICON[info['sent']]} {info['sent']}"
-          f"{' - ' + info['why'] if info['why'] else ''}{' (بالكلمات)' if info.get('kw') else ''}")
-    return [l1] + ([f"      {htxt}"] if htxt else [])
-
-
-def agreement_summary(days):
-    """سطر الحصيلة: التصنيف صح كام مرة لما الأخبار أيدت / عارضت / كانت محايدة."""
-    st = {"agree": [0, 0], "disagree": [0, 0], "neutral": [0, 0]}
-    for d in days:
-        for x in d.get("picks", []):
-            nw, lab = x.get("nw"), x.get("lab")
-            if nw in st and lab in (BUY, SELL) and x["r"] != 0:
-                st[nw][1] += 1
-                st[nw][0] += int((x["r"] > 0) == (lab == BUY))
-    if not any(v[1] for v in st.values()):
-        return None
-    f = lambda k, nm: f"{nm}: صح {st[k][0]} من {st[k][1]}" if st[k][1] else f"{nm}: لسه مفيش"  # noqa: E731
-    return "📰 التصنيف لما الأخبار " + " | ".join([f("agree", "أيدت"), f("disagree", "عارضت"), f("neutral", "محايدة/مفيش")])
-
-
-def priority(info, label):
-    """ترتيب العرض: 0 الخبر بيأكد التحليل، 1 الخبر عكس التحليل، 2 خبر محايد/من غير تقييم، 3 مفيش أخبار."""
-    if not info or info.get("n", 0) == 0 or info.get("sent") == "مفيش":
-        return 3
-    ag = agreement(label, info.get("sent"))
-    return {"agree": 0, "disagree": 1}.get(ag, 2)
-
-
-def reorder(items, news_map, name_of, label_of):
-    """بيرتّب القايمة حسب priority وبيحافظ على ترتيب الموديل جوه كل مجموعة (sort ثابت)."""
-    return sorted(items, key=lambda x: priority(news_map.get(name_of(x)), label_of(x)))
 
 
 def ensure_en_names(tickers, limit=300):

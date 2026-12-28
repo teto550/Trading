@@ -28,7 +28,6 @@ jobs:
         run: |
           if [ "$(TZ=Africa/Cairo date +%u)" = "4" ]; then python -u update_universe.py; else python -u update_universe.py --no-add; fi
       - name: Entry/exit signals (swing engine + paper portfolio)
-        continue-on-error: true
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -36,25 +35,14 @@ jobs:
           mkdir -p signals forecast data
           set -o pipefail
           python -u backtest/signals_report.py --fresh 2>&1 | tee signals/log_latest.txt
-      - name: Build tomorrow's session report
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: |
-          mkdir -p tomorrow news
-          set -o pipefail
-          python -u backtest/tomorrow_report.py 2>&1 | tee tomorrow/log_latest.txt
       - name: Commit report
         if: always()
         run: |
           git config user.name "alert-bot"
           git config user.email "bot@users.noreply.github.com"
           python ci_state_guard.py || true
-          git add -A tomorrow
           [ -d signals ] && git add -A signals || true
           git add tickers.txt || true
-          [ -d news ] && git add -A news || true
           [ -d forecast ] && git add -A forecast || true
           [ -d data ] && git add -A data || true
           [ -d race ] && git add -A race || true

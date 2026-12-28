@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-مراقبة الأخبار 24 ساعة + تأكيد الأسهم المرتبطة بعد القفل. بيشتغل كل ~30 دقيقة من GitHub Actions (news_watch.yml)
+مراقبة الأخبار 24 ساعة. بيشتغل كل ~30 دقيقة من GitHub Actions (news_watch.yml)
 وبيخلص في دقايق (مش job شغال على طول).
 
 كل تشغيلة:
@@ -9,17 +9,14 @@
      عشان Google News ميرفضش الطلبات (429).
   3) كل خبر جديد بيتقيّم: Gemini لو مفتاحه شغال، وإلا بالكلمات المفتاحية. الخبر بيتبعت بس لو فيه حدث حقيقي
      (أرباح/خسائر/توزيعات/صفقة/عقد/غرامة/قضية...) مش مجرد "السهم ارتفع".
-  4) بعد قفل الجلسة: لو سهم "قايد" اتحرك جامد، بيقولك على الأسهم اللي تاريخيًا بتتحرك وراه الجلسة الجاية
-     (من signals/leadlag.json)، ونفس الكلام لو الدولار/البترول/الدهب اتحركوا جامد (السيناريوهات).
-  5) كل تنبيه بيتسجل (news/alerts_log.json) وبيتقيّم بعد الجلسة اللي بعده.
-  6) بعد القفل (~3 العصر): رسالة 📋 نتيجة أخبار النهارده: قلنا هيطلع/هينزل، وطلع/نزل فعلًا (حركة السهم نفسه)،
+  4) كل تنبيه بيتسجل (news/alerts_log.json) وبيتقيّم بعد الجلسة اللي بعده.
+  5) بعد القفل (~3 العصر): رسالة 📋 نتيجة أخبار النهارده: قلنا هيطلع/هينزل، وطلع/نزل فعلًا (حركة السهم نفسه)،
      وتحتها عدّاد من أول يوم. نفس الخبر في كذا عنوان بيتحسب مرة واحدة.
 
 ⚠️ التنبيه احتمال مش ضمان. مفيش بيع ولا شرا هنا، تنبيهات بس.
 NEWS_DRY_RUN=true → بيطبع الرسالة بدل ما يبعتها.
 """
 import json
-import math
 import os
 import re
 import sys
@@ -34,7 +31,6 @@ sys.path.insert(0, os.path.join(HERE, "backtest"))
 TZ = ZoneInfo("Africa/Cairo")
 STATE = os.path.join(HERE, "news", "watch_state.json")
 LOG = os.path.join(HERE, "news", "alerts_log.json")
-SENT_LL = os.path.join(HERE, "signals", "leadlag_sent.json")
 ACCOUNT = os.path.join(HERE, "signals", "account.json")
 PREDS = os.path.join(HERE, "signals", "predictions.json")
 DRY = os.environ.get("NEWS_DRY_RUN", "false").lower() == "true"
@@ -43,11 +39,6 @@ MAX_ITEMS = 8
 MAX_AGE_H = 24
 TRADING_DAYS = {6, 0, 1, 2, 3}
 SESSION_END = (14, 50)          # بعد القفل + تأخير TradingView 15 دقيقة
-# الأسهم المرتبطة: up = نبعت بس لما القايد يطلع. الاختبار على 2025-2026 ماحسمش إن النزول أوحش
-# (2026 لوحدها أوحش، ومن 7/2025 أحسن)، فالافتراضي الاتنين، والزوج اللي يفشل في الحقيقي بيتسكت لوحده.
-LL_DIRS = os.environ.get("LEADLAG_DIRECTIONS", "both")    # up | both
-LL_MUTE_N, LL_MUTE_HIT = 3, 0.34    # زوج اتقيّم 3 مرات+ وصح أقل من الثلث في الحقيقي → بيتسكت
-LL_LIVE_MARGIN = 1.0                # أثناء الجلسة: القايد لازم يعدّي حده بنقطة زيادة (الحركة ممكن تهدى قبل القفل)
 HEARTBEAT_AT = (15, 0)          # رسالة نتيجة أخبار اليوم 📋 مرة كل يوم تداول بعد القفل
 RESULT_GIVEUP = (18, 0)         # لو الأسعار مجتش لحد دلوقتي بنقول كده بدل ما نسكت
 FLAT = 0.5                      # السهم اتحرك أقل من كده (%) = "فضل مكانه"
@@ -70,15 +61,9 @@ EVENT = ["أرباح", "خسائر", "خسارة", "توزيع", "توزيعات
          "capital increase", "rights issue", "stock split", "bonus shares", "ipo", "delist", "suspend",
          "fine", "lawsuit", "probe", "investigation", "bankruptcy", "default", "upgrade", "downgrade",
          "results", "earnings", "revenue", "partnership", "tender offer", "expansion"]
-MACRO_RULES = [   # (regex, اتجاه أثره على السوق، القايد الاقتصادي اللي بيتربط بيه)
-    (r"خفض (أسعار )?الفائدة|يخفض (أسعار )?الفائدة|rate cut|cuts? (interest )?rates?", 1, None),
-    (r"رفع (أسعار )?الفائدة|يرفع (أسعار )?الفائدة|rate hike|raises? (interest )?rates?", -1, None),
-    (r"تثبيت (أسعار )?الفائدة|holds? (interest )?rates?|keeps? rates", 0, None),
-    (r"تعويم|خفض قيمة الجنيه|devaluation|float(s|ing)? the pound", 0, "@usd"),
-    (r"(ارتفاع|قفزة|صعود) (سعر )?الدولار|الجنيه (يتراجع|يهبط|ينخفض)|pound (falls|weakens|slides)", 0, "@usd"),
-    (r"التضخم|inflation", 0, None),
-    (r"صندوق النقد|IMF", 0, None),
-    (r"برنت|أسعار النفط|oil prices|brent", 0, "@brent"),
+MACRO_RULES = [   # (regex, اتجاه أثره على السوق)
+    (r"خفض (أسعار )?الفائدة|يخفض (أسعار )?الفائدة|rate cut|cuts? (interest )?rates?", 1),
+    (r"رفع (أسعار )?الفائدة|يرفع (أسعار )?الفائدة|rate hike|raises? (interest )?rates?", -1),
 ]
 AR_DAY = {6: "الأحد", 0: "الاتنين", 1: "التلات", 2: "الأربع", 3: "الخميس", 4: "الجمعة", 5: "السبت"}
 
@@ -292,26 +277,22 @@ EGYPT = r"مصر|المصري|المصرية|البورصة|الجنيه|egypt|e
 SPECULATIVE = r"توقعات|توقع|يتوقع|احتمال|مخاوف|ترقب|هل |expect|could|may |might|forecast|poll"
 
 
-def macro_tags(title):
+def macro_dir(title):
+    """1 / -1 لو الخبر قرار فايدة حصل فعلاً في مصر، وإلا 0."""
     if re.search(SPECULATIVE, title, re.I):
-        return []                                  # توقعات ومخاوف مش قرار حصل
+        return 0                                   # توقعات ومخاوف مش قرار حصل
     if not re.search(EGYPT, title, re.I):
-        return []                                  # خبر عن بلد تانية (الفيدرالي الأمريكي مثلاً)
-    foreign = re.search(r"الفيدرالي|المركزي الأوروبي|المركزي الأمريكي|\bfed\b|federal reserve|\becb\b", title, re.I)
-    tags = []
-    for k, (rx, d, lead) in enumerate(MACRO_RULES):
-        if foreign and k < 3:
-            continue                               # قرار فايدة لبنك مركزي تاني مش المصري
-        if re.search(rx, title, re.I):
-            tags.append((d, lead))
-    return tags
+        return 0                                   # خبر عن بلد تانية
+    if re.search(r"الفيدرالي|المركزي الأوروبي|المركزي الأمريكي|\bfed\b|federal reserve|\becb\b", title, re.I):
+        return 0                                   # قرار فايدة لبنك مركزي تاني مش المصري
+    return next((d for rx, d in MACRO_RULES if re.search(rx, title, re.I)), 0)
 
 
 # ============================================================
 # تقييم التنبيهات اللي فاتت (عشان تعرف دقتها بجد)
 # ============================================================
 def score_log(log):
-    """بيقيّم كل تنبيه بعائد السهم فوق متوسط السوق في الجلسة اللي بعده (أو الجلستين لو الزوج lag 2)."""
+    """بيقيّم كل تنبيه بعائد السهم فوق متوسط السوق في الجلسة اللي بعده."""
     import egxdata
     bars = egxdata.load_bars()
     days = sorted(bars)
@@ -337,47 +318,16 @@ def score_log(log):
             if days and tgt < days[-1]:
                 a["res"] = "na"          # الجلسة دي مش متسجلة
             continue
-        sess = [tgt]
-        if int(a.get("lag") or 1) == 2:
-            later = [d for d in days if d > tgt]
-            if not later:
-                continue                 # لسه الجلسة التانية مجتش
-            sess.append(later[0])
-        rs = [one(d, a["t"]) for d in sess]
-        if any(x is None for x in rs):
+        x = one(tgt, a["t"])
+        if x is None:
             a["res"] = "na"
             continue
-        r = math.prod(1 + x[0] for x in rs) - 1
-        med = math.prod(1 + x[1] for x in rs) - 1
+        r, med = x
         ex = r - med
         a["ret"] = round(r * 100, 2)
         a["excess"] = round(ex * 100, 2)
         a["res"] = "ok" if ex * a["dir"] > 0 else "no"
     return log
-
-
-def pair_record(log):
-    """{القايد>التابع: (اتقيّم, صح)} من التنبيهات الحقيقية اللي فاتت."""
-    rec = {}
-    for a in log:
-        if a.get("kind") != "leadlag" or a.get("res") not in ("ok", "no"):
-            continue
-        k = a.get("pair") or f"{str(a.get('why', '')).split(' ')[0]}>{a.get('t')}"
-        n, ok = rec.get(k, (0, 0))
-        rec[k] = (n + 1, ok + (a["res"] == "ok"))
-    return rec
-
-
-def honest_hit(p, prior=12):
-    """نسبة الاختبار بتبالغ لما العينة صغيرة (16 مرة بس مثلاً): بنقرّبها ناحية 50% بوزن 12 مرة وهمية.
-    على فترة محدش شافها الأزواج القوية جابت 56-65%، وده قريب من الناتج هنا."""
-    n = float(p.get("n_test") or 0)
-    return (p["hit_test"] * n + 50.0 * prior) / (n + prior)
-
-
-def muted(rec, k):
-    n, ok = rec.get(k, (0, 0))
-    return n >= LL_MUTE_N and ok / n < LL_MUTE_HIT
 
 
 def settle_news(log, bars):
@@ -428,109 +378,10 @@ def result_line(x):
     return f"{'✅' if x['st'] == 'ok' else '❌'} {nm}: قلنا {said}، و{did} {abs(x['move']):.1f}%"
 
 
-def accuracy_line(log, kind):
-    if kind == "news":
-        done = [x for x in news_results(log) if x["st"] != "none"]
-        return (f"📊 أخبار الأسهم اللي فاتت ({len(done)} خبر): {count_text(done)}." if done
-                else "📊 لسه مفيش أخبار نتيجتها ظهرت.")
-    done = [a for a in log if a.get("kind") == kind and a.get("res") in ("ok", "no")]
-    if len(done) < 5:
-        return f"📊 لسه بنقيس دقة تنبيهات الأسهم المرتبطة (اتقيّم {len(done)} لحد دلوقتي)."
-    ok = sum(1 for a in done if a["res"] == "ok")
-    return (f"📊 تنبيهات الأسهم المرتبطة اللي فاتت: الاتجاه (فوق/تحت السوق) "
-            f"صح {ok} من {len(done)} ({100 * ok / len(done):.0f}%).")
-
-
-# ============================================================
-# الأسهم المرتبطة بعد القفل + السيناريوهات
-# ============================================================
-def leadlag_lines(ll, snap, t_now, sent, log, sess_date, live=False):
-    """تنبيهات القايد اللي اتحرك جامد في آخر جلسة (sess_date). live=True: أثناء الجلسة (من movers_live)."""
-    if not ll or not snap:
-        return []
-    done = set(sent.get(sess_date, []))
-    rec = pair_record(log)
-    lines = []
-    nxt = next_session(datetime.fromisoformat(sess_date).date())
-    by_leader = {}
-    for p in ll.get("pairs", []):
-        by_leader.setdefault(p["leader"], []).append(p)
-    for leader, ps in by_leader.items():
-        s = snap.get(leader)
-        if not s or s.get("date") != sess_date or s.get("chg") is None:
-            continue
-        chg = float(s["chg"])
-        thr = ps[0]["thr"] + (LL_LIVE_MARGIN if live else 0.0)
-        if abs(chg) < thr or (LL_DIRS == "up" and chg < 0):
-            continue
-        fl = []
-        for p in ps:
-            k = f"{leader}>{p['follower']}"
-            if k in done:
-                continue
-            if muted(rec, k):
-                print(f"[leadlag] {k} متسكت: صح {rec[k][1]} من {rec[k][0]} في الحقيقي")
-                continue
-            done.add(k)
-            d = (1 if chg > 0 else -1) * (1 if p["dir"] == "same" else -1)
-            fl.append((p, d))
-            log.append({"kind": "leadlag", "at": t_now.isoformat(), "t": p["follower"], "dir": d,
-                        "why": f"{leader} {chg:+.1f}%", "pair": k, "lag": int(p["lag"]), "res": None})
-        if not fl:
-            continue
-        when_txt = "لحد دلوقتي (الجلسة لسه شغالة، الحركة ممكن تتغير قبل القفل)" if live else f"في جلسة {sess_date}"
-        lines.append(f"{'🟢' if chg > 0 else '🔴'} {leader} {'طالع' if chg > 0 else 'نازل'} {abs(chg):.1f}% {when_txt}:")
-        for p, d in fl:
-            when = "الجلسة الجاية" if p["lag"] == 1 else "في الجلستين الجايين"
-            lines.append(f"   ← {p['follower']} ممكن {'يطلع' if d > 0 else 'ينزل'} {'فوق' if d > 0 else 'تحت'} السوق {when} "
-                         f"({AR_DAY[nxt.weekday()]}): نسبة نجاح متوقعة حوالي {honest_hit(p):.0f}% "
-                         f"(حصل {p['hit_test']:.0f}% من {p['n_test']} مرة في الاختبار، متوسط {p['avg_test']:.1f}%)")
-    sent[sess_date] = sorted(done)
-    return lines
-
-
-def macro_moves():
-    """آخر تغير يومي للدولار/برنت/الدهب من Yahoo. {'@usd': (chg%, date)}."""
-    import leadlag as lm
-    out = {}
-    try:
-        import yfinance as yf
-    except ImportError:
-        return out
-    for key, (tk, _thr, _ar) in lm.MACRO.items():
-        try:
-            h = yf.Ticker(tk).history(period="10d", interval="1d")
-            c = h["Close"].dropna()
-            if len(c) >= 2:
-                out["@" + key] = ((c.iloc[-1] / c.iloc[-2] - 1) * 100, str(c.index[-1].date()))
-        except Exception as e:  # noqa: BLE001
-            print(f"[news_watch] macro {tk}: {str(e)[:80]}")
-    return out
-
-
-def scenario_lines(ll, moves, t_now, sent, log):
-    import leadlag as lm
-    if not ll or not moves:
-        return []
-    lines = []
-    for leader, (chg, day) in moves.items():
-        ps = [p for p in ll.get("macro", []) if p["leader"] == leader]
-        if not ps or abs(chg) < ps[0]["thr"]:
-            continue
-        k = f"{leader}@{day}"
-        if k in sent.get("_macro", []):
-            continue
-        sent.setdefault("_macro", []).append(k)
-        sent["_macro"] = sent["_macro"][-40:]
-        ar = lm.MACRO[leader[1:]][2]
-        lines.append(f"🌍 سيناريو: {ar} {'طلع' if chg > 0 else 'نزل'} {abs(chg):.1f}% ({day}):")
-        for p in ps:
-            d = (1 if chg > 0 else -1) * (1 if p["dir"] == "same" else -1)
-            log.append({"kind": "leadlag", "at": t_now.isoformat(), "t": p["follower"], "dir": d,
-                        "why": f"{leader} {chg:+.1f}%", "res": None})
-            lines.append(f"   ← {p['follower']} ممكن {'يطلع' if d > 0 else 'ينزل'} {'فوق' if d > 0 else 'تحت'} السوق: "
-                         f"حصل {p['hit_test']:.0f}% من {p['n_test']} مرة في الاختبار")
-    return lines
+def accuracy_line(log):
+    done = [x for x in news_results(log) if x["st"] != "none"]
+    return (f"📊 أخبار الأسهم اللي فاتت ({len(done)} خبر): {count_text(done)}." if done
+            else "📊 لسه مفيش أخبار نتيجتها ظهرت.")
 
 
 # ============================================================
@@ -587,7 +438,6 @@ def results_text(state, log, bars, snap, t_now):
 
 
 def main():
-    import leadlag as lm
     import news as nw
     t_now = now()
     state = _load(STATE, {})
@@ -597,15 +447,12 @@ def main():
     cutoff = (t_now - timedelta(days=7)).timestamp()
     seen = {k: v for k, v in seen.items() if v >= cutoff}
     log = _load(LOG, [])
-    sent = _load(SENT_LL, {})
-    ll = lm.load()
     names = nw._load_names()
 
     all_t = tickers_all()
     prio = [t for t in priority_tickers() if t in all_t or t in names]
     batch = pick_batch(all_t, prio, state)
-    print(f"[news_watch] {t_now:%Y-%m-%d %H:%M} | أسهم التشغيلة: {len(batch)} (مهمة {len(prio)}) | أزواج مرتبطة: "
-          f"{len((ll or {}).get('pairs', []))} | سيناريوهات: {len((ll or {}).get('macro', []))}")
+    print(f"[news_watch] {t_now:%Y-%m-%d %H:%M} | أسهم التشغيلة: {len(batch)} (مهمة {len(prio)})")
 
     market, per, notes = fetch(batch, names, t_now)
     fresh = lambda it: not first_run and it[2] * 24 <= MAX_AGE_H and key_of(it[0]) not in seen  # noqa: E731
@@ -642,71 +489,34 @@ def main():
             px = (snap.get(t) or {}).get("close")
             log.append({"kind": "news", "at": t_now.isoformat(), "t": t, "dir": d, "title": it[0][:160],
                         "px": px, "by": by, "res": None})
-            followers = [p for p in lm.followers_of(ll, t)][:3]
-            fl = ""
-            if followers:
-                fl = "\n   مرتبط بيه: " + "، ".join(
-                    f"{p['follower']} ({'نفس الاتجاه' if p['dir'] == 'same' else 'عكسه'}، {p['hit_test']:.0f}%)" for p in followers)
             age = f"من {it[2] * 24:.0f} ساعة" if it[2] * 24 >= 1 else "من أقل من ساعة"
             stock_lines.append(f"{'🟢' if d > 0 else '🔴'} {t}: خبر {sent_} ({by}) → ممكن {'يطلع' if d > 0 else 'ينزل'}\n"
                                f"   «{it[0][:150]}» - {it[1] or 'مصدر غير معروف'}، {age}"
-                               + (f"\n   {why}" if why else "") + fl)
+                               + (f"\n   {why}" if why else ""))
     if stock_lines:
         sections.append("📰 أخبار أسهم جديدة:\n" + "\n".join(stock_lines[:MAX_ITEMS]))
 
     mlines = []
     seen_story = set()
     for it in mk_new:
-        tags = macro_tags(it[0])
-        if not tags:
-            continue
-        d = next((x for x, _ in tags if x), 0)
-        leads = [lead for _, lead in tags if lead]
-        if not d and not any(lm.followers_of(ll, lead) for lead in leads):
-            continue                               # خبر عام من غير اتجاه ولا أسهم مرتبطة: مش هيفيدك
+        d = macro_dir(it[0])
+        if not d:
+            continue                               # خبر عام من غير اتجاه: مش هيفيدك
         k = key_of(it[0])[:25]
         if k in seen_story:
             continue
         seen_story.add(k)
-        icon = "🟢" if d > 0 else ("🔴" if d < 0 else "🌍")
-        line = f"{icon} «{it[0][:150]}» - {it[1] or ''}"
-        if d:
-            line += f"\n   أثره المتوقع على السوق: {'إيجابي' if d > 0 else 'سلبي'}"
-        for lead in leads[:1]:
-            fl = lm.followers_of(ll, lead)[:4]
-            if fl:
-                line += "\n   أسهم بتتأثر بيه تاريخيًا: " + "، ".join(
-                    f"{p['follower']} ({'نفس الاتجاه' if p['dir'] == 'same' else 'عكسه'})" for p in fl)
+        line = (f"{'🟢' if d > 0 else '🔴'} «{it[0][:150]}» - {it[1] or ''}"
+                f"\n   أثره المتوقع على السوق: {'إيجابي' if d > 0 else 'سلبي'}")
         mlines.append(line)
     if mlines:
         sections.append("🏦 أخبار السوق والاقتصاد:\n" + "\n".join(mlines[:5]))
 
-    # بعد القفل: تأكيد الأسهم المرتبطة لآخر جلسة
-    llines = []
-    if snap:
-        dates = [v.get("date") for v in snap.values() if v.get("date")]
-        sess = max(set(dates), key=dates.count) if dates else None
-        after_close = not (t_now.weekday() in TRADING_DAYS and sess == t_now.date().isoformat()
-                           and (t_now.hour, t_now.minute) < SESSION_END)
-        if sess and after_close:
-            llines = leadlag_lines(ll, snap, t_now, sent, log, sess)
-    if llines:
-        sections.append("🔗 أسهم مرتبطة (بعد القفل):\n" + "\n".join(llines[:12]))
-    slines = scenario_lines(ll, macro_moves(), t_now, sent, log) if (ll or {}).get("macro") else []
-    if slines:
-        sections.append("\n".join(slines[:8]))
-
     bars = bars_with_today(egxdata.load_bars(), snap, t_now)
     log = settle_news(score_log(log), bars)[-600:]
-    for k in sorted(sent):
-        if k != "_macro" and k < (t_now - timedelta(days=12)).date().isoformat():
-            sent.pop(k)
 
     if sections:
-        foot = [accuracy_line(log, "news")]
-        if llines or slines:
-            foot.append(accuracy_line(log, "leadlag"))
-        foot.append("⚠️ احتمالات من أخبار وإحصاء الماضي، مش ضمان ولا توصية بيع أو شرا.")
+        foot = [accuracy_line(log), "⚠️ احتمالات من الأخبار، مش ضمان ولا توصية بيع أو شرا."]
         send(f"🔔 تنبيه {t_now:%H:%M} ({AR_DAY[t_now.weekday()]})\n\n" + "\n\n".join(sections) + "\n\n" + "\n".join(foot))
     else:
         print("[news_watch] مفيش جديد يستاهل يتبعت")
@@ -719,7 +529,6 @@ def main():
     state.update(seen=seen, last_run=t_now.isoformat(), how=how)
     _save(STATE, state)
     _save(LOG, log)
-    _save(SENT_LL, sent)
 
 
 if __name__ == "__main__":

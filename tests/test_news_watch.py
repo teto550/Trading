@@ -13,31 +13,24 @@ os.environ["NEWS_DRY_RUN"] = "false"
 os.environ.pop("GEMINI_API_KEY", None)
 
 import egxdata  # noqa: E402
-import leadlag as lm  # noqa: E402
 import news as nw  # noqa: E402
 import news_watch as w  # noqa: E402
 
 TZ = ZoneInfo("Africa/Cairo")
 SENT = []
 FEED = {}
-LL = {"pairs": [{"leader": "COMI", "follower": "CIEB", "lag": 1, "dir": "same", "thr": 3.0,
-                 "n_test": 20, "hit_test": 65.0, "avg_test": 0.9}],
-      "macro": [{"leader": "@usd", "follower": "ABUK", "lag": 1, "dir": "same", "thr": 1.0,
-                 "n_test": 12, "hit_test": 66.7, "avg_test": 1.1}]}
 SNAP = {"COMI": {"close": 130, "chg": 4.2, "date": "2026-12-10"},
         "SWDY": {"close": 80, "chg": 0.5, "date": "2026-12-10"},
         "CIEB": {"close": 20, "chg": 0.1, "date": "2026-12-10"}}
 
 
 def setup(tmp, clock):
-    for name in ("STATE", "LOG", "SENT_LL", "ACCOUNT", "PREDS"):
+    for name in ("STATE", "LOG", "ACCOUNT", "PREDS"):
         setattr(w, name, os.path.join(tmp, name + ".json"))
     w.send = lambda text: SENT.append(text)
     w.tickers_all = lambda: ["SWDY", "COMI", "CIEB", "ABUK"]
     w.now = lambda: clock
     w.time.sleep = lambda s: None
-    w.macro_moves = lambda: {"@usd": (1.4, "2026-12-11")}
-    lm.load = lambda path=None: LL
     egxdata.tv_snapshot = lambda *a, **k: SNAP
     egxdata.load_bars = lambda: {"2026-12-13": {"SWDY": [80, 85, 79, 84, 1, 80], "COMI": [1, 1, 1, 130, 1, 130],
                                                 "CIEB": [1, 1, 1, 20, 1, 20]}}
@@ -51,10 +44,8 @@ def test_flow():
     sat = datetime(2026, 12, 12, 18, 0, tzinfo=TZ)
     setup(tmp, sat)
     FEED["\"السويدي إليكتريك\""] = [("السويدي إليكتريك ترتفع 2% في ختام التعاملات", "مصراوي", 0.1)]
-    w.main()                                  # أول تشغيلة: بتسجّل وبس (غير الأسهم المرتبطة لآخر جلسة)
-    assert len(SENT) == 1 and "CIEB" in SENT[0] and "السويدي" not in SENT[0], SENT
-    assert "الدولار" in SENT[0] and "ABUK" in SENT[0], SENT[0]
-    SENT.clear()
+    w.main()                                  # أول تشغيلة: بتسجّل وبس
+    assert SENT == [], SENT
     FEED["\"السويدي إليكتريك\""] += [
         ("السويدي إليكتريك تفوز بعقد جديد بقيمة 200 مليون دولار في السعودية", "المال", 0.05),
         ("أسهم السويدي ترتفع مع صعود السوق", "مصراوي", 0.04)]          # حركة سعر بس: متتبعتش
@@ -65,7 +56,7 @@ def test_flow():
     assert "🟢 SWDY" in msg and "عقد جديد" in msg, msg
     assert "مع صعود السوق" not in msg, msg
     assert "خفض أسعار الفائدة" in msg and "إيجابي" in msg, msg
-    assert "CIEB" not in msg, "الأسهم المرتبطة اتبعتت مرتين"
+    assert "مرتبط" not in msg and "CIEB" not in msg, "الأسهم المرتبطة اتشالت"
     assert "مش ضمان" in msg
     SENT.clear()
     w.main()                                  # نفس الأخبار: مفيش حاجة جديدة
@@ -76,19 +67,12 @@ def test_flow():
     print(msg)
 
 
-def test_session_hours_no_leadlag():
-    SENT.clear()
-    tmp = tempfile.mkdtemp()
-    thu = datetime(2026, 12, 10, 12, 0, tzinfo=TZ)
-    setup(tmp, thu)
-    FEED.clear()
-    w.macro_moves = lambda: {}
-    w.main()
-    assert SENT == [], "أثناء الجلسة الأسهم المرتبطة بتتبعت من movers_live مش من هنا"
-    sent, log = {}, []
-    lines = w.leadlag_lines(LL, SNAP, thu, sent, log, "2026-12-10", live=True)
-    assert lines and "الجلسة لسه شغالة" in lines[0] and "CIEB" in lines[1], lines
-    assert w.leadlag_lines(LL, SNAP, thu, sent, log, "2026-12-10", live=True) == []   # مرة واحدة في اليوم
+def test_macro_dir():
+    assert w.macro_dir("البنك المركزي المصري يقرر خفض أسعار الفائدة 1%") == 1
+    assert w.macro_dir("البنك المركزي المصري يقرر رفع أسعار الفائدة 1%") == -1
+    assert w.macro_dir("البنك المركزي المصري يقرر تثبيت أسعار الفائدة") == 0
+    assert w.macro_dir("توقعات بخفض أسعار الفائدة في مصر") == 0
+    assert w.macro_dir("الفيدرالي يقرر خفض أسعار الفائدة والبورصة المصرية تترقب") == 0
 
 
 def test_rate_limit():
@@ -117,7 +101,6 @@ def test_daily_results():
     setup(tmp, sun(10, 0))
     w.PROVIDER["name"] = "google"
     w._bing = lambda q, lang, now: []
-    w.macro_moves = lambda: {}
     egxdata.load_bars = lambda: {"2026-12-10": {"SWDY": [80, 80, 80, 80, 1, 80]}}
     news = lambda t, d, at: {"kind": "news", "at": at, "t": t, "dir": d, "title": "x", "res": None}  # noqa: E731
     json.dump([news("SWDY", 1, "2026-12-10T12:00:00+02:00"), news("SWDY", 1, "2026-12-11T09:00:00+02:00"),   # نفس الخبر مرتين
@@ -169,36 +152,7 @@ def test_daily_results():
 
 if __name__ == "__main__":
     test_flow()
-    test_session_hours_no_leadlag()
+    test_macro_dir()
     test_rate_limit()
     test_daily_results()
     print("news_watch tests OK")
-
-
-def test_leadlag_up_only_and_mute():
-    thu = datetime(2026, 12, 10, 15, 0, tzinfo=TZ)
-    down = {"COMI": {"close": 120, "chg": -5.0, "date": "2026-12-10"}}
-    assert w.leadlag_lines(LL, down, thu, {}, [], "2026-12-10"), "الافتراضي: الاتجاهين"
-    w.LL_DIRS = "up"
-    assert w.leadlag_lines(LL, down, thu, {}, [], "2026-12-10") == [], "up: القايد نازل منبعتش"
-    w.LL_DIRS = "both"
-    weak = {"COMI": {"close": 130, "chg": 3.5, "date": "2026-12-10"}}
-    assert w.leadlag_lines(LL, weak, thu, {}, [], "2026-12-10", live=True) == [], "أثناء الجلسة محتاج هامش"
-    assert w.leadlag_lines(LL, weak, thu, {}, [], "2026-12-10")            # بعد القفل يكفي الحد
-    bad = [{"kind": "leadlag", "t": "CIEB", "why": "COMI +5.0%", "res": "no"} for _ in range(3)]
-    assert w.leadlag_lines(LL, SNAP, thu, {}, bad, "2026-12-10") == [], "زوج فشل 3 مرات في الحقيقي يتسكت"
-    log = []
-    w.leadlag_lines(LL, SNAP, thu, {}, log, "2026-12-10")
-    assert log[0]["pair"] == "COMI>CIEB" and log[0]["lag"] == 1
-
-
-def test_score_lag2_waits_and_sums():
-    flat = {"B": [1, 1, 1, 100, 1, 100], "C": [1, 1, 1, 100, 1, 100]}
-    d1 = {"2026-12-13": {"A": [1, 1, 1, 102, 1, 100], **flat}}
-    egxdata.load_bars = lambda: d1
-    log = [{"kind": "leadlag", "at": "2026-12-10T15:00:00+02:00", "t": "A", "dir": 1, "lag": 2, "res": None}]
-    w.score_log(log)
-    assert log[0]["res"] is None, "lag 2 لازم يستنى الجلسة التانية"
-    egxdata.load_bars = lambda: {**d1, "2026-12-14": {"A": [1, 1, 1, 98.94, 1, 102], **flat}}
-    w.score_log(log)
-    assert log[0]["res"] == "no" and abs(log[0]["ret"] + 1.06) < 0.02, log   # +2% وبعدين -3% = خسران
