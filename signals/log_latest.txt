@@ -32,18 +32,19 @@ $WATP.CA: possibly delisted; no timezone found
 $SUCE.CA: possibly delisted; no timezone found
 $TORA.CA: possibly delisted; no timezone found
 $DCRC.CA: possibly delisted; no timezone found
+$GTWL.CA: possibly delisted; no timezone found
 $ALEX.CA: possibly delisted; no timezone found
 $TYCN.CA: possibly delisted; no timezone found
 $ARVA.CA: possibly delisted; no timezone found
 $HCFI.CA: possibly delisted; no timezone found
 $NARE.CA: possibly delisted; no timezone found
-[data] 200/263 سهم، اتجاب تاريخ لـ 168
+[data] 200/263 سهم، اتجاب تاريخ لـ 167
 $UTOP.CA: possibly delisted; no timezone found
 $APPC.CA: possibly delisted; no timezone found
 $UBEE.CA: possibly delisted; no timezone found
 $NAPR.CA: possibly delisted; no timezone found
 $DIFC.CA: possibly delisted; no timezone found
-[data] 225/263 سهم، اتجاب تاريخ لـ 188
+[data] 225/263 سهم، اتجاب تاريخ لـ 187
 $FCMD.CA: possibly delisted; no timezone found
 $VERT.CA: possibly delisted; no timezone found
 $ADRI.CA: possibly delisted; no timezone found
@@ -58,14 +59,17 @@ $GGRN.CA: possibly delisted; no timezone found
 $HBCO.CA: possibly delisted; no timezone found
 $CPME.CA: possibly delisted; no timezone found
 $TWSA.CA: possibly delisted; no timezone found
-[data] 250/263 سهم، اتجاب تاريخ لـ 199
+[data] 250/263 سهم، اتجاب تاريخ لـ 198
 $KORA.CA: possibly delisted; no timezone found
-[data] خلص الجلب: 211 سهم اتجاب من 263
+[data] خلص الجلب: 210 سهم اتجاب من 263
 /home/runner/work/Trading/Trading/backtest/swing_core.py:60: RuntimeWarning: invalid value encountered in log
   lh, ll, lc_ = np.log(H.values.astype(float)), np.log(L.values.astype(float)), np.log(Cv)
 🧪 تجربة بيع أي سهم يخسر 12% (من 2026-12-24):
    الأساسي +1.14% (أقصى هبوط -0.8%) | التجربة +1.14% (أقصى هبوط -0.8%)
    لسه بدري على الحكم: عدّى 4 يوم من 365، واتقفل 0 صفقة من 30.
+/home/runner/work/Trading/Trading/backtest/swing_core.py:60: RuntimeWarning: invalid value encountered in log
+  lh, ll, lc_ = np.log(H.values.astype(float)), np.log(L.values.astype(float)), np.log(Cv)
+🧪 النسخة التجريبية (هادي ورخيص): بدأت من قفلة 2026-12-28، وأول تنفيذ في الجلسة الجاية.
 /home/runner/work/Trading/Trading/backtest/swing_core.py:60: RuntimeWarning: invalid value encountered in log
   lh, ll, lc_ = np.log(H.values.astype(float)), np.log(L.values.astype(float)), np.log(Cv)
 🏁 السباق (من 2026-12-27، 1 جلسة): البوت -0.8% والعشوائي -0.1%، أحسن من 1% من 500 محفظة عشوائية. الحالة: لسه بدري، المحطة الجاية بعد 19 جلسة.
@@ -78,10 +82,10 @@ $KORA.CA: possibly delisted; no timezone found
 3. FAIT | 46.55
 4. SNFC | 13.09 ← 📂 معانا في المحفظة
 5. SAUD | 23.08
-🛡 السوق هابط (الأسهم فوق متوسط 50 يوم: 31%)، فالبوت في الوضع الدفاعي: بيشتري أهدى 3% من الأسهم بس، وبحد أقصى 4 أسهم.
-📏 عشان يرجع للوضع العادي (8 أسهم): مؤشر السوق محتاج يطلع حوالي +10.0%.
+🛡 السوق هابط (الأسهم فوق متوسط 50 يوم: 32%)، فالبوت في الوضع الدفاعي: بيشتري أهدى 3% من الأسهم بس، وبحد أقصى 4 أسهم.
+📏 عشان يرجع للوضع العادي (8 أسهم): مؤشر السوق محتاج يطلع حوالي +9.9%.
 
-✅ نتيجة توقعات آخر 20 جلسة: 4 من 14 سهم طلعوا | متوسطهم -0.7% والسوق -2.7%
+✅ نتيجة توقعات آخر 20 جلسة: 4 من 14 سهم طلعوا | متوسطهم -0.7% والسوق -2.6%
    ✅ SNFC +16.8% (من 2026-11-30)
    ✅ ETRS +4.1% (من 2026-12-16)
    ✅ SAUD +1.0% (من 2026-12-16)
@@ -94,25 +98,25 @@ $KORA.CA: possibly delisted; no timezone found
    اشترينا بـ 11.34 ← دلوقتي 13.09 جنيه  (1,100 سهم)
    ✅ مكسب +1,899 جنيه | +15.2%  🟩🟩🟩🟩🟩
    📅 اشتريناه يوم الأحد 29 نوفمبر 2026
-   ⏳ عدّى عليه 29 يوم (21 جلسة تداول)
+   ⏳ عدّى عليه شهر (21 جلسة تداول)
 
 🟢 البنك التجاري الدولي (COMI)
    اشترينا بـ 126.07 ← دلوقتي 126.50 جنيه  (98 سهم)
    ✅ مكسب +17 جنيه | +0.1%  🟩
    📅 اشتريناه يوم الأربع 2 ديسمبر 2026
-   ⏳ عدّى عليه 26 يوم (18 جلسة تداول)
+   ⏳ عدّى عليه 27 يوم (18 جلسة تداول)
 
 🔴 كريدي أجريكول مصر (CIEB)
    اشترينا بـ 23.39 ← دلوقتي 22.95 جنيه  (521 سهم)
    🔻 خسارة -254 جنيه | -2.1%  🟥🟥
    📅 اشتريناه يوم الاتنين 21 ديسمبر 2026
-   ⏳ عدّى عليه 7 أيام (5 جلسات تداول)
+   ⏳ عدّى عليه 8 أيام (5 جلسات تداول)
 
 🔴 عبور لاند للصناعات الغذائية (OLFI)
    اشترينا بـ 20.57 ← دلوقتي 19.58 جنيه  (604 سهم)
    🔻 خسارة -623 جنيه | -5.0%  🟥🟥🟥
    📅 اشتريناه يوم الأربع 2 ديسمبر 2026
-   ⏳ عدّى عليه 26 يوم (18 جلسة تداول)
+   ⏳ عدّى عليه 27 يوم (18 جلسة تداول)
 
 ━━━━━━━━━━━━
 📊 الإجمالي:
@@ -129,4 +133,6 @@ $KORA.CA: possibly delisted; no timezone found
 ⚠️ حساب تجريبي بفلوس وهمية، مش ضمان مكسب.
 
 🏁 السباق (من 2026-12-27، 1 جلسة): البوت -0.8% والعشوائي -0.1%، أحسن من 1% من 500 محفظة عشوائية. الحالة: لسه بدري، المحطة الجاية بعد 19 جلسة.
+
+🧪 النسخة التجريبية (هادي ورخيص): بدأت من قفلة 2026-12-28، وأول تنفيذ في الجلسة الجاية.
 [signals] رسالة قفلة 2026-12-28 اتبعتت قبل كده، مش هبعتها تاني

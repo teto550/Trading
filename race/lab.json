@@ -1,0 +1,28 @@
+{
+ "updated": "2026-12-29 02:51",
+ "name": "هادي ورخيص",
+ "sessions": 0,
+ "state": "wait",
+ "checkpoint": null,
+ "checkpoints": [
+  60,
+  120,
+  245
+ ],
+ "n_placebo": 500,
+ "pb_date": "2026-12-28",
+ "mdd_bot": 0.0,
+ "mdd_lab": 0.0,
+ "held_bot": [],
+ "held_lab": [],
+ "rows": [
+  {
+   "d": "2026-12-28",
+   "bot": 0.0,
+   "lab": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "beat": 50.0
+  }
+ ]
+}
