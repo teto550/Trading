@@ -420,23 +420,36 @@ def _split_msg(msg, limit=3800):
     return parts or [msg]
 
 
-def send_telegram(msg):
+def send_telegram(msg, tries=4):
+    """True = وصلت كلها، False = في جزء فشل بعد كل المحاولات، None = الإرسال مقفول أصلًا."""
     tok, chat = os.environ.get("TELEGRAM_BOT_TOKEN", ""), os.environ.get("TELEGRAM_CHAT_ID", "")
     if not tok or not chat:
-        return
+        return None
     sys.path.insert(0, ROOT)
     import notify
     if not notify.allowed():
-        return
-    try:
-        import requests
-        for part in _split_msg(msg):
-            r = requests.post(f"https://api.telegram.org/bot{tok}/sendMessage",
-                              data={"chat_id": chat, "text": part}, timeout=15)
-            if not r.ok:
-                print("[تليجرام] رفض:", r.status_code, r.text[:200])
-    except Exception as e:  # noqa: BLE001
-        print("[تليجرام] خطأ:", e)
+        return None
+    import requests
+    ok = True
+    for part in _split_msg(msg):
+        for k in range(tries):
+            if k:
+                time.sleep(5 * k)
+            try:
+                r = requests.post(f"https://api.telegram.org/bot{tok}/sendMessage",
+                                  data={"chat_id": chat, "text": part}, timeout=15)
+            except requests.RequestException as e:
+                print(f"[تليجرام] خطأ (محاولة {k + 1} من {tries}):", type(e).__name__)   # من غير نص الخطأ: ممكن يكون فيه التوكن
+                continue
+            if r.ok:
+                break
+            print("[تليجرام] رفض:", r.status_code, r.text[:200])
+            if r.status_code != 429 and r.status_code < 500:
+                ok = False
+                break
+        else:
+            ok = False
+    return ok
 
 
 # ============================================================
