@@ -32,19 +32,18 @@ $WATP.CA: possibly delisted; no timezone found
 $SUCE.CA: possibly delisted; no timezone found
 $TORA.CA: possibly delisted; no timezone found
 $DCRC.CA: possibly delisted; no timezone found
-$GTWL.CA: possibly delisted; no timezone found
 $ALEX.CA: possibly delisted; no timezone found
 $TYCN.CA: possibly delisted; no timezone found
 $ARVA.CA: possibly delisted; no timezone found
 $HCFI.CA: possibly delisted; no timezone found
 $NARE.CA: possibly delisted; no timezone found
-[data] 200/263 سهم، اتجاب تاريخ لـ 167
+[data] 200/263 سهم، اتجاب تاريخ لـ 168
 $UTOP.CA: possibly delisted; no timezone found
 $APPC.CA: possibly delisted; no timezone found
 $UBEE.CA: possibly delisted; no timezone found
 $NAPR.CA: possibly delisted; no timezone found
 $DIFC.CA: possibly delisted; no timezone found
-[data] 225/263 سهم، اتجاب تاريخ لـ 187
+[data] 225/263 سهم، اتجاب تاريخ لـ 188
 $FCMD.CA: possibly delisted; no timezone found
 $VERT.CA: possibly delisted; no timezone found
 $ADRI.CA: possibly delisted; no timezone found
@@ -59,9 +58,9 @@ $GGRN.CA: possibly delisted; no timezone found
 $HBCO.CA: possibly delisted; no timezone found
 $CPME.CA: possibly delisted; no timezone found
 $TWSA.CA: possibly delisted; no timezone found
-[data] 250/263 سهم، اتجاب تاريخ لـ 198
+[data] 250/263 سهم، اتجاب تاريخ لـ 199
 $KORA.CA: possibly delisted; no timezone found
-[data] خلص الجلب: 210 سهم اتجاب من 263
+[data] خلص الجلب: 211 سهم اتجاب من 263
 /home/runner/work/Trading/Trading/backtest/swing_core.py:60: RuntimeWarning: invalid value encountered in log
   lh, ll, lc_ = np.log(H.values.astype(float)), np.log(L.values.astype(float)), np.log(Cv)
 🧪 تجربة بيع أي سهم يخسر 12% (من 2026-12-24):
@@ -101,25 +100,25 @@ $KORA.CA: possibly delisted; no timezone found
    اشترينا بـ 11.34 ← دلوقتي 12.98 جنيه  (1,100 سهم)
    ✅ مكسب +1,778 جنيه | +14.2%  🟩🟩🟩🟩🟩
    📅 اشتريناه يوم الأحد 29 نوفمبر 2026
-   ⏳ عدّى عليه شهر (22 جلسة تداول)
+   ⏳ عدّى عليه شهر ويوم (22 جلسة تداول)
 
 🟢 البنك التجاري الدولي (COMI)
    اشترينا بـ 126.07 ← دلوقتي 128.00 جنيه  (98 سهم)
    ✅ مكسب +164 جنيه | +1.3%  🟩
    📅 اشتريناه يوم الأربع 2 ديسمبر 2026
-   ⏳ عدّى عليه 27 يوم (19 جلسة تداول)
+   ⏳ عدّى عليه 28 يوم (19 جلسة تداول)
 
 🔴 كريدي أجريكول مصر (CIEB)
    اشترينا بـ 23.39 ← دلوقتي 23.00 جنيه  (521 سهم)
    🔻 خسارة -227 جنيه | -1.9%  🟥
    📅 اشتريناه يوم الاتنين 21 ديسمبر 2026
-   ⏳ عدّى عليه 8 أيام (6 جلسات تداول)
+   ⏳ عدّى عليه 9 أيام (6 جلسات تداول)
 
 🔴 عبور لاند للصناعات الغذائية (OLFI)
    اشترينا بـ 20.57 ← دلوقتي 19.59 جنيه  (604 سهم)
    🔻 خسارة -617 جنيه | -5.0%  🟥🟥🟥
    📅 اشتريناه يوم الأربع 2 ديسمبر 2026
-   ⏳ عدّى عليه 27 يوم (19 جلسة تداول)
+   ⏳ عدّى عليه 28 يوم (19 جلسة تداول)
 
 ━━━━━━━━━━━━
 📊 الإجمالي:
