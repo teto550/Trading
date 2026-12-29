@@ -3,9 +3,8 @@
 بعد القفل، وتقرير المسا كان بيتأخر لـ12 بالليل). الـjob بتاع تليجرام (commands.yml، شغال ~6 ساعات) بيشغّل ده في الخلفية،
 وهو بيطلب تشغيل كل workflow في ميعاده لو مفيش run شغال أو اتعمل قريب:
   - movers.yml   : طول الجلسة (لو مش شغال)
-  - monitor.yml  : كل ~30 دقيقة في الجلسة + مرة بعد القفل
-  - tomorrow.yml : مرة بعد القفل (فيه إشارات الدخول/الخروج 🧭 + تقرير الجلسة الجاية)
-  - horizon.yml / paper_trade.yml : مرة بعد القفل
+  - tomorrow.yml : مرة بعد القفل (إشارات الدخول/الخروج 🧭 + المحفظة + السباق)
+  - news_watch.yml : كل ~30 دقيقة طول اليوم
 وقبل ما الـjob بتاعه يخلص، بيطلب commands.yml تاني عشان النبض ميقفش."""
 import os
 import time
@@ -37,7 +36,6 @@ JOBS = [
     ("movers.yml", lambda d: trading(d) and (9, 50) <= hm(d) <= (14, 15), 0),
     ("tomorrow.yml", lambda d: trading(d) and (15, 5) <= hm(d) <= (23, 30), "day"),
     ("news_watch.yml", lambda d: True, 30),   # أخبار 24 ساعة كل 30 دقيقة (الـcron بتاعه احتياطي لأنه بيتأخر)
-    # monitor.yml و horizon.yml و paper_trade.yml اتوقفوا (08/12/2026): رسايلهم مقفولة ونتايجهم مش بتستخدم
 ]
 AFTER_CLOSE = (14, 50)
 

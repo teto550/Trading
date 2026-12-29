@@ -26,7 +26,7 @@ jobs:
           python-version: "3.11"
           cache: pip
       - run: pip install -r requirements.txt
-      - name: Watch news + linked stocks
+      - name: Watch news
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -39,7 +39,7 @@ jobs:
           git config user.name "alert-bot"
           git config user.email "bot@users.noreply.github.com"
           python ci_state_guard.py || true
-          git add news/watch_state.json news/alerts_log.json signals/leadlag_sent.json 2>/dev/null || true
+          git add news/watch_state.json news/alerts_log.json 2>/dev/null || true
           git diff --cached --quiet || git commit -m "news watch [skip ci]"
           for i in 1 2 3 4 5 6; do
             git pull --rebase --autostash -X theirs origin "${GITHUB_REF_NAME:-main}" || true

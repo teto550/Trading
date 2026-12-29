@@ -570,8 +570,7 @@ def main():
         dd = str(D["dates"][-1].date())
         sig = "|".join(sorted(f"{o['side']}:{o['name']}" for o in acc["orders"]))
         if not a.no_telegram and (sent.get("data_date") != dd or a.force_send or sent.get("orders") != sig):
-            import tomorrow_report as tr
-            tr.send_long(text)
+            bt.send_telegram(text)
             if not a.no_record:
                 with open(sent_file, "w", encoding="utf-8") as fh:
                     json.dump({"data_date": dd, "at": f"{now:%Y-%m-%d %H:%M}", "orders": sig}, fh)

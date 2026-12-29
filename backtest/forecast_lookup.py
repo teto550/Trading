@@ -1,8 +1,7 @@
 """
-رد البوت على اسم سهم: تحليل + توقع الجلسة الجاية و5 أيام و10 أيام (شراء/بيع) + أهم الأخبار.
+رد البوت على اسم سهم: قرار محرك الدخول/الخروج فيه، وليه، وأرقام من التاريخ الفعلي + آخر خبر.
 
-مبيدرّبش موديل وقت السؤال (ده بياخد دقايق): التقارير اليومية (tomorrow_report و horizon_report)
-بتحفظ توقع كل الأسهم الصالحة في forecast/d1.json و forecast/d5_d10.json، والبوت بيقرا منهم.
+مبيحسبش حاجة وقت السؤال: signals_report.py بيحفظ حالة كل الأسهم في forecast/swing.json، والبوت بيقرا منه.
 خفيف عن قصد (مكتبات عادية بس) عشان يشتغل جوه monitor_once في Telegram Commands.
 """
 
@@ -10,13 +9,11 @@ import difflib
 import json
 import os
 import re
-from datetime import datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 FC_DIR = os.path.join(ROOT, "forecast")
 NAMES_FILE = os.path.join(ROOT, "news", "names.json")
-AR_DAYS = {6: "الأحد", 0: "الاتنين", 1: "التلات", 2: "الأربع", 3: "الخميس", 4: "الجمعة", 5: "السبت"}
 
 # أسماء عربي شائعة (بتتضاف لأي اسم عربي محفوظ في news/names.json)
 ALIASES = {
@@ -95,92 +92,8 @@ def _px(x):
     return f"{x:.3f}" if x < 1 else f"{x:.2f}"
 
 
-def _lab(l):
-    return {"شراء": "🟢 شراء", "بيع": "🔴 بيع", "انتظر": "⚪ انتظر", "احتفاظ": "🔵 احتفاظ"}.get(l, "❔")
-
-
-SWING_TXT = {"دخول": "🟢 ادخل عند افتتاح الجلسة الجاية", "احتفاظ": "🔵 احتفاظ (مركز مفتوح في المحفظة التجريبية)",
-             "خروج": "🔴 اخرج عند افتتاح الجلسة الجاية", "مراقبة": "⚪ مش مستوفي شروط الدخول دلوقتي"}
-
-
-def swing_lines(base):
-    """قرار محرك الدخول/الخروج (signals_report.py) للسهم ده."""
-    sw = _load("swing.json")
-    st = (sw or {}).get("stocks", {}).get(base)
-    if not sw:
-        return []
-    if not st:
-        return [f"🧭 قرار الدخول/الخروج (قفلة {sw.get('data_date')}): السهم مش في الموديل (سيولة قليلة أو بيانات ناقصة)."]
-    top = max(1, round((1 - st["score"]) * 100))
-    out = [f"🧭 قرار الدخول/الخروج (قفلة {sw.get('data_date')}): {SWING_TXT.get(st['status'], st['status'])}",
-           f"   ترتيبه في قواعد البوت: أعلى {top}% من الأسهم"
-           + ("" if sw.get("regime_on", True) else " | ⚠️ السوق في اتجاه هابط: مفيش دخول جديد")]
-    return out
-
-
-def forecast_text(base, news_info=None, now=None):
-    """رسالة التوقعات لسهم واحد (بدون التحليل الفني اللي البوت بيعمله أصلاً)."""
-    now = now or datetime.now()
-    d1, d5 = _load("d1.json"), _load("d5_d10.json")
-    nm = _names().get(base, {})
-    title = f"🔮 توقعات {base}" + (f" - {nm['ar']}" if nm.get("ar") else (f" - {nm['en']}" if nm.get("en") else ""))
-    L = [title]
-    L += swing_lines(base)
-    s1 = (d1 or {}).get("stocks", {}).get(base)
-    if d1 and s1:
-        tgt = d1.get("target")
-        wd = AR_DAYS[datetime.strptime(tgt, "%Y-%m-%d").weekday()] if tgt else ""
-        L.append(f"(بيانات قفلة {d1.get('data_date')} | آخر سعر {_px(s1['last'])})")
-        L.append("")
-        L.append(f"🗓 جلسة {wd} {tgt}: {_lab(s1['label'])} | ترتيب {s1['rank']} من {d1['n']}")
-        if s1.get("lo") is not None:
-            L.append(f"   نطاق الجلسة المعتاد: {_px(s1['lo'])} - {_px(s1['hi'])}")
-        lv = s1.get("lv")
-        if lv:
-            L.append(f"   RSI {lv['rsi']:.0f} | تذبذب يومي {lv['atr_pct']:.1f}% | دعم {_px(lv['support'])} | مقاومة {_px(lv['resist'])}")
-            L.append(f"   وقف خسارة {_px(lv['stop'])} | هدف {_px(lv['target'])} | عائد/مخاطرة {lv['rr']:.1f}")
-    else:
-        L.append("🗓 جلسة بكره: السهم مش في الموديل النهاردة (سيولة قليلة، أو قافل على الحد، أو بيانات Yahoo ناقصة).")
-    accs = []
-    if d1 and d1.get("hold"):
-        accs.append(("بكره", d1["hold"]))
-    for h in ("5", "10", "20", "40", "60"):
-        blk = ((d5 or {}).get("h", {}) or {}).get(h)
-        sx = (blk or {}).get("stocks", {}).get(base)
-        if sx:
-            L.append(f"🗓 {h} أيام: {_lab(sx['label'])} | ترتيب {sx['rank']} من {blk['n']}")
-            if blk.get("hold"):
-                accs.append((f"{h} أيام", blk["hold"]))
-        else:
-            L.append(f"🗓 {h} أيام: السهم مش في الموديل النهاردة.")
-    if news_info is not None:
-        try:
-            import news as nw
-            lab = (s1 or {}).get("label")
-            L += nw.news_lines(news_info, lab)
-        except Exception:  # noqa: BLE001
-            pass
-    if accs:
-        L.append("")
-        L.append("🎯 دقة شراء/بيع في آخر 250 يوم (على أيام الموديل ماشافهاش): " +
-                 " | ".join(f"{k} {h['acc']:.0f}% (التخمين الثابت {h['base']:.0f}%)" for k, h in accs))
-    stale = None
-    dd = (d1 or {}).get("data_date") or (d5 or {}).get("data_date")
-    if dd:
-        age = (now.date() - datetime.strptime(dd, "%Y-%m-%d").date()).days
-        if age >= 3:
-            stale = f"⚠️ التوقعات دي من قفلة {dd} (قديمة {age} أيام)، والتقرير اليومي لسه ماحدّثهاش."
-    if stale:
-        L.append(stale)
-    if not d1 and not d5:
-        L.append("لسه مفيش توقعات متسجلة (التقرير اليومي ماشتغلش لحد دلوقتي).")
-    L += ["", "⚠️ قرار 🧭 هو المعتمد للدخول والخروج (اتختبر كمحفظة كاملة). ترتيبات الجلسة و5/10 أيام إحصائية ضعيفة "
-              "ومش توصية. القرار والمسؤولية ليك."]
-    return "\n".join(L)
-
-
 # ============================================================
-# رد "كود سهم" الجديد: رد واحد مبني على قواعد البوت الحية وأرقام من التاريخ الفعلي بس
+# رد "كود سهم": رد واحد مبني على قواعد البوت الحية وأرقام من التاريخ الفعلي بس
 # ============================================================
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
