@@ -533,14 +533,16 @@ def scorecard_message(rec):
 
 
 def send_long(text, limit=3800):
-    chunk = ""
+    """False لو أي جزء فشل."""
+    chunk, ok = "", True
     for line in text.split("\n"):
         if len(chunk) + len(line) + 1 > limit and chunk:
-            bt.send_telegram(chunk)
+            ok = bt.send_telegram(chunk) is not False and ok
             chunk = ""
         chunk += line + "\n"
     if chunk.strip():
-        bt.send_telegram(chunk)
+        ok = bt.send_telegram(chunk) is not False and ok
+    return ok
 
 
 def main():
