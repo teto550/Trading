@@ -32,19 +32,18 @@ $WATP.CA: possibly delisted; no timezone found
 $SUCE.CA: possibly delisted; no timezone found
 $TORA.CA: possibly delisted; no timezone found
 $DCRC.CA: possibly delisted; no timezone found
-$GTWL.CA: possibly delisted; no timezone found
 $ALEX.CA: possibly delisted; no timezone found
 $TYCN.CA: possibly delisted; no timezone found
 $ARVA.CA: possibly delisted; no timezone found
 $HCFI.CA: possibly delisted; no timezone found
 $NARE.CA: possibly delisted; no timezone found
-[data] 200/263 سهم، اتجاب تاريخ لـ 167
+[data] 200/263 سهم، اتجاب تاريخ لـ 168
 $UTOP.CA: possibly delisted; no timezone found
 $APPC.CA: possibly delisted; no timezone found
 $UBEE.CA: possibly delisted; no timezone found
 $NAPR.CA: possibly delisted; no timezone found
 $DIFC.CA: possibly delisted; no timezone found
-[data] 225/263 سهم، اتجاب تاريخ لـ 187
+[data] 225/263 سهم، اتجاب تاريخ لـ 188
 $FCMD.CA: possibly delisted; no timezone found
 $VERT.CA: possibly delisted; no timezone found
 $ADRI.CA: possibly delisted; no timezone found
@@ -59,9 +58,9 @@ $GGRN.CA: possibly delisted; no timezone found
 $HBCO.CA: possibly delisted; no timezone found
 $CPME.CA: possibly delisted; no timezone found
 $TWSA.CA: possibly delisted; no timezone found
-[data] 250/263 سهم، اتجاب تاريخ لـ 198
+[data] 250/263 سهم، اتجاب تاريخ لـ 199
 $KORA.CA: possibly delisted; no timezone found
-[data] خلص الجلب: 210 سهم اتجاب من 263
+[data] خلص الجلب: 211 سهم اتجاب من 263
 /home/runner/work/Trading/Trading/backtest/swing_core.py:60: RuntimeWarning: invalid value encountered in log
   lh, ll, lc_ = np.log(H.values.astype(float)), np.log(L.values.astype(float)), np.log(Cv)
 🧪 تجربة بيع أي سهم يخسر 12% (من 2026-12-24):
@@ -72,7 +71,7 @@ $KORA.CA: possibly delisted; no timezone found
 🧪 النسخة التجريبية (هادي ورخيص، 2 جلسة): +0.5% والبوت من نفس اليوم +0.1%. الحالة: لسه بدري، المحطة الجاية بعد 58 جلسة.
 /home/runner/work/Trading/Trading/backtest/swing_core.py:60: RuntimeWarning: invalid value encountered in log
   lh, ll, lc_ = np.log(H.values.astype(float)), np.log(L.values.astype(float)), np.log(Cv)
-🏁 السباق (من 2026-12-27، 3 جلسة): البوت +0.1% والعشوائي +0.1%، أحسن من 45% من 500 محفظة عشوائية. الحالة: لسه بدري، المحطة الجاية بعد 17 جلسة.
+🏁 السباق (من 2026-12-27، 3 جلسة): البوت +0.1% والعشوائي +0.1%، أحسن من 49% من 500 محفظة عشوائية. الحالة: لسه بدري، المحطة الجاية بعد 17 جلسة.
 🧭 البوت - جلسة الخميس 2026-12-31 (على قفلة 2026-12-30)
 ℹ️ اتضاف من TradingView 1 جلسة Yahoo لسه منزّلهاش (2026-12-30).
 
@@ -85,7 +84,7 @@ $KORA.CA: possibly delisted; no timezone found
 🛡 السوق هابط (الأسهم فوق متوسط 50 يوم: 36%)، فالبوت في الوضع الدفاعي: بيشتري أهدى 3% من الأسهم بس، وبحد أقصى 4 أسهم.
 📏 عشان يرجع للوضع العادي (8 أسهم): مؤشر السوق محتاج يطلع حوالي +8.2%.
 
-✅ نتيجة توقعات آخر 20 جلسة: 7 من 14 سهم طلعوا | متوسطهم +0.5% والسوق -0.0%
+✅ نتيجة توقعات آخر 20 جلسة: 7 من 14 سهم طلعوا | متوسطهم +0.5% والسوق -0.1%
    ✅ SNFC +14.1% (من 2026-12-02)
    ✅ ETRS +2.8% (من 2026-12-16)
    ✅ FWRY +1.3% (من 2026-12-02)
@@ -93,7 +92,7 @@ $KORA.CA: possibly delisted; no timezone found
    ✅ COMI +1.0% (من 2026-12-02)
    ✅ CLHO +0.7% (من 2026-12-29)
    ✅ SAUD +0.1% (من 2026-12-16)
-   ❌ نزلوا: ACGC -0.4%، TMGH -1.0%، OLFI -1.3%، CIEB -1.8%، EAST -2.8%، EMFD -2.9%، PHTV -3.3%
+   ❌ نزلوا: ACGC -0.4%، OLFI -1.0%، TMGH -1.0%، CIEB -1.8%، EAST -2.8%، EMFD -2.9%، PHTV -4.2%
 
 📂 المحفظة (4 أسهم):
 
@@ -116,26 +115,26 @@ $KORA.CA: possibly delisted; no timezone found
    ⏳ عدّى عليه 9 أيام (7 جلسات تداول)
 
 🔴 عبور لاند للصناعات الغذائية (OLFI)
-   اشترينا بـ 20.57 ← دلوقتي 19.59 جنيه  (604 سهم)
-   🔻 خسارة -617 جنيه | -5.0%  🟥🟥🟥
+   اشترينا بـ 20.57 ← دلوقتي 19.65 جنيه  (604 سهم)
+   🔻 خسارة -581 جنيه | -4.7%  🟥🟥🟥
    📅 اشتريناه يوم الأربع 2 ديسمبر 2026
    ⏳ عدّى عليه 28 يوم (20 جلسة تداول)
 
 ━━━━━━━━━━━━
 📊 الإجمالي:
-🟢 الفلوس اللي في الأسهم: دفعنا 49,539 ← قيمتها دلوقتي 50,626 جنيه
-   ✅ مكسب +1,087 جنيه | +2.2%  🟩🟩
+🟢 الفلوس اللي في الأسهم: دفعنا 49,539 ← قيمتها دلوقتي 50,663 جنيه
+   ✅ مكسب +1,123 جنيه | +2.3%  🟩🟩
    كسبانين 2 وخسرانين 2
 
-🔴 المحفظة كلها (أسهم + كاش 48,271): بدأت بـ 100,000 ← دلوقتي 98,897 جنيه
-   🔻 خسارة -1,103 جنيه | -1.1%  🟥
+🔴 المحفظة كلها (أسهم + كاش 48,271): بدأت بـ 100,000 ← دلوقتي 98,934 جنيه
+   🔻 خسارة -1,066 جنيه | -1.1%  🟥
    منها صفقات اتقفلت قبل كده: خسارة -2,190 جنيه
    📈 مؤشر EGX30 في نفس الفترة +0.6% (هو أحسن مننا)
    📉 متوسط كل الأسهم في نفس الفترة -1.4% (إحنا أحسن)
 
 ⚠️ حساب تجريبي بفلوس وهمية، مش ضمان مكسب.
 
-🏁 السباق (من 2026-12-27، 3 جلسة): البوت +0.1% والعشوائي +0.1%، أحسن من 45% من 500 محفظة عشوائية. الحالة: لسه بدري، المحطة الجاية بعد 17 جلسة.
+🏁 السباق (من 2026-12-27، 3 جلسة): البوت +0.1% والعشوائي +0.1%، أحسن من 49% من 500 محفظة عشوائية. الحالة: لسه بدري، المحطة الجاية بعد 17 جلسة.
 
 🧪 النسخة التجريبية (هادي ورخيص، 2 جلسة): +0.5% والبوت من نفس اليوم +0.1%. الحالة: لسه بدري، المحطة الجاية بعد 58 جلسة.
-[تليجرام] خطأ (محاولة 1 من 4): ConnectionError
+[signals] رسالة قفلة 2026-12-30 اتبعتت قبل كده، مش هبعتها تاني
