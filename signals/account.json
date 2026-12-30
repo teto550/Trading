@@ -277,9 +277,11 @@
   ]
  ],
  "alerts": {
-  "date": "2026-12-21",
+  "date": "2026-12-30",
   "warned": [],
-  "turned": [],
+  "turned": [
+   "CLHO"
+  ],
   "broke": []
  },
  "interest_date": "2026-12-29"
