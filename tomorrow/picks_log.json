@@ -3337,11 +3337,11 @@
     "ARCC",
     "EGAL",
     "SWDY",
+    "EGAS",
     "PHDC",
     "ADIB",
-    "SAUD",
     "BTFH",
-    "EGAS",
+    "CANA",
     "CPCI",
     "ATQA"
    ],
@@ -3349,11 +3349,11 @@
     "ARCC": "انتظر",
     "EGAL": "انتظر",
     "SWDY": "انتظر",
+    "EGAS": "انتظر",
     "PHDC": "انتظر",
     "ADIB": "انتظر",
-    "SAUD": "انتظر",
     "BTFH": "انتظر",
-    "EGAS": "انتظر",
+    "CANA": "انتظر",
     "CPCI": "انتظر",
     "ATQA": "انتظر"
    },
@@ -3361,54 +3361,54 @@
    "by_model": {
     "xgb": [
      "ARCC",
-     "ATQA",
-     "COMI",
      "SWDY",
-     "CPCI",
-     "EFIH",
      "EGAL",
+     "COMI",
+     "ATQA",
+     "EGAS",
      "ETEL",
-     "CSAG",
-     "PHDC"
+     "ADIB",
+     "PHDC",
+     "TMGH"
     ],
     "lgbm": [
-     "CPCI",
-     "EGAL",
      "ARCC",
-     "ATQA",
+     "EGAL",
      "SWDY",
-     "SAUD",
+     "CPCI",
+     "MFPC",
      "ADIB",
-     "EAST",
-     "BTFH",
+     "CANA",
+     "EGAS",
+     "AFDI",
      "PHDC"
     ],
     "cat": [
-     "EGAL",
      "CPCI",
-     "ARCC",
-     "SWDY",
-     "CANA",
-     "EAST",
+     "EGAL",
      "PHDC",
+     "ARCC",
+     "ATQA",
+     "ETEL",
+     "EGAS",
+     "AXPH",
      "EEII",
-     "ISMQ",
-     "EGAS"
+     "SWDY"
     ],
     "ens": [
      "ARCC",
-     "CPCI",
      "EGAL",
      "SWDY",
-     "ATQA",
+     "EGAS",
+     "CPCI",
      "PHDC",
+     "ATQA",
      "ADIB",
-     "SAUD",
      "BTFH",
-     "EGAS"
+     "CANA"
     ]
    },
-   "made": "2026-12-30 16:29"
+   "made": "2026-12-31 00:36"
   }
  ]
 }
