@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-31 00:36",
+ "updated": "2026-12-31 15:08",
  "name": "هادي ورخيص",
- "sessions": 2,
+ "sessions": 3,
  "state": "wait",
  "checkpoint": null,
  "checkpoints": [
@@ -17,19 +17,24 @@
   {
    "name": "COMI",
    "since": "2026-12-29",
-   "ret": -0.43
+   "ret": 0.65
   },
   {
    "name": "CIEB",
    "since": "2026-12-29",
-   "ret": 0.26
+   "ret": 0.67
   }
  ],
  "held_lab": [
   {
    "name": "FAIT",
    "since": "2026-12-29",
-   "ret": 3.42
+   "ret": 5.19
+  },
+  {
+   "name": "CIEB",
+   "since": "2026-12-31",
+   "ret": -0.89
   }
  ],
  "rows": [
@@ -55,7 +60,15 @@
    "lab": 0.524,
    "lo": -0.321,
    "hi": 0.64,
-   "beat": 87.9
+   "beat": 87.7
+  },
+  {
+   "d": "2026-12-31",
+   "bot": 0.309,
+   "lab": 0.716,
+   "lo": -0.321,
+   "hi": 0.943,
+   "beat": 83.4
   }
  ]
 }
