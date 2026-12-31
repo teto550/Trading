@@ -670,5 +670,15 @@
   "excess": 0.02,
   "day": "2026-12-31",
   "move": 0.02
+ },
+ {
+  "kind": "news",
+  "at": "2026-12-31T23:36:23.936340+02:00",
+  "t": "NINH",
+  "dir": 1,
+  "title": "Al Nozha International Hospital records 28.8% YoY profit growth in H1",
+  "px": 13.63,
+  "by": "بالكلمات",
+  "res": null
  }
 ]
