@@ -3414,81 +3414,81 @@
    "target": "2027-01-03",
    "data_date": "2026-12-31",
    "picks": [
-    "PHDC",
-    "ADIB",
     "BTFH",
+    "ADIB",
     "EMFD",
-    "EFID",
+    "EGAL",
     "EFIC",
-    "WKOL",
+    "CANA",
+    "PHDC",
     "ARCC",
     "PHAR",
-    "EGAL"
+    "ENGC"
    ],
    "labels": {
-    "PHDC": "انتظر",
-    "ADIB": "انتظر",
     "BTFH": "انتظر",
+    "ADIB": "انتظر",
     "EMFD": "انتظر",
-    "EFID": "انتظر",
+    "EGAL": "انتظر",
     "EFIC": "انتظر",
-    "WKOL": "انتظر",
+    "CANA": "انتظر",
+    "PHDC": "انتظر",
     "ARCC": "انتظر",
     "PHAR": "انتظر",
-    "EGAL": "انتظر"
+    "ENGC": "انتظر"
    },
    "news": {},
    "by_model": {
     "xgb": [
-     "ARCC",
-     "PHAR",
      "PHDC",
+     "ARCC",
      "BTFH",
      "ADIB",
-     "EGAL",
      "EMFD",
-     "EFIC",
-     "WKOL",
-     "CANA"
+     "CANA",
+     "PHAR",
+     "EGAL",
+     "MEPA",
+     "EFID"
     ],
     "lgbm": [
      "EFID",
      "ARCC",
-     "EFIH",
-     "ETEL",
-     "PHDC",
-     "ADIB",
      "ETRS",
-     "PHAR",
+     "PHDC",
      "BTFH",
-     "ENGC"
+     "ADIB",
+     "ENGC",
+     "EGAL",
+     "ETEL",
+     "EFIC"
     ],
     "cat": [
+     "PHDC",
      "BTFH",
      "ADIB",
      "ARCC",
-     "PHDC",
+     "PHAR",
      "EMFD",
      "EFIC",
-     "WKOL",
-     "PHAR",
      "CANA",
-     "EGAL"
+     "EGAL",
+     "MEPA"
     ],
     "ens": [
-     "ARCC",
      "PHDC",
-     "ADIB",
+     "ARCC",
      "BTFH",
+     "ADIB",
      "PHAR",
      "EMFD",
-     "EFID",
-     "EFIC",
      "EGAL",
-     "WKOL"
+     "EFIC",
+     "CANA",
+     "ENGC"
     ]
    },
-   "made": "2026-12-31 15:08"
+   "made": "2026-12-31 16:41"
   }
  ]
 }
