@@ -32,18 +32,19 @@ $WATP.CA: possibly delisted; no timezone found
 $SUCE.CA: possibly delisted; no timezone found
 $TORA.CA: possibly delisted; no timezone found
 $DCRC.CA: possibly delisted; no timezone found
+$GTWL.CA: possibly delisted; no timezone found
 $ALEX.CA: possibly delisted; no timezone found
 $TYCN.CA: possibly delisted; no timezone found
 $ARVA.CA: possibly delisted; no timezone found
 $HCFI.CA: possibly delisted; no timezone found
 $NARE.CA: possibly delisted; no timezone found
-[data] 200/263 سهم، اتجاب تاريخ لـ 168
+[data] 200/263 سهم، اتجاب تاريخ لـ 167
 $UTOP.CA: possibly delisted; no timezone found
 $APPC.CA: possibly delisted; no timezone found
 $UBEE.CA: possibly delisted; no timezone found
 $NAPR.CA: possibly delisted; no timezone found
 $DIFC.CA: possibly delisted; no timezone found
-[data] 225/263 سهم، اتجاب تاريخ لـ 188
+[data] 225/263 سهم، اتجاب تاريخ لـ 187
 $FCMD.CA: possibly delisted; no timezone found
 $VERT.CA: possibly delisted; no timezone found
 $ADRI.CA: possibly delisted; no timezone found
@@ -58,9 +59,9 @@ $GGRN.CA: possibly delisted; no timezone found
 $HBCO.CA: possibly delisted; no timezone found
 $CPME.CA: possibly delisted; no timezone found
 $TWSA.CA: possibly delisted; no timezone found
-[data] 250/263 سهم، اتجاب تاريخ لـ 199
+[data] 250/263 سهم، اتجاب تاريخ لـ 198
 $KORA.CA: possibly delisted; no timezone found
-[data] خلص الجلب: 211 سهم اتجاب من 263
+[data] خلص الجلب: 210 سهم اتجاب من 263
 /home/runner/work/Trading/Trading/backtest/swing_core.py:60: RuntimeWarning: invalid value encountered in log
   lh, ll, lc_ = np.log(H.values.astype(float)), np.log(L.values.astype(float)), np.log(Cv)
 🧪 تجربة بيع أي سهم يخسر 12% (من 2026-12-24):
@@ -82,7 +83,7 @@ $KORA.CA: possibly delisted; no timezone found
 4. CIEB | 23.45 ← 📂 معانا في المحفظة
 5. TALM | 19.76
 🛡 السوق هابط (الأسهم فوق متوسط 50 يوم: 39%)، فالبوت في الوضع الدفاعي: بيشتري أهدى 3% من الأسهم بس، وبحد أقصى 4 أسهم.
-📏 عشان يرجع للوضع العادي (8 أسهم): مؤشر السوق محتاج يطلع حوالي +8.1%.
+📏 عشان يرجع للوضع العادي (8 أسهم): مؤشر السوق محتاج يطلع حوالي +8.0%.
 
 ✅ نتيجة توقعات آخر 20 جلسة: 9 من 15 سهم طلعوا | متوسطهم +1.1% والسوق +0.2%
    ✅ SNFC +12.8% (من 2026-12-03)
@@ -101,25 +102,25 @@ $KORA.CA: possibly delisted; no timezone found
    اشترينا بـ 11.34 ← دلوقتي 12.87 جنيه  (1,100 سهم)
    ✅ مكسب +1,657 جنيه | +13.3%  🟩🟩🟩🟩🟩
    📅 اشتريناه يوم الأحد 29 نوفمبر 2026
-   ⏳ عدّى عليه شهر ويومين (24 جلسة تداول)
+   ⏳ عدّى عليه شهر و3 أيام (24 جلسة تداول)
 
 🟢 البنك التجاري الدولي (COMI)
    اشترينا بـ 126.07 ← دلوقتي 128.60 جنيه  (98 سهم)
    ✅ مكسب +223 جنيه | +1.8%  🟩
    📅 اشتريناه يوم الأربع 2 ديسمبر 2026
-   ⏳ عدّى عليه 29 يوم (21 جلسة تداول)
+   ⏳ عدّى عليه 30 يوم (21 جلسة تداول)
 
 🟢 كريدي أجريكول مصر (CIEB)
    اشترينا بـ 23.39 ← دلوقتي 23.45 جنيه  (521 سهم)
    ✅ مكسب +7 جنيه | +0.1%  🟩
    📅 اشتريناه يوم الاتنين 21 ديسمبر 2026
-   ⏳ عدّى عليه 10 أيام (8 جلسات تداول)
+   ⏳ عدّى عليه 11 يوم (8 جلسات تداول)
 
 🔴 عبور لاند للصناعات الغذائية (OLFI)
    اشترينا بـ 20.57 ← دلوقتي 20.47 جنيه  (604 سهم)
    🔻 خسارة -85 جنيه | -0.7%  🟥
    📅 اشتريناه يوم الأربع 2 ديسمبر 2026
-   ⏳ عدّى عليه 29 يوم (21 جلسة تداول)
+   ⏳ عدّى عليه 30 يوم (21 جلسة تداول)
 
 ━━━━━━━━━━━━
 📊 الإجمالي:
