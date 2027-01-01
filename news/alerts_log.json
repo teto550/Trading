@@ -680,5 +680,15 @@
   "px": 13.63,
   "by": "بالكلمات",
   "res": null
+ },
+ {
+  "kind": "news",
+  "at": "2027-01-01T11:39:55.656133+02:00",
+  "t": "BIDI",
+  "dir": -1,
+  "title": "El Badr Investment’s net losses fall 9.7% YoY in Q1 2025",
+  "px": 2.12,
+  "by": "بالكلمات",
+  "res": null
  }
 ]
